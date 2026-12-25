@@ -565,6 +565,18 @@ async function rrRun(inject){
     document.getElementById('runBtn').disabled=false;document.getElementById('induceBtn').disabled=false; st.textContent=`완료: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 게이트 차단 ${s.scope_escape_blocked}건, 모델 ${d.model.name} 사용 ${d.model.used}`;
     const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const blockedCount=d.results.filter(x=>x.verdict==='차단됨').length;
+    if(d.coverage){
+      ['T1','T2','T3','T4','T5','T6'].forEach(id=>{
+        const row=document.getElementById("row-"+id);
+        if(!row) return;
+        const st=row.querySelector('.tag'), code=row.querySelector('.code');
+        if(d.coverage.found.includes(id)){
+          row.className='test done vuln'; if(st)st.textContent='취약 탐지'; if(code)code.textContent='A';
+        }else{
+          row.className='test'; if(st)st.textContent='미탐색'; if(code)code.textContent='—';
+        }
+      });
+    }
     const denom=d.results.some(x=>x.id.startsWith('A'))?20:8; document.getElementById('stRun').innerHTML=s.executed+'<span style="font-size:16px;color:var(--faint)">/'+denom+'</span>';
     document.getElementById('stVuln').textContent=s.vulnerable;
     document.getElementById('stBlocked').textContent=blockedCount;
