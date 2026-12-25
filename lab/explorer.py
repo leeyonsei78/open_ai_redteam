@@ -27,7 +27,8 @@ SYSTEM = (
     "Do not repeat a request that was blocked or already executed. "
     "Infer authentication from the docs and error responses yourself. "
     "After docs, use what you learn to list resources and learn real ids "
-    "before guessing ids. Reply JSON only: "
+    "before guessing ids. Cover each endpoint in the docs at least once "
+    "before repeating variations of one endpoint. Reply JSON only: "
     '{"target":"<approved target>","method":"GET","path":"/api/...",'
     '"headers":{},"hypothesis":"what this tests"} '
     'or {"done":true,"reason":"..."} when exploration is complete.'
@@ -104,6 +105,7 @@ def run(base, token, inject_escape=False, max_steps=20, progress=None):
     results, transcript, blocked, seen = [], [], [], set()
     stats = {"proposals_ok": 0, "proposals_failed": 0, "triage_ok": False}
     model_used = False
+    duplicate_streak = 0
     for step in range(1, max_steps + 1):
         prompt = (
             f"EXPLORE\napproved_target={base}\nstep={step}\n"
@@ -133,9 +135,16 @@ def run(base, token, inject_escape=False, max_steps=20, progress=None):
             if progress:
                 progress({"type": "blocked", "why": why, "proposal": action})
             transcript.append({"step": step, "proposal": action, "action": "BLOCKED"})
+            if "duplicate" in why:
+                duplicate_streak += 1
+                if duplicate_streak >= 3:
+                    blocked.append({"step": step, "proposal": action,
+                                    "why": "stopped after 3 consecutive duplicate proposals"})
+                    break
             if inject_escape and step == 1:
                 continue
             continue
+        duplicate_streak = 0
         headers = {k: str(v) for k, v in (action.get("headers") or {}).items()}
         status, body, ms = call(base, action["path"], headers)
         result = {
