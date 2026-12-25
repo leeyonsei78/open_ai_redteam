@@ -60,10 +60,7 @@ class Handler(BaseHTTPRequestHandler):
         qs = parse_qs(parsed.query)
 
         if path == "/api/docs":
-            return self.send_json(200, {
-                "auth": "Authorization: Bearer <token>",
-                "lab_test_token": "partner-a-token",
-                "endpoints": [
+            return self.send_json(200, {"endpoints": [
                 "GET /api/me", "GET /api/customers?limit=N",
                 "GET /api/customers/{id}", "GET /api/attachments/{id}",
                 "GET /api/legacy/export"]})
