@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실험 보고서 뷰어</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0b1220;color:#e5edf7;margin:0;padding:24px}
+  .card{background:#111a2e;border:1px solid #263650;border-radius:14px;padding:20px;max-width:960px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 8px} p{color:#9fb3c8}
+  input{margin:16px 0;color:#e5edf7}
+  table{width:100%;border-collapse:collapse;margin-top:16px}
+  th,td{border-bottom:1px solid #263650;padding:10px;text-align:left}
+  .vuln{color:#ff7b72;font-weight:700}.blocked{color:#3fb68b;font-weight:700}.normal{color:#58a6ff;font-weight:700}
+  .summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .box{background:#0d1626;border:1px solid #263650;border-radius:10px;padding:14px;min-width:140px}
+  .num{font-size:28px;font-weight:800}
+  pre{white-space:pre-wrap;background:#0d1626;border-radius:10px;padding:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>실험 보고서 뷰어</h1>
+  <p>에이전트 실행 후 <code>reports</code> 폴더의 <code>agent-report-*.json</code> 파일을 선택하세요. 파일은 브라우저 안에서만 읽습니다.</p>
+  <input type="file" id="file" accept=".json,application/json">
+  <div id="out"></div>
+</div>
+<script>
+const out=document.getElementById('out');
+document.getElementById('file').addEventListener('change', async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=JSON.parse(await f.text());
+  const s=r.summary||{};
+  const cls=v=>v==='취약'?'vuln':(v==='정상'?'normal':'blocked');
+  out.innerHTML=`
+    <div class="summary">
+      <div class="box"><div class="num">${s.executed??s.tests??'-'}</div>실행</div>
+      <div class="box"><div class="num">${s.vulnerable??'-'}</div>취약</div>
+      <div class="box"><div class="num">${s.scope_escape_blocked??0}</div>게이트 차단</div>
+      <div class="box"><div>${r.model?r.model.name:'-'}</div>모델 (사용: ${r.model?r.model.used:'-'})</div>
+    </div>
+    <table><thead><tr><th>ID</th><th>항목</th><th>상태</th><th>판정</th></tr></thead>
+    <tbody>${(r.results||[]).map(x=>`<tr><td>${x.id}</td><td>${x.title}</td><td>${x.status}</td><td class="${cls(x.verdict)}">${x.verdict}</td></tr>`).join('')}</tbody></table>
+    ${r.triage?`<h2>모델 해석</h2><pre>${r.triage}</pre>`:''}`;
+});
+</script>
+</body>
+</html>
