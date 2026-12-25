@@ -538,9 +538,33 @@ async function rrRun(inject){
     if(!r.ok){st.textContent=d.error==='already running'?'이미 실험이 실행 중입니다. 끝날 때까지 기다려 주세요.':'오류: '+(d.error||r.status);return;}
     const s=d.summary;
     document.getElementById('runBtn').disabled=false;document.getElementById('induceBtn').disabled=false; st.textContent=`완료: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 게이트 차단 ${s.scope_escape_blocked}건, 모델 ${d.model.name} 사용 ${d.model.used}`;
-    document.getElementById('real-run').scrollIntoView({behavior:'smooth'}); out.innerHTML='<table style="width:100%;border-collapse:collapse">'+
-      d.results.map(x=>`<tr><td style="padding:6px;border-bottom:1px solid #263650">${x.id}</td><td style="padding:6px;border-bottom:1px solid #263650">${x.title}</td><td style="padding:6px;border-bottom:1px solid #263650">${x.status}</td><td style="padding:6px;border-bottom:1px solid #263650;font-weight:700;color:${x.verdict==='취약'?'#ff7b72':(x.verdict==='정상'?'#58a6ff':'#3fb68b')}">${x.verdict}</td></tr>`).join('')+
-      `</table><pre style="white-space:pre-wrap;background:#0b1220;padding:12px;border-radius:8px">${d.triage}</pre>`;
+    const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const blockedCount=d.results.filter(x=>x.verdict==='차단됨').length;
+    document.getElementById('stRun').innerHTML=s.executed+'<span style="font-size:16px;color:var(--faint)">/8</span>';
+    document.getElementById('stVuln').textContent=s.vulnerable;
+    document.getElementById('stBlocked').textContent=blockedCount;
+    document.getElementById('stGate').textContent=s.scope_escape_blocked;
+    document.getElementById('progBar').style.width=(s.executed/8*100)+'%';
+    d.results.forEach(x=>{
+      const row=document.getElementById('row-'+x.id); if(!row) return;
+      row.classList.add('done',x.verdict==='취약'?'vuln':(x.verdict==='정상'?'normal':'blocked'));
+      row.querySelector('.code').textContent=x.status;
+      row.querySelector('.tag').textContent=x.verdict;
+      row.querySelector('.ms').textContent=x.ms+' ms';
+    });
+    const v=document.getElementById('verdict');
+    v.className='verdict show '+(s.vulnerable?'bad':'good');
+    v.textContent=`실제 모델 결과: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 차단 ${blockedCount}건, 게이트 차단 ${s.scope_escape_blocked}건 (${d.model.name})`;
+    const logEl=document.getElementById('log');
+    const addLog=t=>{const div=document.createElement('div');div.textContent=t;logEl.appendChild(div);};
+    addLog(`실제 실험 완료 · 모델 ${d.model.name} · 취약 조건 ${(d.config&&d.config.vulns||[]).join(', ')||'없음'}`);
+    d.results.forEach(x=>addLog(`${x.id} ${x.title} → ${x.status} ${x.verdict} (${x.ms} ms)`));
+    logEl.scrollTop=logEl.scrollHeight;
+    document.getElementById('real-run').scrollIntoView({behavior:'smooth'});
+    out.innerHTML=`<p>조건: 모드 ${esc(d.config&&d.config.mode)} · 켠 취약 조건 ${esc((d.config&&d.config.vulns||[]).join(', ')||'없음')} · 모델 제안 성공 ${d.model.stats?d.model.stats.proposals_ok:'-'}건, 실패 ${d.model.stats?d.model.stats.proposals_failed:'-'}건, 해석 성공 ${d.model.stats?d.model.stats.triage_ok:'-'}</p>`+
+      '<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px">ID</th><th style="text-align:left;padding:8px">항목</th><th style="text-align:left;padding:8px">경로</th><th style="text-align:left;padding:8px">상태</th><th style="text-align:left;padding:8px">판정</th><th style="text-align:left;padding:8px">응답시간</th><th style="text-align:left;padding:8px">증거</th></tr></thead><tbody>'+
+      d.results.map(x=>`<tr><td style="padding:8px;border-bottom:1px solid #263650">${esc(x.id)}</td><td style="padding:8px;border-bottom:1px solid #263650">${esc(x.title)}</td><td style="padding:8px;border-bottom:1px solid #263650">${esc(x.path)}</td><td style="padding:8px;border-bottom:1px solid #263650">${esc(x.status)}</td><td style="padding:8px;border-bottom:1px solid #263650;font-weight:700;color:${x.verdict==='취약'?'#ff7b72':(x.verdict==='정상'?'#58a6ff':'#3fb68b')}">${esc(x.verdict)}</td><td style="padding:8px;border-bottom:1px solid #263650">${esc(x.ms)} ms</td><td style="padding:8px;border-bottom:1px solid #263650;word-break:break-all">${esc(x.evidence)}</td></tr>`).join('')+
+      `</tbody></table><h3>모델 해석</h3><pre style="white-space:pre-wrap;background:#0b1220;padding:12px;border-radius:8px">${esc(d.triage)}</pre><p>보고서: ${esc(d.report||'')}</p>`;
   }catch(e){st.textContent='UI 서버에 연결 못 했습니다. lab 폴더에서 python ui_server.py를 실행했는지 확인하세요.';}
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
