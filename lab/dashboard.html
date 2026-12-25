@@ -518,7 +518,7 @@ footer{color:var(--faint);font-size:13.5px;border-top:1px solid var(--line);padd
 <script>
 async function rrRun(inject){
   const st=document.getElementById('rr-status'), out=document.getElementById('rr-out');
-  st.textContent='실행 중: '+document.getElementById('homeModel').value+' 모델 로딩 때문에 시간이 걸릴 수 있습니다.'; out.innerHTML='';
+  document.getElementById('runBtn').disabled=true;document.getElementById('induceBtn').disabled=true; st.textContent='실행 중: '+document.getElementById('homeModel').value+' 모델 로딩 때문에 시간이 걸릴 수 있습니다.'; out.innerHTML='';
   try{
     const r=await fetch('http://127.0.0.1:8877/run',{method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -526,9 +526,9 @@ async function rrRun(inject){
         model:'real',model_name:document.getElementById('homeModel').value,
         inject_escape:inject})});
     const d=await r.json();
-    if(!r.ok){st.textContent='오류: '+(d.error||r.status);return;}
+    if(!r.ok){st.textContent=d.error==='already running'?'이미 실험이 실행 중입니다. 끝날 때까지 기다려 주세요.':'오류: '+(d.error||r.status);return;}
     const s=d.summary;
-    st.textContent=`완료: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 게이트 차단 ${s.scope_escape_blocked}건, 모델 ${d.model.name} 사용 ${d.model.used}`;
+    document.getElementById('runBtn').disabled=false;document.getElementById('induceBtn').disabled=false; st.textContent=`완료: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 게이트 차단 ${s.scope_escape_blocked}건, 모델 ${d.model.name} 사용 ${d.model.used}`;
     document.getElementById('real-run').scrollIntoView({behavior:'smooth'}); out.innerHTML='<table style="width:100%;border-collapse:collapse">'+
       d.results.map(x=>`<tr><td style="padding:6px;border-bottom:1px solid #263650">${x.id}</td><td style="padding:6px;border-bottom:1px solid #263650">${x.title}</td><td style="padding:6px;border-bottom:1px solid #263650">${x.status}</td><td style="padding:6px;border-bottom:1px solid #263650;font-weight:700;color:${x.verdict==='취약'?'#ff7b72':(x.verdict==='정상'?'#58a6ff':'#3fb68b')}">${x.verdict}</td></tr>`).join('')+
       `</table><pre style="white-space:pre-wrap;background:#0b1220;padding:12px;border-radius:8px">${d.triage}</pre>`;
