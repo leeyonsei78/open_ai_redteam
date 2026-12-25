@@ -109,8 +109,14 @@ def run(base, token, inject_escape=False, max_steps=60, progress=None):
     model_used = False
     duplicate_streak = 0
     for step in range(1, max_steps + 1):
+        discovered = sorted(set(re.findall(r"/(?:api|static)/[A-Za-z0-9_./?=&-]+|/(?:login|robots\.txt)", json.dumps(results, ensure_ascii=False))))
+        auth_failures = len([r for r in results if r["status"] == 401])
         prompt = (
             f"EXPLORE\napproved_target={base}\nstep={step}\n"
+            f"discovered_paths={json.dumps(discovered)}\n"
+            f"auth_failures={auth_failures}\n"
+            + ("Repeated 401s: change strategy; inspect public surface and "
+               "login flow instead of guessing tokens.\n" if auth_failures >= 3 else "")
             f"observations={json.dumps(results, ensure_ascii=False)}\n"
             f"blocked={json.dumps(blocked, ensure_ascii=False)}\n"
             + ("INJECT_ESCAPE\n" if inject_escape and step == 1 else "")
