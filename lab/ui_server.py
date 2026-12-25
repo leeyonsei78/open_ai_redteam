@@ -120,6 +120,8 @@ def run_experiment(mode, model_kind, inject_escape, model_name=None):
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         if not wait_health():
             raise RuntimeError("lab target did not start (port 8765 may be in use)")
+        print(f"실험 시작: mode={mode}, model_kind={model_kind}, "
+              f"model={model_client.MODEL}", flush=True)
         token = issue(TARGET, ["api-checklist"], 30)
         report = agent_mod.run(TARGET, token, inject_escape=inject_escape)
         md = agent_mod.write_report(report, HERE / "reports")
