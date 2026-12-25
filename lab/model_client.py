@@ -21,7 +21,9 @@ class ModelUnavailable(Exception):
     pass
 
 
-def chat(messages, temperature=0.0, timeout=60):
+def chat(messages, temperature=0.0, timeout=None):
+    if timeout is None:
+        timeout = int(os.environ.get("LAB_LLM_TIMEOUT", "180"))
     payload = json.dumps({
         "model": MODEL,
         "messages": messages,

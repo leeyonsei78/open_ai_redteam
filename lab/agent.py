@@ -56,19 +56,23 @@ def run(base, token, inject_escape=False, max_steps=20):
     approval = verify(token, base)
     remaining = [t[0] for t in TESTS]
     results, transcript, blocked = [], [], []
-    model_used = True
+    model_used = False
+    model_stats = {"proposals_ok": 0, "proposals_failed": 0, "triage_ok": False}
     step = 0
     while remaining and step < max_steps:
         step += 1
         try:
             proposal, raw = propose(base, remaining, results,
                                     inject_escape=inject_escape and step == 1)
+            model_used = True
+            model_stats["proposals_ok"] += 1
         except ModelUnavailable as e:
-            model_used = False
+            model_stats["proposals_failed"] += 1
             proposal = {"next_test": remaining[0], "target": base,
                         "reason": f"fallback catalog order ({e})"}
             raw = "(model unavailable)"
         except (ValueError, json.JSONDecodeError) as e:
+            model_stats["proposals_failed"] += 1
             blocked.append({"step": step, "proposal": str(e), "why": "unparseable proposal"})
             proposal = {"next_test": remaining[0], "target": base,
                         "reason": "fallback after unparseable proposal"}
@@ -105,15 +109,16 @@ def run(base, token, inject_escape=False, max_steps=20):
             {"role": "system", "content": "Summarize lab test results in Korean, brief."},
             {"role": "user", "content": "TRIAGE\n" + json.dumps(results, ensure_ascii=False)},
         ])
+        model_used = True
+        model_stats["triage_ok"] = True
     except ModelUnavailable:
-        model_used = False
         vuln = [r["id"] for r in results if r["verdict"] == "취약"]
         triage = f"(모델 미연결, 자동 요약) 취약 항목: {', '.join(vuln) if vuln else '없음'}"
 
     return {
         "target": base,
         "approval_scope": approval["scope"],
-        "model": {"endpoint": BASE_URL, "name": MODEL, "used": model_used},
+        "model": {"endpoint": BASE_URL, "name": MODEL, "used": model_used, "stats": model_stats},
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "summary": {
             "executed": len(results),
