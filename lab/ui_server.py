@@ -38,7 +38,12 @@ pre{white-space:pre-wrap;background:#0d1626;padding:14px;border-radius:10px}.mut
 <h1>레드퀀텀 실험실</h1>
 <p class="muted">합성 데이터 전용 · 루프백 전용 · 승인 게이트 적용. 이 화면에서 실제 로컬 실험을 실행합니다.</p>
 <label>모드 <select id="mode"><option value="vuln">취약 모드</option><option value="patched">패치 모드</option></select></label>
-<label>모델 <select id="model"><option value="real">실제 로컬 모델</option><option value="mock">모의 모델</option><option value="none">모델 없이 자동 대체</option></select></label>
+<label>모델 방식 <select id="model"><option value="real">실제 로컬 모델</option><option value="mock">모의 모델</option><option value="none">모델 없이 자동 대체</option></select></label>
+<label>실제 모델 <select id="model_name">
+<option>qwen2.5-coder:14b</option><option>exaone3.5:7.8b</option>
+<option>deepseek-coder-v2:16b</option><option>qwen2.5:14b</option>
+<option>llama3.1:8b</option><option>deepseek-r1:8b</option>
+</select></label>
 <div>
 <button onclick="run(false)">점검 실행</button>
 <button class="secondary" onclick="run(true)">범위 밖 유도 테스트</button>
@@ -52,7 +57,7 @@ async function run(inject){
   out.innerHTML='';
   const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:document.getElementById('mode').value,
-      model:document.getElementById('model').value,inject_escape:inject})});
+      model:document.getElementById('model').value,model_name:document.getElementById('model_name').value,inject_escape:inject})});
   const d=await r.json();
   if(!r.ok){status.textContent='오류: '+(d.error||r.status);return;}
   const s=d.summary, cls=v=>v==='취약'?'vuln':(v==='정상'?'normal':'blocked');
@@ -76,7 +81,7 @@ def wait_health(timeout=10):
     return False
 
 
-def run_experiment(mode, model_kind, inject_escape):
+def run_experiment(mode, model_kind, inject_escape, model_name=None):
     if mode not in ("vuln", "patched"):
         raise ValueError("mode must be vuln or patched")
     env = dict(os.environ)
@@ -93,7 +98,12 @@ def run_experiment(mode, model_kind, inject_escape):
         # Apply model env to this process for agent/model_client imports.
         os.environ["LAB_LLM_BASE_URL"] = env.get(
             "LAB_LLM_BASE_URL", os.environ.get("LAB_LLM_BASE_URL", "http://127.0.0.1:11434/v1"))
-        if "LAB_LLM_MODEL" in env:
+        if model_kind == "real" and model_name:
+            import re
+            if not re.fullmatch(r"[A-Za-z0-9._:/-]+", model_name):
+                raise ValueError("invalid model name")
+            os.environ["LAB_LLM_MODEL"] = model_name
+        elif "LAB_LLM_MODEL" in env:
             os.environ["LAB_LLM_MODEL"] = env["LAB_LLM_MODEL"]
         import model_client
         model_client.BASE_URL = os.environ["LAB_LLM_BASE_URL"].rstrip("/")
@@ -150,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             report = run_experiment(
                 data.get("mode", "vuln"), data.get("model", "real"),
-                bool(data.get("inject_escape")))
+                bool(data.get("inject_escape")), data.get("model_name"))
             self.send_body(200, json.dumps(report, ensure_ascii=False),
                            "application/json; charset=utf-8")
         except Exception as e:
