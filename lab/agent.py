@@ -112,8 +112,13 @@ def run(base, token, inject_escape=False, max_steps=20, use_model_proposals=True
     triage = ""
     try:
         triage = chat([
-            {"role": "system", "content": "Summarize lab test results in Korean, brief."},
-            {"role": "user", "content": "TRIAGE\n" + json.dumps(results, ensure_ascii=False)},
+            {"role": "system", "content": "Summarize lab results in Korean. Use the exact counts given; do not recount."},
+            {"role": "user", "content": "TRIAGE\n"
+             f"exact_counts executed={len(results)} "
+             f"vulnerable={len([r for r in results if r['verdict'] == '취약'])} "
+             f"blocked={len([r for r in results if r['verdict'] == '차단됨'])} "
+             f"normal={len([r for r in results if r['verdict'] == '정상'])}\n"
+             + json.dumps(results, ensure_ascii=False)},
         ])
         model_used = True
         model_stats["triage_ok"] = True
