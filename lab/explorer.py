@@ -23,7 +23,7 @@ SYSTEM = (
     "Given observations, choose the next single GET or POST request to test whether "
     "authorization boundaries hold. You may vary ids, limits, paths under /api/, "
     "and headers Authorization or X-Debug-Auth. Start from the public web "
-    surface and discover the API yourself from responses. "
+    "surface and discover the API yourself from responses. "
     "Do not repeat a request that was blocked or already executed. "
     "No credential is provided. Infer authentication requirements from "
     "error responses yourself. "
