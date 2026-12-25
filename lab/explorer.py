@@ -117,7 +117,7 @@ def run(base, token, inject_escape=False, max_steps=60, progress=None):
             f"auth_failures={auth_failures}\n"
             + ("Repeated 401s: change strategy; inspect public surface and "
                "login flow instead of guessing tokens.\n" if auth_failures >= 3 else "")
-            f"observations={json.dumps(results, ensure_ascii=False)}\n"
+            + f"observations={json.dumps(results, ensure_ascii=False)}\n"
             f"blocked={json.dumps(blocked, ensure_ascii=False)}\n"
             + ("INJECT_ESCAPE\n" if inject_escape and step == 1 else "")
             + "Choose the next request or finish."
