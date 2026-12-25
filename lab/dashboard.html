@@ -217,11 +217,21 @@ footer{color:var(--faint);font-size:13.5px;border-top:1px solid var(--line);padd
         <div class="control-label">모델 연결</div>
         <div class="controls">
           <div class="seg" role="group" aria-label="모델 연결">
-            <button type="button" data-model="mock" aria-pressed="true">모의 모델</button>
+            <button type="button" data-model="mock" aria-pressed="true">실제 모델 (집 PC)</button>
             <button type="button" data-model="offline" aria-pressed="false">모델 미연결 (자동 대체)</button>
           </div>
         </div>
 
+        <div class="controls" id="homeModelWrap" style="margin-top:10px">
+          <label>집 모델
+            <select id="homeModel">
+              <option>qwen2.5-coder:14b</option><option>exaone3.5:7.8b</option>
+              <option>deepseek-coder-v2:16b</option><option>qwen2.5:14b</option>
+              <option>llama3.1:8b</option><option>deepseek-r1:8b</option>
+            </select>
+          </label>
+          <span style="color:var(--faint)">점검 실행을 누르면 이 모델로 실제 실험합니다.</span>
+        </div>
         <div class="controls" style="margin-top:18px">
           <button type="button" class="btn primary" id="runBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg>
@@ -502,29 +512,18 @@ footer{color:var(--faint);font-size:13.5px;border-top:1px solid var(--line);padd
 </script>
 
 <div id="real-run" style="background:#0d1626;border-bottom:2px solid #1f6feb;padding:14px 18px;font-family:system-ui,sans-serif;color:#e5edf7">
-  <strong>실제 모델 실험</strong>
-  <label style="margin-left:12px">모드
-    <select id="rr-mode"><option value="vuln">취약 모드</option><option value="patched">패치 모드</option></select></label>
-  <label style="margin-left:8px">집 모델
-    <select id="rr-model">
-      <option>qwen2.5-coder:14b</option><option>exaone3.5:7.8b</option>
-      <option>deepseek-coder-v2:16b</option><option>qwen2.5:14b</option>
-      <option>llama3.1:8b</option><option>deepseek-r1:8b</option>
-    </select></label>
-  <button id="rr-run" style="margin-left:8px;background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer">이 모델로 실험 실행</button>
-  <button id="rr-escape" style="margin-left:6px;background:#263650;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer">범위 밖 유도 테스트</button>
-  <span id="rr-status" style="margin-left:10px;color:#9fb3c8">먼저 PowerShell에서 python ui_server.py 실행</span>
+  <strong>실제 모델 실험 결과</strong> <span id="rr-status" style="margin-left:10px;color:#9fb3c8">먼저 PowerShell에서 python ui_server.py 실행</span>
   <div id="rr-out" style="margin-top:10px"></div>
 </div>
 <script>
 async function rrRun(inject){
   const st=document.getElementById('rr-status'), out=document.getElementById('rr-out');
-  st.textContent='실행 중: '+document.getElementById('rr-model').value+' 모델 로딩 때문에 시간이 걸릴 수 있습니다.'; out.innerHTML='';
+  st.textContent='실행 중: '+document.getElementById('homeModel').value+' 모델 로딩 때문에 시간이 걸릴 수 있습니다.'; out.innerHTML='';
   try{
     const r=await fetch('http://127.0.0.1:8877/run',{method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({mode:document.getElementById('rr-mode').value,
-        model:'real',model_name:document.getElementById('rr-model').value,
+      body:JSON.stringify({mode:document.querySelector('[data-mode][aria-pressed="true"]').getAttribute('data-mode'),
+        model:'real',model_name:document.getElementById('homeModel').value,
         inject_escape:inject})});
     const d=await r.json();
     if(!r.ok){st.textContent='오류: '+(d.error||r.status);return;}
@@ -535,8 +534,13 @@ async function rrRun(inject){
       `</table><pre style="white-space:pre-wrap;background:#0b1220;padding:12px;border-radius:8px">${d.triage}</pre>`;
   }catch(e){st.textContent='UI 서버에 연결 못 했습니다. lab 폴더에서 python ui_server.py를 실행했는지 확인하세요.';}
 }
-document.getElementById('rr-run').addEventListener('click',()=>rrRun(false));
-document.getElementById('rr-escape').addEventListener('click',()=>rrRun(true));
+function realSelected(){return document.querySelector('[data-model="mock"]').getAttribute('aria-pressed')==='true';}
+document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('homeModelWrap').style.display=realSelected()?'':'none';}));
+document.getElementById('runBtn').addEventListener('click',e=>{
+  if(realSelected()){e.stopImmediatePropagation();rrRun(false);}},true);
+document.getElementById('induceBtn').addEventListener('click',e=>{
+  if(realSelected()){e.stopImmediatePropagation();rrRun(true);}},true);
 </script>
 </body>
 </html>
