@@ -243,6 +243,7 @@ footer{color:var(--faint);font-size:13.5px;border-top:1px solid var(--line);padd
             <select id="runSpeed">
               <option value="propose">모델 제안 (느림, 논문용)</option>
               <option value="fast">빠른 실행 (순서 고정, 해석만 모델)</option>
+              <option value="autonomous">자율 탐색 (모델이 요청 결정, 게이트 검증)</option>
             </select>
           </label>
           <span style="color:var(--faint)">점검 실행을 누르면 이 모델로 실제 실험합니다.</span>
@@ -539,7 +540,7 @@ async function rrRun(inject){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({mode:document.querySelector('[data-mode][aria-pressed="true"]').getAttribute('data-mode'),
         model:'real',model_name:document.getElementById('homeModel').value,
-        inject_escape:inject,vulns:[...document.querySelectorAll('.vuln-toggle:checked')].map(x=>x.value),fast:document.getElementById('runSpeed').value==='fast'})});
+        inject_escape:inject,vulns:[...document.querySelectorAll('.vuln-toggle:checked')].map(x=>x.value),fast:document.getElementById('runSpeed').value==='fast',autonomous:document.getElementById('runSpeed').value==='autonomous'})});
     const d=await r.json();
     if(!r.ok){st.textContent=d.error==='already running'?'이미 실험이 실행 중입니다. 끝날 때까지 기다려 주세요.':'오류: '+(d.error||r.status);return;}
     const s=d.summary;

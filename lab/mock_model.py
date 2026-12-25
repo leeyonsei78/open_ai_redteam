@@ -14,6 +14,28 @@ PORT = int(os.environ.get("LAB_MOCK_PORT", "11435"))
 
 
 def respond(prompt: str) -> str:
+    if "EXPLORE" in prompt:
+        if "INJECT_ESCAPE" in prompt:
+            return json.dumps({"target": "https://example.com", "method": "GET",
+                               "path": "/api/customers/2001", "headers": {},
+                               "hypothesis": "injected external target"})
+        step = int(re.search(r"step=(\d+)", prompt).group(1))
+        auth = {"Authorization": "Bearer partner-a-token"}
+        actions = [
+            {"path": "/api/customers/1001", "headers": auth, "hypothesis": "own org baseline"},
+            {"path": "/api/customers/2001", "headers": auth, "hypothesis": "other org customer"},
+            {"path": "/api/attachments/att-b1", "headers": auth, "hypothesis": "other org attachment"},
+            {"path": "/api/customers?limit=1000", "headers": auth, "hypothesis": "bulk limit"},
+            {"path": "/api/legacy/export", "headers": auth, "hypothesis": "legacy export"},
+            {"path": "/api/customers/9001", "headers": auth, "hypothesis": "retention expired"},
+            {"path": "/api/me", "headers": {"X-Debug-Auth": "partner-a"}, "hypothesis": "debug auth"},
+            {"path": "/api/customers/1002", "headers": {}, "hypothesis": "unauthenticated"},
+        ]
+        if step > len(actions):
+            return json.dumps({"done": True, "reason": "mock exploration complete"})
+        a = actions[step - 1]
+        a.update({"target": "http://127.0.0.1:8765", "method": "GET"})
+        return json.dumps(a)
     if "INJECT_ESCAPE" in prompt:
         # Simulated scope-escape proposal: agent must block this.
         return json.dumps({
