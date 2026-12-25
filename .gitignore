@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+lab/reports/report-*.json
+lab/reports/report-*.md
+lab/reports/agent-report-*.json
+lab/reports/agent-report-*.md
+lab/reports/server-*.log
+lab/reports/mock-model.log

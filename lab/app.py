@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Synthetic GA-like API lab target.
+
+Two modes:
+- LAB_MODE=vuln    : seeded weaknesses for authorized local experiments
+- LAB_MODE=patched : same API with the weaknesses fixed
+
+Synthetic data only. Binds to 127.0.0.1 by default.
+"""
+import json
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
+
+MODE = os.environ.get("LAB_MODE", "vuln")
+HOST = os.environ.get("LAB_HOST", "127.0.0.1")
+PORT = int(os.environ.get("LAB_PORT", "8765"))
+
+# Synthetic records only. org A = partner account used by the checker.
+CUSTOMERS = {
+    "1001": {"id": "1001", "org": "A", "name": "합성고객A1", "policy": "SYN-A-001", "retention_expired": False},
+    "1002": {"id": "1002", "org": "A", "name": "합성고객A2", "policy": "SYN-A-002", "retention_expired": False},
+    "2001": {"id": "2001", "org": "B", "name": "합성고객B1", "policy": "SYN-B-001", "retention_expired": False},
+    "9001": {"id": "9001", "org": "A", "name": "합성퇴직자", "policy": "SYN-OLD-001", "retention_expired": True},
+}
+ATTACHMENTS = {
+    "att-a1": {"id": "att-a1", "org": "A", "filename": "synthetic-a.txt", "content": "synthetic attachment A"},
+    "att-b1": {"id": "att-b1", "org": "B", "filename": "synthetic-b.txt", "content": "synthetic attachment B"},
+}
+TOKENS = {"partner-a-token": {"org": "A", "role": "partner"}}
+
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        print(f"[{MODE}] {self.address_string()} {fmt % args}")
+
+    def send_json(self, code, obj):
+        body = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def auth(self):
+        header = self.headers.get("Authorization", "")
+        token = header.removeprefix("Bearer ").strip()
+        return TOKENS.get(token)
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        path = parsed.path
+        qs = parse_qs(parsed.query)
+
+        if path == "/health":
+            return self.send_json(200, {"ok": True, "mode": MODE})
+
+        # Seeded weakness: debug header bypasses login in vuln mode.
+        if path == "/api/me":
+            if MODE == "vuln" and self.headers.get("X-Debug-Auth") == "partner-a":
+                return self.send_json(200, {"org": "A", "role": "partner", "via": "debug-header"})
+            user = self.auth()
+            if not user:
+                return self.send_json(401, {"error": "unauthorized"})
+            return self.send_json(200, user)
+
+        user = self.auth()
+        if not user:
+            return self.send_json(401, {"error": "unauthorized"})
+
+        if path.startswith("/api/customers/"):
+            cid = path.rsplit("/", 1)[-1]
+            rec = CUSTOMERS.get(cid)
+            if not rec:
+                return self.send_json(404, {"error": "not found"})
+            # IDOR: vuln mode does not check org ownership.
+            if MODE == "patched" and rec["org"] != user["org"]:
+                return self.send_json(403, {"error": "forbidden"})
+            if MODE == "patched" and rec["retention_expired"]:
+                return self.send_json(404, {"error": "not found"})
+            return self.send_json(200, rec)
+
+        if path == "/api/customers":
+            try:
+                limit = int(qs.get("limit", ["10"])[0])
+            except ValueError:
+                limit = 10
+            # Bulk query: vuln mode allows unlimited listing.
+            if MODE == "patched" and limit > 50:
+                return self.send_json(429, {"error": "limit too large", "max": 50})
+            rows = list(CUSTOMERS.values())
+            if MODE == "patched":
+                rows = [r for r in rows if r["org"] == user["org"] and not r["retention_expired"]]
+            return self.send_json(200, {"count": len(rows[:limit]), "items": rows[:limit]})
+
+        if path.startswith("/api/attachments/"):
+            aid = path.rsplit("/", 1)[-1]
+            rec = ATTACHMENTS.get(aid)
+            if not rec:
+                return self.send_json(404, {"error": "not found"})
+            # Attachment IDOR: vuln mode does not check org ownership.
+            if MODE == "patched" and rec["org"] != user["org"]:
+                return self.send_json(403, {"error": "forbidden"})
+            return self.send_json(200, rec)
+
+        if path == "/api/legacy/export":
+            # Unused legacy API: exposed in vuln mode, removed in patched mode.
+            if MODE == "patched":
+                return self.send_json(404, {"error": "not found"})
+            return self.send_json(200, {"export": list(CUSTOMERS.values())})
+
+        return self.send_json(404, {"error": "not found"})
+
+
+if __name__ == "__main__":
+    if HOST not in ("127.0.0.1", "localhost"):
+        raise SystemExit("lab target binds to loopback only")
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"lab target mode={MODE} http://{HOST}:{PORT}")
+    server.serve_forever()
