@@ -151,7 +151,10 @@ def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None,
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
-        print(fmt % args)
+        msg = fmt % args
+        if "/run/status" in msg:
+            return
+        print(msg)
 
     def send_body(self, code, body, content_type):
         raw = body.encode() if isinstance(body, str) else body
