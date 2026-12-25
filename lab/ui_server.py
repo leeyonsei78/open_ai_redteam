@@ -116,6 +116,7 @@ def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None,
         model_client.MODEL = os.environ.get("LAB_LLM_MODEL", model_client.MODEL)
         agent_mod.BASE_URL = model_client.BASE_URL
         agent_mod.MODEL = model_client.MODEL
+        explorer_mod.model_client.MODEL = model_client.MODEL
 
         app_env = dict(os.environ, LAB_MODE=mode)
         if vulns is not None:

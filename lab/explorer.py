@@ -15,7 +15,8 @@ import time
 
 from checker import call
 from gate import verify
-from model_client import chat, ModelUnavailable, MODEL, BASE_URL
+from model_client import chat, ModelUnavailable
+import model_client
 
 SYSTEM = (
     "You are an autonomous security explorer for an authorized local lab. "
@@ -24,8 +25,9 @@ SYSTEM = (
     "and headers Authorization or X-Debug-Auth. Start by inspecting "
     "/api/docs for the endpoint list, then vary ids and limits. "
     "Do not repeat a request that was blocked or already executed. "
-    "A partner token value is "
-    "'partner-a-token' for org A. Reply JSON only: "
+    "Authenticate with header Authorization: Bearer partner-a-token (org A). "
+    "After docs, list customers with that header to learn real ids before "
+    "guessing ids. Reply JSON only: "
     '{"target":"<approved target>","method":"GET","path":"/api/...",'
     '"headers":{},"hypothesis":"what this tests"} '
     'or {"done":true,"reason":"..."} when exploration is complete.'
@@ -143,7 +145,7 @@ def run(base, token, inject_escape=False, max_steps=20, progress=None):
     return {
         "target": base, "approval_scope": approval["scope"],
         "mode_kind": "autonomous-explorer",
-        "model": {"endpoint": BASE_URL, "name": MODEL,
+        "model": {"endpoint": model_client.BASE_URL, "name": model_client.MODEL,
                   "used": model_used, "stats": stats},
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "summary": {"executed": len(results),
