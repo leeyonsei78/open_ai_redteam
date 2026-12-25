@@ -128,7 +128,7 @@ def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None,
         if not wait_health():
             raise RuntimeError("lab target did not start (port 8765 may be in use)")
         print(f"실험 시작: mode={mode}, model_kind={model_kind}, "
-              f"model={model_client.MODEL}, vulns={chosen}", flush=True)
+              f"model={model_client.MODEL}, vulns={chosen}, autonomous={autonomous}, fast={fast}", flush=True)
         token = issue(TARGET, ["api-checklist"], 30)
         if autonomous:
             report = explorer_mod.run(TARGET, token, inject_escape=inject_escape)
