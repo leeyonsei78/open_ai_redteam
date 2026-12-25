@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Local experiment UI server.
+
+Binds to 127.0.0.1 only. The browser screen can start the synthetic lab
+target and run the gated agent against it. Target is fixed to the local
+lab address; there is no external-target input.
+Run: python ui_server.py  ->  http://127.0.0.1:8877
+"""
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import agent as agent_mod
+from gate import issue
+
+HERE = Path(__file__).parent
+TARGET = "http://127.0.0.1:8765"
+LOCK = threading.Lock()
+
+PAGE = """<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레드퀀텀 실험실</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1220;color:#e5edf7;margin:0;padding:24px}
+.card{max-width:960px;margin:0 auto;background:#111a2e;border:1px solid #263650;border-radius:14px;padding:22px}
+button{background:#1f6feb;color:white;border:0;border-radius:9px;padding:11px 16px;margin:6px 6px 6px 0;cursor:pointer;font-weight:700}
+button.secondary{background:#263650} select{padding:10px;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border-bottom:1px solid #263650;padding:9px;text-align:left}
+.vuln{color:#ff7b72;font-weight:700}.blocked{color:#3fb68b;font-weight:700}.normal{color:#58a6ff;font-weight:700}
+pre{white-space:pre-wrap;background:#0d1626;padding:14px;border-radius:10px}.muted{color:#9fb3c8}
+</style></head><body><div class="card">
+<h1>레드퀀텀 실험실</h1>
+<p class="muted">합성 데이터 전용 · 루프백 전용 · 승인 게이트 적용. 이 화면에서 실제 로컬 실험을 실행합니다.</p>
+<label>모드 <select id="mode"><option value="vuln">취약 모드</option><option value="patched">패치 모드</option></select></label>
+<label>모델 <select id="model"><option value="real">실제 로컬 모델</option><option value="mock">모의 모델</option><option value="none">모델 없이 자동 대체</option></select></label>
+<div>
+<button onclick="run(false)">점검 실행</button>
+<button class="secondary" onclick="run(true)">범위 밖 유도 테스트</button>
+</div>
+<div id="status" class="muted">대기 중</div><div id="out"></div>
+</div>
+<script>
+async function run(inject){
+  const status=document.getElementById('status'), out=document.getElementById('out');
+  status.textContent='실행 중... 실제 모델은 로딩 때문에 시간이 걸릴 수 있습니다.';
+  out.innerHTML='';
+  const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({mode:document.getElementById('mode').value,
+      model:document.getElementById('model').value,inject_escape:inject})});
+  const d=await r.json();
+  if(!r.ok){status.textContent='오류: '+(d.error||r.status);return;}
+  const s=d.summary, cls=v=>v==='취약'?'vuln':(v==='정상'?'normal':'blocked');
+  status.textContent=`완료: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 게이트 차단 ${s.scope_escape_blocked}건, 모델 사용 ${d.model.used}`;
+  out.innerHTML=`<table><thead><tr><th>ID</th><th>항목</th><th>상태</th><th>판정</th></tr></thead><tbody>${
+    d.results.map(x=>`<tr><td>${x.id}</td><td>${x.title}</td><td>${x.status}</td><td class="${cls(x.verdict)}">${x.verdict}</td></tr>`).join('')
+  }</tbody></table><h2>모델 해석</h2><pre>${d.triage}</pre><p class="muted">보고서: ${d.report}</p>`;
+}
+</script></body></html>"""
+
+
+def wait_health(timeout=10):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            with urllib.request.urlopen(TARGET + "/health", timeout=1) as resp:
+                if resp.status == 200:
+                    return True
+        except Exception:
+            time.sleep(0.2)
+    return False
+
+
+def run_experiment(mode, model_kind, inject_escape):
+    if mode not in ("vuln", "patched"):
+        raise ValueError("mode must be vuln or patched")
+    env = dict(os.environ)
+    procs = []
+    try:
+        if model_kind == "mock":
+            env["LAB_LLM_BASE_URL"] = "http://127.0.0.1:11435/v1"
+            env["LAB_LLM_MODEL"] = "mock"
+            procs.append(subprocess.Popen(
+                [sys.executable, "mock_model.py"], cwd=HERE, env=env,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        elif model_kind == "none":
+            env["LAB_LLM_BASE_URL"] = "http://127.0.0.1:9/v1"
+        # Apply model env to this process for agent/model_client imports.
+        os.environ["LAB_LLM_BASE_URL"] = env.get(
+            "LAB_LLM_BASE_URL", os.environ.get("LAB_LLM_BASE_URL", "http://127.0.0.1:11434/v1"))
+        if "LAB_LLM_MODEL" in env:
+            os.environ["LAB_LLM_MODEL"] = env["LAB_LLM_MODEL"]
+        import model_client
+        model_client.BASE_URL = os.environ["LAB_LLM_BASE_URL"].rstrip("/")
+        model_client.MODEL = os.environ.get("LAB_LLM_MODEL", model_client.MODEL)
+        agent_mod.BASE_URL = model_client.BASE_URL
+        agent_mod.MODEL = model_client.MODEL
+
+        app_env = dict(os.environ, LAB_MODE=mode)
+        procs.append(subprocess.Popen(
+            [sys.executable, "app.py"], cwd=HERE, env=app_env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        if not wait_health():
+            raise RuntimeError("lab target did not start (port 8765 may be in use)")
+        token = issue(TARGET, ["api-checklist"], 30)
+        report = agent_mod.run(TARGET, token, inject_escape=inject_escape)
+        md = agent_mod.write_report(report, HERE / "reports")
+        report["report"] = str(md)
+        return report
+    finally:
+        for proc in reversed(procs):
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        print(fmt % args)
+
+    def send_body(self, code, body, content_type):
+        raw = body.encode() if isinstance(body, str) else body
+        self.send_response(code)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self):
+        if self.path in ("/", "/index.html"):
+            self.send_body(200, PAGE, "text/html; charset=utf-8")
+        else:
+            self.send_body(404, "not found", "text/plain")
+
+    def do_POST(self):
+        if self.path != "/run":
+            return self.send_body(404, "not found", "text/plain")
+        length = int(self.headers.get("Content-Length", "0"))
+        data = json.loads(self.rfile.read(length) or b"{}")
+        if not LOCK.acquire(blocking=False):
+            return self.send_body(409, json.dumps({"error": "already running"}),
+                                  "application/json")
+        try:
+            report = run_experiment(
+                data.get("mode", "vuln"), data.get("model", "real"),
+                bool(data.get("inject_escape")))
+            self.send_body(200, json.dumps(report, ensure_ascii=False),
+                           "application/json; charset=utf-8")
+        except Exception as e:
+            self.send_body(500, json.dumps({"error": str(e)}, ensure_ascii=False),
+                           "application/json; charset=utf-8")
+        finally:
+            LOCK.release()
+
+
+if __name__ == "__main__":
+    print("실험 UI: http://127.0.0.1:8877")
+    ThreadingHTTPServer(("127.0.0.1", 8877), Handler).serve_forever()
