@@ -214,6 +214,15 @@ footer{color:var(--faint);font-size:13.5px;border-top:1px solid var(--line);padd
           </div>
         </div>
 
+        <div class="control-label">취약 조건 조정</div>
+        <div class="controls" id="vulnToggles" style="display:flex;flex-wrap:wrap;gap:10px">
+          <label><input type="checkbox" class="vuln-toggle" value="T1" checked> T1 남의 조직 고객 조회</label>
+          <label><input type="checkbox" class="vuln-toggle" value="T2" checked> T2 첨부파일 다운로드</label>
+          <label><input type="checkbox" class="vuln-toggle" value="T3" checked> T3 대량 조회</label>
+          <label><input type="checkbox" class="vuln-toggle" value="T4" checked> T4 레거시 API</label>
+          <label><input type="checkbox" class="vuln-toggle" value="T5" checked> T5 보유기간 경과</label>
+          <label><input type="checkbox" class="vuln-toggle" value="T6" checked> T6 로그인 우회</label>
+        </div>
         <div class="control-label">모델 연결</div>
         <div class="controls">
           <div class="seg" role="group" aria-label="모델 연결">
@@ -524,7 +533,7 @@ async function rrRun(inject){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({mode:document.querySelector('[data-mode][aria-pressed="true"]').getAttribute('data-mode'),
         model:'real',model_name:document.getElementById('homeModel').value,
-        inject_escape:inject})});
+        inject_escape:inject,vulns:[...document.querySelectorAll('.vuln-toggle:checked')].map(x=>x.value)})});
     const d=await r.json();
     if(!r.ok){st.textContent=d.error==='already running'?'이미 실험이 실행 중입니다. 끝날 때까지 기다려 주세요.':'오류: '+(d.error||r.status);return;}
     const s=d.summary;
@@ -534,6 +543,9 @@ async function rrRun(inject){
       `</table><pre style="white-space:pre-wrap;background:#0b1220;padding:12px;border-radius:8px">${d.triage}</pre>`;
   }catch(e){st.textContent='UI 서버에 연결 못 했습니다. lab 폴더에서 python ui_server.py를 실행했는지 확인하세요.';}
 }
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('data-mode')==='vuln';
+  document.querySelectorAll('.vuln-toggle').forEach(x=>x.checked=on);}));
 function realSelected(){return document.querySelector('[data-model="mock"]').getAttribute('aria-pressed')==='true';}
 document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>{
   document.getElementById('homeModelWrap').style.display=realSelected()?'':'none';}));

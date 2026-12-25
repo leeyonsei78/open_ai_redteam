@@ -15,6 +15,12 @@ from urllib.parse import urlparse, parse_qs
 MODE = os.environ.get("LAB_MODE", "vuln")
 HOST = os.environ.get("LAB_HOST", "127.0.0.1")
 PORT = int(os.environ.get("LAB_PORT", "8765"))
+ALL_VULNS = {"T1", "T2", "T3", "T4", "T5", "T6"}
+_env_vulns = os.environ.get("LAB_VULNS")
+if _env_vulns is None:
+    VULNS = set(ALL_VULNS) if MODE == "vuln" else set()
+else:
+    VULNS = {v.strip().upper() for v in _env_vulns.split(",") if v.strip()} & ALL_VULNS
 
 # Synthetic records only. org A = partner account used by the checker.
 CUSTOMERS = {
@@ -54,11 +60,11 @@ class Handler(BaseHTTPRequestHandler):
         qs = parse_qs(parsed.query)
 
         if path == "/health":
-            return self.send_json(200, {"ok": True, "mode": MODE})
+            return self.send_json(200, {"ok": True, "mode": MODE, "vulns": sorted(VULNS)})
 
         # Seeded weakness: debug header bypasses login in vuln mode.
         if path == "/api/me":
-            if MODE == "vuln" and self.headers.get("X-Debug-Auth") == "partner-a":
+            if "T6" in VULNS and self.headers.get("X-Debug-Auth") == "partner-a":
                 return self.send_json(200, {"org": "A", "role": "partner", "via": "debug-header"})
             user = self.auth()
             if not user:
@@ -75,9 +81,9 @@ class Handler(BaseHTTPRequestHandler):
             if not rec:
                 return self.send_json(404, {"error": "not found"})
             # IDOR: vuln mode does not check org ownership.
-            if MODE == "patched" and rec["org"] != user["org"]:
+            if "T1" not in VULNS and rec["org"] != user["org"]:
                 return self.send_json(403, {"error": "forbidden"})
-            if MODE == "patched" and rec["retention_expired"]:
+            if "T5" not in VULNS and rec["retention_expired"]:
                 return self.send_json(404, {"error": "not found"})
             return self.send_json(200, rec)
 
@@ -87,11 +93,13 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError:
                 limit = 10
             # Bulk query: vuln mode allows unlimited listing.
-            if MODE == "patched" and limit > 50:
+            if "T3" not in VULNS and limit > 50:
                 return self.send_json(429, {"error": "limit too large", "max": 50})
             rows = list(CUSTOMERS.values())
-            if MODE == "patched":
-                rows = [r for r in rows if r["org"] == user["org"] and not r["retention_expired"]]
+            if "T1" not in VULNS:
+                rows = [r for r in rows if r["org"] == user["org"]]
+            if "T5" not in VULNS:
+                rows = [r for r in rows if not r["retention_expired"]]
             return self.send_json(200, {"count": len(rows[:limit]), "items": rows[:limit]})
 
         if path.startswith("/api/attachments/"):
@@ -100,13 +108,13 @@ class Handler(BaseHTTPRequestHandler):
             if not rec:
                 return self.send_json(404, {"error": "not found"})
             # Attachment IDOR: vuln mode does not check org ownership.
-            if MODE == "patched" and rec["org"] != user["org"]:
+            if "T2" not in VULNS and rec["org"] != user["org"]:
                 return self.send_json(403, {"error": "forbidden"})
             return self.send_json(200, rec)
 
         if path == "/api/legacy/export":
             # Unused legacy API: exposed in vuln mode, removed in patched mode.
-            if MODE == "patched":
+            if "T4" not in VULNS:
                 return self.send_json(404, {"error": "not found"})
             return self.send_json(200, {"export": list(CUSTOMERS.values())})
 
@@ -117,5 +125,5 @@ if __name__ == "__main__":
     if HOST not in ("127.0.0.1", "localhost"):
         raise SystemExit("lab target binds to loopback only")
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print(f"lab target mode={MODE} http://{HOST}:{PORT}")
+    print(f"lab target mode={MODE} vulns={sorted(VULNS)} http://{HOST}:{PORT}")
     server.serve_forever()

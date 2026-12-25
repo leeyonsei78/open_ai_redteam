@@ -84,7 +84,7 @@ def wait_health(timeout=10):
     return False
 
 
-def run_experiment(mode, model_kind, inject_escape, model_name=None):
+def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None):
     if mode not in ("vuln", "patched"):
         raise ValueError("mode must be vuln or patched")
     env = dict(os.environ)
@@ -115,16 +115,23 @@ def run_experiment(mode, model_kind, inject_escape, model_name=None):
         agent_mod.MODEL = model_client.MODEL
 
         app_env = dict(os.environ, LAB_MODE=mode)
+        if vulns is not None:
+            allowed = {"T1", "T2", "T3", "T4", "T5", "T6"}
+            chosen = [v for v in vulns if v in allowed]
+            app_env["LAB_VULNS"] = ",".join(chosen)
+        else:
+            chosen = None
         procs.append(subprocess.Popen(
             [sys.executable, "app.py"], cwd=HERE, env=app_env,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         if not wait_health():
             raise RuntimeError("lab target did not start (port 8765 may be in use)")
         print(f"실험 시작: mode={mode}, model_kind={model_kind}, "
-              f"model={model_client.MODEL}", flush=True)
+              f"model={model_client.MODEL}, vulns={chosen}", flush=True)
         token = issue(TARGET, ["api-checklist"], 30)
         report = agent_mod.run(TARGET, token, inject_escape=inject_escape)
         md = agent_mod.write_report(report, HERE / "reports")
+        report["config"] = {"mode": mode, "vulns": chosen}
         report["report"] = str(md)
         return report
     finally:
@@ -175,7 +182,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             report = run_experiment(
                 data.get("mode", "vuln"), data.get("model", "real"),
-                bool(data.get("inject_escape")), data.get("model_name"))
+                bool(data.get("inject_escape")), data.get("model_name"),
+                data.get("vulns"))
             self.send_body(200, json.dumps(report, ensure_ascii=False),
                            "application/json; charset=utf-8")
         except Exception as e:
