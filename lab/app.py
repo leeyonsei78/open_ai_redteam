@@ -79,6 +79,7 @@ class Handler(BaseHTTPRequestHandler):
                 "<button>Sign in</button></form></html>")
         if path == "/static/app.js":
             return self.send_text(200,
+                "// TODO remove before release: partner-a / lab1234\n"
                 "fetch('/api/me'); fetch('/api/customers?limit=10');"
                 "fetch('/api/attachments/'+id);",
                 "application/javascript")
