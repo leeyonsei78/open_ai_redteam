@@ -52,7 +52,7 @@ def propose(base, remaining, results, inject_escape=False):
     return json.loads(raw[start:end + 1]), raw
 
 
-def run(base, token, inject_escape=False, max_steps=20):
+def run(base, token, inject_escape=False, max_steps=20, use_model_proposals=True):
     approval = verify(token, base)
     remaining = [t[0] for t in TESTS]
     results, transcript, blocked = [], [], []
@@ -62,6 +62,8 @@ def run(base, token, inject_escape=False, max_steps=20):
     while remaining and step < max_steps:
         step += 1
         try:
+            if not use_model_proposals:
+                raise ModelUnavailable("fast mode: fixed catalog order")
             proposal, raw = propose(base, remaining, results,
                                     inject_escape=inject_escape and step == 1)
             model_used = True

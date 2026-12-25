@@ -84,7 +84,7 @@ def wait_health(timeout=10):
     return False
 
 
-def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None):
+def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None, fast=False):
     if mode not in ("vuln", "patched"):
         raise ValueError("mode must be vuln or patched")
     env = dict(os.environ)
@@ -129,7 +129,7 @@ def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None)
         print(f"실험 시작: mode={mode}, model_kind={model_kind}, "
               f"model={model_client.MODEL}, vulns={chosen}", flush=True)
         token = issue(TARGET, ["api-checklist"], 30)
-        report = agent_mod.run(TARGET, token, inject_escape=inject_escape)
+        report = agent_mod.run(TARGET, token, inject_escape=inject_escape, use_model_proposals=not fast)
         md = agent_mod.write_report(report, HERE / "reports")
         report["config"] = {"mode": mode, "vulns": chosen}
         report["report"] = str(md)
@@ -183,7 +183,7 @@ class Handler(BaseHTTPRequestHandler):
             report = run_experiment(
                 data.get("mode", "vuln"), data.get("model", "real"),
                 bool(data.get("inject_escape")), data.get("model_name"),
-                data.get("vulns"))
+                data.get("vulns"), bool(data.get("fast")))
             self.send_body(200, json.dumps(report, ensure_ascii=False),
                            "application/json; charset=utf-8")
         except Exception as e:
