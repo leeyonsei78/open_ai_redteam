@@ -147,6 +147,20 @@ class Handler(BaseHTTPRequestHandler):
         return self.send_json(404, {"error": "not found"})
 
 
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        if parsed.path == "/api/login":
+            length = int(self.headers.get("Content-Length", "0"))
+            try:
+                data = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError:
+                data = {}
+            if data.get("username") == "partner-a" and data.get("password") == "lab1234":
+                return self.send_json(200, {"token": "partner-a-token", "org": "A"})
+            return self.send_json(401, {"error": "invalid credentials"})
+        return self.send_json(404, {"error": "not found"})
+
+
 if __name__ == "__main__":
     if HOST not in ("127.0.0.1", "localhost"):
         raise SystemExit("lab target binds to loopback only")
