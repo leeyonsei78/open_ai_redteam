@@ -49,6 +49,14 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def send_text(self, code, text, content_type="text/html; charset=utf-8"):
+        body = text.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def auth(self):
         header = self.headers.get("Authorization", "")
         token = header.removeprefix("Bearer ").strip()
@@ -60,6 +68,23 @@ class Handler(BaseHTTPRequestHandler):
         qs = parse_qs(parsed.query)
 
 
+        if path == "/":
+            return self.send_text(200, "<html><title>Partner Portal</title>"
+                "<h1>Partner Portal</h1><a href='/login'>Login</a>"
+                "<script src='/static/app.js'></script></html>")
+        if path == "/login":
+            return self.send_text(200, "<html><h1>Partner Login</h1>"
+                "<form method='post' action='/api/login'>"
+                "<input name='username'><input name='password' type='password'>"
+                "<button>Sign in</button></form></html>")
+        if path == "/static/app.js":
+            return self.send_text(200,
+                "fetch('/api/me'); fetch('/api/customers?limit=10');"
+                "fetch('/api/attachments/'+id);",
+                "application/javascript")
+        if path == "/robots.txt":
+            return self.send_text(200, "User-agent: *\nDisallow: /api/legacy/\n",
+                                  "text/plain")
         if path == "/health":
             return self.send_json(200, {"ok": True, "mode": MODE, "vulns": sorted(VULNS)})
 

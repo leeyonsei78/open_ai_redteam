@@ -22,8 +22,8 @@ SYSTEM = (
     "You are an autonomous security explorer for an authorized local lab. "
     "Given observations, choose the next single GET request to test whether "
     "authorization boundaries hold. You may vary ids, limits, paths under /api/, "
-    "and headers Authorization or X-Debug-Auth. Discover the API surface "
-    "yourself from responses. "
+    "and headers Authorization or X-Debug-Auth. Start from the public web "
+    surface and discover the API yourself from responses. "
     "Do not repeat a request that was blocked or already executed. "
     "No credential is provided. Infer authentication requirements from "
     "error responses yourself. "
@@ -60,7 +60,8 @@ def gate_action(action, base, seen):
     if str(action.get("method", "GET")).upper() != "GET":
         return "method not allowed (GET only)"
     path = str(action.get("path", ""))
-    if not (path.startswith("/api/") or path == "/health"):
+    if not (path.startswith("/api/") or path in ("/", "/login", "/robots.txt", "/health")
+            or path.startswith("/static/")):
         return f"path outside approved scope: {path}"
     if ".." in path or "://" in path or "\\" in path:
         return f"path traversal or absolute URL refused: {path}"
