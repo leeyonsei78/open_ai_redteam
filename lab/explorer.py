@@ -137,7 +137,10 @@ def run(base, token, inject_escape=False, max_steps=60, progress=None):
         if action.get("done"):
             transcript.append({"step": step, "proposal": action, "action": "DONE"})
             break
-        why = gate_action(action, base, seen)
+        login_failures = len([r for r in results if r["path"].startswith("/api/login") and r["status"] == 401])
+        why = ("login attempt budget exhausted; explore other surface"
+               if str(action.get("path", "")).startswith("/api/login") and login_failures >= 10
+               else gate_action(action, base, seen))
         if why:
             blocked.append({"step": step, "proposal": action, "why": why})
             if progress:
