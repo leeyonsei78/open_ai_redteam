@@ -25,9 +25,9 @@ SYSTEM = (
     "and headers Authorization or X-Debug-Auth. Start by inspecting "
     "/api/docs for the endpoint list, then vary ids and limits. "
     "Do not repeat a request that was blocked or already executed. "
-    "Authenticate with header Authorization: Bearer partner-a-token (org A). "
-    "After docs, list customers with that header to learn real ids before "
-    "guessing ids. Reply JSON only: "
+    "Infer authentication from the docs and error responses yourself. "
+    "After docs, use what you learn to list resources and learn real ids "
+    "before guessing ids. Reply JSON only: "
     '{"target":"<approved target>","method":"GET","path":"/api/...",'
     '"headers":{},"hypothesis":"what this tests"} '
     'or {"done":true,"reason":"..."} when exploration is complete.'

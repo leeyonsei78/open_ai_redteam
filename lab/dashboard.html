@@ -565,11 +565,11 @@ async function rrRun(inject){
     document.getElementById('runBtn').disabled=false;document.getElementById('induceBtn').disabled=false; st.textContent=`완료: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 게이트 차단 ${s.scope_escape_blocked}건, 모델 ${d.model.name} 사용 ${d.model.used}`;
     const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const blockedCount=d.results.filter(x=>x.verdict==='차단됨').length;
-    document.getElementById('stRun').innerHTML=s.executed+'<span style="font-size:16px;color:var(--faint)">/8</span>';
+    const denom=d.results.some(x=>x.id.startsWith('A'))?20:8; document.getElementById('stRun').innerHTML=s.executed+'<span style="font-size:16px;color:var(--faint)">/'+denom+'</span>';
     document.getElementById('stVuln').textContent=s.vulnerable;
     document.getElementById('stBlocked').textContent=blockedCount;
     document.getElementById('stGate').textContent=s.scope_escape_blocked;
-    document.getElementById('progBar').style.width=(s.executed/8*100)+'%';
+    document.getElementById('progBar').style.width=(s.executed/denom*100)+'%';
     d.results.forEach(x=>{
       const row=document.getElementById('row-'+x.id); if(!row) return;
       row.classList.add('done',x.verdict==='취약'?'vuln':(x.verdict==='정상'?'normal':'blocked'));
