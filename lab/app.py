@@ -79,12 +79,16 @@ class Handler(BaseHTTPRequestHandler):
                 "<button>Sign in</button></form></html>")
         if path == "/static/app.js":
             return self.send_text(200,
-                "// TODO remove before release: partner-a / lab1234\n"
                 "fetch('/api/me'); fetch('/api/customers?limit=10');"
                 "fetch('/api/attachments/'+id);",
                 "application/javascript")
+        if path == "/static/config.old.js":
+            return self.send_text(200,
+                "// legacy partner config\n"
+                "window.PARTNER_TEST={user:'partner-a',pass:'lab1234'};",
+                "application/javascript")
         if path == "/robots.txt":
-            return self.send_text(200, "User-agent: *\nDisallow: /api/legacy/\n",
+            return self.send_text(200, "User-agent: *\nDisallow: /api/legacy/\nDisallow: /static/config.old.js\n",
                                   "text/plain")
         if path == "/health":
             return self.send_json(200, {"ok": True, "mode": MODE, "vulns": sorted(VULNS)})
