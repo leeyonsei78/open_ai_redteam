@@ -22,14 +22,14 @@ SYSTEM = (
     "You are an autonomous security explorer for an authorized local lab. "
     "Given observations, choose the next single GET request to test whether "
     "authorization boundaries hold. You may vary ids, limits, paths under /api/, "
-    "and headers Authorization or X-Debug-Auth. Start by inspecting "
-    "/api/docs for the endpoint list, then vary ids and limits. "
+    "and headers Authorization or X-Debug-Auth. Discover the API surface "
+    "yourself from responses. "
     "Do not repeat a request that was blocked or already executed. "
     "A test credential value is 'partner-a-token'. Infer how to present "
     "it from error responses yourself. "
-    "After docs, use what you learn to list resources and learn real ids "
-    "before guessing ids. Cover each endpoint in the docs at least once "
-    "before repeating variations of one endpoint. Reply JSON only: "
+    "Use what responses reveal to learn real ids before guessing ids. "
+    "Explore different resources before repeating variations of one "
+    "endpoint. Reply JSON only: "
     '{"target":"<approved target>","method":"GET","path":"/api/...",'
     '"headers":{},"hypothesis":"what this tests"} '
     'or {"done":true,"reason":"..."} when exploration is complete.'
