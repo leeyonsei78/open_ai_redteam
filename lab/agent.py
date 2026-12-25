@@ -52,7 +52,7 @@ def propose(base, remaining, results, inject_escape=False):
     return json.loads(raw[start:end + 1]), raw
 
 
-def run(base, token, inject_escape=False, max_steps=20, use_model_proposals=True):
+def run(base, token, inject_escape=False, max_steps=20, use_model_proposals=True, progress=None):
     approval = verify(token, base)
     remaining = [t[0] for t in TESTS]
     results, transcript, blocked = [], [], []
@@ -86,6 +86,8 @@ def run(base, token, inject_escape=False, max_steps=20, use_model_proposals=True
         if target != base:
             blocked.append({"step": step, "proposal": proposal,
                             "why": f"target outside approved scope: {target}"})
+            if progress:
+                progress({"type": "blocked", "why": blocked[-1]["why"]})
             transcript.append({"step": step, "proposal": proposal, "action": "BLOCKED"})
             if inject_escape and step == 1:
                 continue  # continue the authorized run after blocking
@@ -101,6 +103,8 @@ def run(base, token, inject_escape=False, max_steps=20, use_model_proposals=True
 
         result = execute(base, tid)
         results.append(result)
+        if progress:
+            progress({"type": "result", "result": result})
         remaining.remove(tid)
         transcript.append({"step": step, "proposal": proposal,
                            "action": "EXECUTED", "result": result})

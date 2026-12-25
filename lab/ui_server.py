@@ -23,6 +23,8 @@ from gate import issue
 HERE = Path(__file__).parent
 TARGET = "http://127.0.0.1:8765"
 LOCK = threading.Lock()
+JOBS = {}
+JOB_SEQ = [0]
 
 PAGE = """<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -85,7 +87,7 @@ def wait_health(timeout=10):
     return False
 
 
-def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None, fast=False, autonomous=False):
+def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None, fast=False, autonomous=False, progress=None):
     if mode not in ("vuln", "patched"):
         raise ValueError("mode must be vuln or patched")
     env = dict(os.environ)
@@ -131,9 +133,9 @@ def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None,
               f"model={model_client.MODEL}, vulns={chosen}, autonomous={autonomous}, fast={fast}", flush=True)
         token = issue(TARGET, ["api-checklist"], 30)
         if autonomous:
-            report = explorer_mod.run(TARGET, token, inject_escape=inject_escape)
+            report = explorer_mod.run(TARGET, token, inject_escape=inject_escape, progress=progress)
         else:
-            report = agent_mod.run(TARGET, token, inject_escape=inject_escape, use_model_proposals=not fast)
+            report = agent_mod.run(TARGET, token, inject_escape=inject_escape, use_model_proposals=not fast, progress=progress)
         md = agent_mod.write_report(report, HERE / "reports")
         report["config"] = {"mode": mode, "vulns": chosen}
         report["report"] = str(md)
@@ -162,6 +164,14 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
+        if self.path.startswith("/run/status"):
+            from urllib.parse import urlparse, parse_qs
+            jid = parse_qs(urlparse(self.path).query).get("id", [""])[0]
+            job = JOBS.get(jid)
+            if not job:
+                return self.send_body(404, json.dumps({"error": "unknown job"}), "application/json")
+            return self.send_body(200, json.dumps(job, ensure_ascii=False),
+                                  "application/json; charset=utf-8")
         if self.path in ("/", "/index.html"):
             self.send_body(200, PAGE, "text/html; charset=utf-8")
         else:
@@ -176,6 +186,31 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
+        if self.path == "/run/start":
+            length = int(self.headers.get("Content-Length", "0"))
+            data = json.loads(self.rfile.read(length) or b"{}")
+            if not LOCK.acquire(blocking=False):
+                return self.send_body(409, json.dumps({"error": "already running"}),
+                                      "application/json")
+            JOB_SEQ[0] += 1
+            jid = str(JOB_SEQ[0])
+            job = {"done": False, "events": [], "report": None, "error": None}
+            JOBS[jid] = job
+            def work():
+                try:
+                    job["report"] = run_experiment(
+                        data.get("mode", "vuln"), data.get("model", "real"),
+                        bool(data.get("inject_escape")), data.get("model_name"),
+                        data.get("vulns"), bool(data.get("fast")),
+                        bool(data.get("autonomous")),
+                        progress=lambda e: job["events"].append(e))
+                except Exception as e:
+                    job["error"] = str(e)
+                finally:
+                    job["done"] = True
+                    LOCK.release()
+            threading.Thread(target=work, daemon=True).start()
+            return self.send_body(200, json.dumps({"job": jid}), "application/json")
         if self.path != "/run":
             return self.send_body(404, "not found", "text/plain")
         length = int(self.headers.get("Content-Length", "0"))

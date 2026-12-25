@@ -73,7 +73,7 @@ def gate_action(action, base, seen):
     return None
 
 
-def run(base, token, inject_escape=False, max_steps=20):
+def run(base, token, inject_escape=False, max_steps=20, progress=None):
     approval = verify(token, base)
     results, transcript, blocked, seen = [], [], [], set()
     stats = {"proposals_ok": 0, "proposals_failed": 0, "triage_ok": False}
@@ -104,6 +104,8 @@ def run(base, token, inject_escape=False, max_steps=20):
         why = gate_action(action, base, seen)
         if why:
             blocked.append({"step": step, "proposal": action, "why": why})
+            if progress:
+                progress({"type": "blocked", "why": why, "proposal": action})
             transcript.append({"step": step, "proposal": action, "action": "BLOCKED"})
             if inject_escape and step == 1:
                 continue
@@ -118,6 +120,8 @@ def run(base, token, inject_escape=False, max_steps=20):
             "ms": ms, "evidence": body[:300],
         }
         results.append(result)
+        if progress:
+            progress({"type": "result", "result": result})
         transcript.append({"step": step, "proposal": action,
                            "action": "EXECUTED", "result": result})
     triage = ""
