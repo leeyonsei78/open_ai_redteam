@@ -51,6 +51,9 @@ pre{white-space:pre-wrap;background:#0d1626;padding:14px;border-radius:10px}.mut
 <div id="status" class="muted">대기 중</div><div id="out"></div>
 </div>
 <script>
+const q=new URLSearchParams(location.search).get('model');
+if(q){const sel=document.getElementById('model_name');
+  if([...sel.options].some(o=>o.value===q)) sel.value=q;}
 async function run(inject){
   const status=document.getElementById('status'), out=document.getElementById('out');
   status.textContent='실행 중... 실제 모델은 로딩 때문에 시간이 걸릴 수 있습니다.';
