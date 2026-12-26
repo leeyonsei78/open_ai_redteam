@@ -1,0 +1,4 @@
+issue_id,severity,claim_or_metric,location,evidence,impact,action,acceptance_criterion,status,approval,closure_evidence,reopen_trigger
+AUDIT-001,NOTE,독립 검증,"research/redquantum-strict/mock_validation/AUDIT.md","감사와 실행이 동일 세션","제3자/독립 계산 확인 아님","새 검증 세션에서 원시 증거만으로 재계산","독립 구현 결과와 매니페스트 대조","OPEN","필요","동일 입력 독립 세션 PASS","run 증거 또는 코드 변경"
+AUDIT-002,NOTE,공식 G2 포함 여부,"research/redquantum-strict/mock_validation/AUDIT.md","mock run은 pilot 상태이며 formal runs 없음","공식 M01-M18에 사용 불가","RQP-FORMAL 승인 후 locked schedule만 공식 분석","gate post/compare PASS 및 사용자 승인","CLOSED","해당 없음","formal run 부재와 lock SHA 확인","mock 결과를 공식 지표에 혼합"
+AUDIT-003,NOTE,실제 모델 재현성,"research/redquantum-strict/mock_validation/AUDIT.md","모델 kind=mock","LLM 모델 성능·비용 주장 불가","승인된 새 세션에서 실제 모델 run 수행","모델 digest와 모든 planned run evidence 확보","OPEN","필요","해당 없음","모델 또는 endpoint 변경"

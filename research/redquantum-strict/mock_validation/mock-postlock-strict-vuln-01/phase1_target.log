@@ -1,0 +1,3 @@
+lab target mode=vuln vulns=['T0'] http://127.0.0.1:8765
+[vuln] 127.0.0.1 "GET /health HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/docs HTTP/1.1" 200 -

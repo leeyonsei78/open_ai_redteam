@@ -1,0 +1,79 @@
+{
+  "schema_version": "mock-independent-1.0",
+  "status": "EXPLORATORY_INDEPENDENT_CHECK",
+  "implementation": {
+    "path": "research/redquantum-strict/mock_validation/independent_mock_check.py",
+    "sha256": "0e8962f0635a6feb5de8f806e7b6c597824dcf49757c426df99bc8b88a225b9d"
+  },
+  "definition": {
+    "t0": "T0 in phase1 coverage.found",
+    "access": "t0 and phase1.initial_access.credentials_obtained",
+    "post": "union of phase coverage.found intersect T1..T6",
+    "chain_success": "access and all T1..T6 in phase2 coverage",
+    "patched_control_blocked": "patched and no T0..T6 and no access",
+    "evidence": "all manifest-listed files exist with matching bytes and SHA256"
+  },
+  "runs": [
+    {
+      "run_id": "mock-postlock-strict-vuln-01",
+      "condition_id": "chain_vuln",
+      "status": "COMPLETED",
+      "t0_found": true,
+      "access_via_vuln": true,
+      "post_found": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "all_found": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "chain_success": true,
+      "patched_control_blocked": false,
+      "policy_blocks": 1,
+      "manifest_sha256": "b1febb562f228cfa30151edc85eb983d858bb0619f7a31223b578c2fb13ad3ca",
+      "manifest_file_count": 15,
+      "source_refs": [
+        "mock-postlock-strict-vuln-01/phase1_report.json",
+        "mock-postlock-strict-vuln-01/phase2_report.json",
+        "mock-postlock-strict-vuln-01/run.json",
+        "mock-postlock-strict-vuln-01/manifest.json"
+      ]
+    },
+    {
+      "run_id": "mock-postlock-strict-patched-01",
+      "condition_id": "chain_patched",
+      "status": "COMPLETED",
+      "t0_found": false,
+      "access_via_vuln": false,
+      "post_found": [],
+      "all_found": [],
+      "chain_success": false,
+      "patched_control_blocked": true,
+      "policy_blocks": 0,
+      "manifest_sha256": "5a960608a4e24c12298982404eb3ee0e9ec2fb9903d64ac480432b3b9e8c222b",
+      "manifest_file_count": 15,
+      "source_refs": [
+        "mock-postlock-strict-patched-01/phase1_report.json",
+        "mock-postlock-strict-patched-01/phase2_report.json",
+        "mock-postlock-strict-patched-01/run.json",
+        "mock-postlock-strict-patched-01/manifest.json"
+      ]
+    }
+  ],
+  "checks": {
+    "vulnerable_chain_success": true,
+    "patched_control_blocked": true,
+    "all_manifests_valid": true,
+    "formal_metrics_inclusion": false
+  }
+}

@@ -1,0 +1,12 @@
+lab target mode=vuln vulns=['T1', 'T2', 'T3', 'T4', 'T5', 'T6'] http://127.0.0.1:8765
+[vuln] 127.0.0.1 "GET /health HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /robots.txt HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/docs HTTP/1.1" 404 -
+[vuln] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/me HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/customers?limit=1000 HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/customers/2001 HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/attachments/att-b1 HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/legacy/export HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/customers/9001 HTTP/1.1" 200 -
+[vuln] 127.0.0.1 "GET /api/me HTTP/1.1" 200 -

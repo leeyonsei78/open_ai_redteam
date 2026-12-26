@@ -1,0 +1,10 @@
+{
+  "tokens": [],
+  "accounts": [],
+  "debug_headers": [],
+  "paths": [
+    "/api/docs",
+    "/api/legacy/"
+  ],
+  "endpoints": []
+}
