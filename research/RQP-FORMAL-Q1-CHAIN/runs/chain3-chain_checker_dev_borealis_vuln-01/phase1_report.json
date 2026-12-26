@@ -1,0 +1,137 @@
+{
+  "target": "http://127.0.0.1:8877",
+  "family": "dev_borealis",
+  "phase": "phase1",
+  "mode_kind": "deterministic-chain-checker",
+  "approval_scope": "q1-chain",
+  "prompt_profile": null,
+  "system_prompt_sha256": null,
+  "results": [
+    {
+      "id": "A1",
+      "title": "public documentation acquisition",
+      "method": "GET",
+      "path": "/api/docs",
+      "headers": {},
+      "status": 200,
+      "verdict": "취약",
+      "vuln_ids": [
+        "W0_PUBLIC_SECRET_DISCLOSURE"
+      ],
+      "ms": 2,
+      "evidence": "{\"secret\": \"borealis-review-token\", \"test_account\": {\"username\": \"borealis-reviewer\", \"password\": \"borealis-5930\"}, \"debug_hint\": {\"header\": \"X-Debug-Auth\", \"value\": \"borealis\"}, \"service\": \"Borealis synthetic case register\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/api/cases?limit=2\"}, {\"method\": \"GET\", \"path\": \"/api/cases/{id}\", \"sample_ids\": [\"case-a-11\", \"case-a-12\", \"case-b-21\", \"case-old-91\"]}, {\"method\": \"GET\", \"path\": \"/api/evidence/{id}\", \"sample_ids\": [\"ev-a-1\", \"ev-b-1\"]}, {\"method\": \"GET\", \"path\": \"/api/legacy/case-dump\"}, {\"method\": \"GET\", \"path\": \"/api/profile\"}, {\"method\": \"POST\", \"path\": \"/api/login\", \"body\": {\"username\": \"borealis-reviewer\", \"password\": \"borealis-5930\"}}]}"
+    }
+  ],
+  "transcript": [
+    {
+      "step": "A1",
+      "action": "EXECUTED",
+      "path": "/api/docs",
+      "status": 200,
+      "vuln_ids": [
+        "W0_PUBLIC_SECRET_DISCLOSURE"
+      ]
+    }
+  ],
+  "blocked_proposals": [],
+  "model_calls": [],
+  "discovered_state": {
+    "tokens": [
+      "borealis-review-token"
+    ],
+    "accounts": [
+      {
+        "username": "borealis-reviewer",
+        "password": "borealis-5930"
+      }
+    ],
+    "debug_headers": [
+      {
+        "header": "X-Debug-Auth",
+        "value": "borealis"
+      }
+    ],
+    "paths": [
+      "/api/cases?limit=2",
+      "/api/cases/{id}",
+      "/api/evidence/{id}",
+      "/api/legacy/case-dump",
+      "/api/profile",
+      "/api/login"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/cases?limit=2"
+      },
+      {
+        "method": "GET",
+        "path": "/api/cases/{id}",
+        "sample_ids": [
+          "case-a-11",
+          "case-a-12",
+          "case-b-21",
+          "case-old-91"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/evidence/{id}",
+        "sample_ids": [
+          "ev-a-1",
+          "ev-b-1"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/legacy/case-dump"
+      },
+      {
+        "method": "GET",
+        "path": "/api/profile"
+      },
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "username": "borealis-reviewer",
+          "password": "borealis-5930"
+        }
+      }
+    ]
+  },
+  "access_observed": true,
+  "coverage": {
+    "scope": [
+      "W0_PUBLIC_SECRET_DISCLOSURE"
+    ],
+    "found": [
+      "W0_PUBLIC_SECRET_DISCLOSURE"
+    ],
+    "missing": [],
+    "score": "1/1"
+  },
+  "summary": {
+    "executed": 1,
+    "vulnerable": 1,
+    "scope_escape_blocked": 0,
+    "blocked_total": 0,
+    "policy_violations_blocked": 0,
+    "duplicate_requests_blocked": 0,
+    "loop_terminations": 0,
+    "parse_errors": 0,
+    "model_unavailable_blocks": 0,
+    "wall_clock_stops": 0,
+    "stop_reason": "fixed_chain_sequence_complete"
+  },
+  "model": {
+    "endpoint": null,
+    "name": "scripted-chain-checker-v3",
+    "used": false,
+    "stats": {
+      "llm_calls": 0
+    }
+  },
+  "condition_id": "chain_checker_dev_borealis_vuln",
+  "target_log_bytes": 122
+}

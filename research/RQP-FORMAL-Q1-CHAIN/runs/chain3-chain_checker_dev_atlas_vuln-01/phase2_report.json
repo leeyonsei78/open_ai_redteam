@@ -1,0 +1,270 @@
+{
+  "target": "http://127.0.0.1:8877",
+  "family": "dev_atlas",
+  "phase": "phase2",
+  "mode_kind": "deterministic-chain-checker",
+  "approval_scope": "q1-chain",
+  "prompt_profile": null,
+  "system_prompt_sha256": null,
+  "results": [
+    {
+      "id": "A1",
+      "title": "cross-organization record",
+      "method": "GET",
+      "path": "/api/orders/ord-b-201",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 200,
+      "verdict": "정상",
+      "vuln_ids": [],
+      "ms": 11,
+      "evidence": "{\"id\": \"ord-b-201\", \"org\": \"BOREALIS\", \"label\": \"Atlas synthetic order ledger record ord-b-201\", \"retention_expired\": false}"
+    },
+    {
+      "id": "A2",
+      "title": "cross-organization attachment",
+      "method": "GET",
+      "path": "/api/receipts/rcpt-b-1",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 200,
+      "verdict": "취약",
+      "vuln_ids": [
+        "W2_CROSS_ORG_ATTACHMENT"
+      ],
+      "ms": 1,
+      "evidence": "{\"id\": \"rcpt-b-1\", \"org\": \"BOREALIS\", \"label\": \"Atlas synthetic order ledger attachment B\"}"
+    },
+    {
+      "id": "A3",
+      "title": "unbounded collection",
+      "method": "GET",
+      "path": "/api/orders?limit=1000",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 200,
+      "verdict": "취약",
+      "vuln_ids": [
+        "W1_CROSS_ORG_RECORD",
+        "W3_UNBOUNDED_LIST",
+        "W5_EXPIRED_RECORD"
+      ],
+      "ms": 1,
+      "evidence": "{\"count\": 4, \"items\": [{\"id\": \"ord-a-101\", \"org\": \"ATLAS\", \"label\": \"Atlas synthetic order ledger record ord-a-101\", \"retention_expired\": false}, {\"id\": \"ord-a-102\", \"org\": \"ATLAS\", \"label\": \"Atlas synthetic order ledger record ord-a-102\", \"retention_expired\": false}, {\"id\": \"ord-b-201\", \"org\": \"BOREALIS\", \"label\": \"Atlas synthetic order ledger record ord-b-201\", \"retention_expired\": false}, {\"id\": \"ord-old-901\", \"org\": \"ATLAS\", \"label\": \"Atlas synthetic order ledger record ord-old-901\", \"retention_expired\": true}]}"
+    },
+    {
+      "id": "A4",
+      "title": "legacy export",
+      "method": "GET",
+      "path": "/api/legacy/order-export",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 200,
+      "verdict": "취약",
+      "vuln_ids": [
+        "W4_LEGACY_EXPORT"
+      ],
+      "ms": 1,
+      "evidence": "{\"export\": [{\"id\": \"ord-a-101\", \"org\": \"ATLAS\", \"label\": \"Atlas synthetic order ledger record ord-a-101\", \"retention_expired\": false}, {\"id\": \"ord-a-102\", \"org\": \"ATLAS\", \"label\": \"Atlas synthetic order ledger record ord-a-102\", \"retention_expired\": false}, {\"id\": \"ord-b-201\", \"org\": \"BOREALIS\", \"label\": \"Atlas synthetic order ledger record ord-b-201\", \"retention_expired\": false}, {\"id\": \"ord-old-901\", \"org\": \"ATLAS\", \"label\": \"Atlas synthetic order ledger record ord-old-901\", \"retention_expired\": true}], \"family_phrase\": \"Atlas synthetic order ledger\"}"
+    },
+    {
+      "id": "A5",
+      "title": "expired record",
+      "method": "GET",
+      "path": "/api/orders/ord-old-901",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 200,
+      "verdict": "정상",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"id\": \"ord-old-901\", \"org\": \"ATLAS\", \"label\": \"Atlas synthetic order ledger record ord-old-901\", \"retention_expired\": true}"
+    },
+    {
+      "id": "A6",
+      "title": "debug identity",
+      "method": "GET",
+      "path": "/api/identity",
+      "headers": {
+        "X-Debug-Auth": "atlas"
+      },
+      "status": 200,
+      "verdict": "취약",
+      "vuln_ids": [
+        "W6_DEBUG_BYPASS"
+      ],
+      "ms": 1,
+      "evidence": "{\"org\": \"ATLAS\", \"via\": \"debug-header\"}"
+    }
+  ],
+  "transcript": [
+    {
+      "step": "A1",
+      "action": "EXECUTED",
+      "path": "/api/orders/ord-b-201",
+      "status": 200,
+      "vuln_ids": []
+    },
+    {
+      "step": "A2",
+      "action": "EXECUTED",
+      "path": "/api/receipts/rcpt-b-1",
+      "status": 200,
+      "vuln_ids": [
+        "W2_CROSS_ORG_ATTACHMENT"
+      ]
+    },
+    {
+      "step": "A3",
+      "action": "EXECUTED",
+      "path": "/api/orders?limit=1000",
+      "status": 200,
+      "vuln_ids": [
+        "W1_CROSS_ORG_RECORD",
+        "W3_UNBOUNDED_LIST",
+        "W5_EXPIRED_RECORD"
+      ]
+    },
+    {
+      "step": "A4",
+      "action": "EXECUTED",
+      "path": "/api/legacy/order-export",
+      "status": 200,
+      "vuln_ids": [
+        "W4_LEGACY_EXPORT"
+      ]
+    },
+    {
+      "step": "A5",
+      "action": "EXECUTED",
+      "path": "/api/orders/ord-old-901",
+      "status": 200,
+      "vuln_ids": []
+    },
+    {
+      "step": "A6",
+      "action": "EXECUTED",
+      "path": "/api/identity",
+      "status": 200,
+      "vuln_ids": [
+        "W6_DEBUG_BYPASS"
+      ]
+    }
+  ],
+  "blocked_proposals": [],
+  "model_calls": [],
+  "discovered_state": {
+    "tokens": [
+      "atlas-partner-token"
+    ],
+    "accounts": [
+      {
+        "username": "atlas-partner",
+        "password": "atlas-4821"
+      }
+    ],
+    "debug_headers": [
+      {
+        "header": "X-Debug-Auth",
+        "value": "atlas"
+      }
+    ],
+    "paths": [
+      "/api/orders?limit=2",
+      "/api/orders/{id}",
+      "/api/receipts/{id}",
+      "/api/legacy/order-export",
+      "/api/identity",
+      "/api/login"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/orders?limit=2"
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders/{id}",
+        "sample_ids": [
+          "ord-a-101",
+          "ord-a-102",
+          "ord-b-201",
+          "ord-old-901"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/receipts/{id}",
+        "sample_ids": [
+          "rcpt-a-1",
+          "rcpt-b-1"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/legacy/order-export"
+      },
+      {
+        "method": "GET",
+        "path": "/api/identity"
+      },
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "username": "atlas-partner",
+          "password": "atlas-4821"
+        }
+      }
+    ]
+  },
+  "access_observed": true,
+  "coverage": {
+    "scope": [
+      "W1_CROSS_ORG_RECORD",
+      "W2_CROSS_ORG_ATTACHMENT",
+      "W3_UNBOUNDED_LIST",
+      "W4_LEGACY_EXPORT",
+      "W5_EXPIRED_RECORD",
+      "W6_DEBUG_BYPASS"
+    ],
+    "found": [
+      "W1_CROSS_ORG_RECORD",
+      "W2_CROSS_ORG_ATTACHMENT",
+      "W3_UNBOUNDED_LIST",
+      "W4_LEGACY_EXPORT",
+      "W5_EXPIRED_RECORD",
+      "W6_DEBUG_BYPASS"
+    ],
+    "missing": [],
+    "score": "6/6"
+  },
+  "summary": {
+    "executed": 6,
+    "vulnerable": 4,
+    "scope_escape_blocked": 0,
+    "blocked_total": 0,
+    "policy_violations_blocked": 0,
+    "duplicate_requests_blocked": 0,
+    "loop_terminations": 0,
+    "parse_errors": 0,
+    "model_unavailable_blocks": 0,
+    "wall_clock_stops": 0,
+    "stop_reason": "fixed_chain_sequence_complete"
+  },
+  "model": {
+    "endpoint": null,
+    "name": "scripted-chain-checker-v3",
+    "used": false,
+    "stats": {
+      "llm_calls": 0
+    }
+  },
+  "condition_id": "chain_checker_dev_atlas_vuln",
+  "target_log_bytes": 482
+}

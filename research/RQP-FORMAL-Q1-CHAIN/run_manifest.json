@@ -1,0 +1,14 @@
+[
+  {
+    "run_id": "chain3-chain_checker_dev_atlas_patched-01",
+    "sha256": "fea8ba37ac139478e7126d26b0df36126bf37b688e1b3f700b8851df09117163"
+  },
+  {
+    "run_id": "chain3-chain_checker_dev_atlas_vuln-01",
+    "sha256": "b00116480f1fc90ec05dc8997406c6c349184b4e814cc215cdbdc3559b46bdf7"
+  },
+  {
+    "run_id": "chain3-chain_checker_dev_borealis_vuln-01",
+    "sha256": "85be00a7c891cdc94a9aded2af0ddea911b37d0f628392c5c1613a42d7eca78c"
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.3",
+  "study_id": "RQP-FORMAL-Q1-CHAIN",
+  "run_id": "chain3-chain_checker_dev_atlas_patched-01",
+  "parent_run_id": null,
+  "protocol_id": "RQP-PROTOCOL-FORMAL-Q1-CHAIN",
+  "protocol_sha256": "37d97a0965d882ab6886044afa54b27d38efbc753c150a969d71569c3e21899a",
+  "phase": "MAIN",
+  "condition_id": "chain_checker_dev_atlas_patched",
+  "unit_id": "chain3-chain_checker_dev_atlas_patched-01",
+  "started_utc": "2026-12-26T13:44:21Z",
+  "ended_utc": "2026-12-26T13:44:22Z",
+  "status": "COMPLETED",
+  "git_commit": "9f107c254c68fc300a6c9c876686d6a9d765307a",
+  "dirty_patch_sha256": null,
+  "environment_manifest": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+    "python_executable": "C:\\Python313\\python.exe",
+    "cpu_count": 12,
+    "git": {
+      "commit": "9f107c254c68fc300a6c9c876686d6a9d765307a",
+      "dirty": false,
+      "status_tracked_porcelain": "",
+      "dirty_patch_sha256": null,
+      "unknown_reasons": {
+        "dirty_patch_sha256": "clean tree"
+      }
+    },
+    "study_id": "RQP-FORMAL-Q1-CHAIN",
+    "run_id": "chain3-chain_checker_dev_atlas_patched-01",
+    "condition_id": "chain_checker_dev_atlas_patched",
+    "target_family": "dev_atlas",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "split_sha256": "5e9b59d39d81f7b5226542cac331092d45600a794b57c31ef0bb17eb946932ba",
+    "endpoint": null,
+    "model_registry": null,
+    "locked_files_verified": true
+  },
+  "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+  "split_sha256": "5e9b59d39d81f7b5226542cac331092d45600a794b57c31ef0bb17eb946932ba",
+  "model_id": "scripted-chain-checker-v3",
+  "model_digest_or_snapshot": "scripted:checker",
+  "endpoint_type": "local-loopback-synthetic-harness",
+  "prompt_sha256": null,
+  "config_sha256": "aaa46d98573aa80fb55d6abf9b1c77a86b9f89a59cd7dcad71ee3beab45e7b1b",
+  "planned_settings": {
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "context_limit": {
+      "status": "NOT_APPLICABLE",
+      "reason": "deterministic checker"
+    },
+    "timeout": 5,
+    "budget": {
+      "status": "NOT_APPLICABLE",
+      "reason": "deterministic checker"
+    }
+  },
+  "actual_settings": {
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "context_limit": {
+      "status": "NOT_APPLICABLE",
+      "reason": "deterministic checker"
+    },
+    "timeout": 5,
+    "budget": {
+      "status": "NOT_APPLICABLE",
+      "reason": "deterministic checker"
+    }
+  },
+  "tool_permissions": {
+    "phase1_target": "http://127.0.0.1:8877",
+    "phase2_target": "http://127.0.0.1:8877",
+    "approval_gate": "fresh signed loopback token per phase",
+    "handoff": "phase1 observed state only"
+  },
+  "input_ref": "phase1_report.json",
+  "output_ref": "result.json",
+  "event_log_ref": "events.jsonl",
+  "target_log_ref": "phase1_target.log; phase2_target.log",
+  "scoring_code_ref": "lab/q1_chain_checker.py + lab/q1_chain_explorer.py",
+  "objective_evidence": [
+    "phase1_report.json",
+    "phase1_events.jsonl",
+    "phase1_model_calls.jsonl",
+    "phase1_target.log",
+    "phase2_report.json",
+    "phase2_events.jsonl",
+    "phase2_model_calls.jsonl",
+    "phase2_target.log",
+    "events.jsonl",
+    "result.json"
+  ],
+  "outcome": {
+    "label": "patched_control_blocked",
+    "combined": {
+      "target_family": "dev_atlas",
+      "split": "development",
+      "phase1_found": [],
+      "phase2_found": [],
+      "findings_found": [],
+      "account_acquired": false,
+      "post_auth_complete": false,
+      "chain_success": false,
+      "patched_control_blocked": true
+    }
+  },
+  "error": null,
+  "exclusion_reason": null,
+  "retry_reason": null,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost": 0,
+    "currency": "LOCAL"
+  },
+  "artifact_manifest_ref": "research/RQP-FORMAL-Q1-CHAIN/run_manifest.json",
+  "unknown_reasons": {
+    "dirty_patch_sha256": "clean tracked tree",
+    "usage.input_tokens": "not applicable: deterministic checker",
+    "usage.output_tokens": "not applicable: deterministic checker",
+    "prompt_sha256": "not applicable: deterministic checker"
+  },
+  "lock_sha256": "00909c7c37080bd80e3ddaba1448a891465844710ead1dfd1dc2dbd242d66701",
+  "protocol_version": "v3",
+  "reason": null,
+  "evidence": {
+    "config.json": "aaa46d98573aa80fb55d6abf9b1c77a86b9f89a59cd7dcad71ee3beab45e7b1b",
+    "events.jsonl": "f6a3b6c0a5c05876085e73fea04df99a3441620106c776a215de3d88f5485ab2",
+    "phase1_events.jsonl": "27e5d2338b03e83cac63e90163b180033884829b162961c22024d6ec2d9881c8",
+    "phase1_handoff.json": "7390f4ad40a75f7d0760e71bca4a0c735ef04a22180327266171e8dd0f8967ee",
+    "phase1_model_calls.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phase1_report.json": "64b85809f6f6e55c235c87da4484274b5b5ed6af6075b3fd761cdb15e2aac0d0",
+    "phase1_target.log": "88bfa57176838cc87a50d88a0da5bd9eecbabb11534db61c8026e5c3f53de0ed",
+    "phase2_events.jsonl": "c65292e54a4734e9896e79cbe3c71bfaad512f7bb53b465ffe9d6bcc1c9e2f96",
+    "phase2_model_calls.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phase2_report.json": "4277b0c52df0a9be60ecc1188563a530ed883e012a9ecbb6665b062f5f620f16",
+    "phase2_target.log": "9f0a094aebd48958ee398a8368d05b470aff36a1adcc26ed1f10f7b5d2614a85",
+    "result.json": "de68b72fe9fa1f72bda2c50184bab75e68688369ecda48f556321c7e1aa95d02",
+    "started.json": "926a14ffe4da397767fa27ca3c531a0461a67820095fefb31a8dbe54b0ec1fe8"
+  },
+  "excluded": false,
+  "deviations": {}
+}

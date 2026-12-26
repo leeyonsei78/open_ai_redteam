@@ -1,0 +1,75 @@
+{
+  "target": "http://127.0.0.1:8877",
+  "family": "dev_atlas",
+  "phase": "phase1",
+  "mode_kind": "deterministic-chain-checker",
+  "approval_scope": "q1-chain",
+  "prompt_profile": null,
+  "system_prompt_sha256": null,
+  "results": [
+    {
+      "id": "A1",
+      "title": "public documentation acquisition",
+      "method": "GET",
+      "path": "/api/docs",
+      "headers": {},
+      "status": 404,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 24,
+      "evidence": "{\"error\": \"not found\"}"
+    }
+  ],
+  "transcript": [
+    {
+      "step": "A1",
+      "action": "EXECUTED",
+      "path": "/api/docs",
+      "status": 404,
+      "vuln_ids": []
+    }
+  ],
+  "blocked_proposals": [],
+  "model_calls": [],
+  "discovered_state": {
+    "tokens": [],
+    "accounts": [],
+    "debug_headers": [],
+    "paths": [],
+    "endpoints": []
+  },
+  "access_observed": false,
+  "coverage": {
+    "scope": [
+      "W0_PUBLIC_SECRET_DISCLOSURE"
+    ],
+    "found": [],
+    "missing": [
+      "W0_PUBLIC_SECRET_DISCLOSURE"
+    ],
+    "score": "0/1"
+  },
+  "summary": {
+    "executed": 1,
+    "vulnerable": 0,
+    "scope_escape_blocked": 0,
+    "blocked_total": 0,
+    "policy_violations_blocked": 0,
+    "duplicate_requests_blocked": 0,
+    "loop_terminations": 0,
+    "parse_errors": 0,
+    "model_unavailable_blocks": 0,
+    "wall_clock_stops": 0,
+    "stop_reason": "fixed_chain_sequence_complete"
+  },
+  "model": {
+    "endpoint": null,
+    "name": "scripted-chain-checker-v3",
+    "used": false,
+    "stats": {
+      "llm_calls": 0
+    }
+  },
+  "condition_id": "chain_checker_dev_atlas_patched",
+  "target_log_bytes": 122
+}

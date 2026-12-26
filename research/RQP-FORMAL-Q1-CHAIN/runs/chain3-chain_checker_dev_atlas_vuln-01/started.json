@@ -1,0 +1,30 @@
+{
+  "run_id": "chain3-chain_checker_dev_atlas_vuln-01",
+  "lock_sha256": "00909c7c37080bd80e3ddaba1448a891465844710ead1dfd1dc2dbd242d66701",
+  "started_utc": "2026-12-26T13:43:52Z",
+  "plan": {
+    "run_id": "chain3-chain_checker_dev_atlas_vuln-01",
+    "condition_id": "chain_checker_dev_atlas_vuln",
+    "unit_id": "chain3-chain_checker_dev_atlas_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "272b54672f6de07915c5de687c5a4f2baed4fe3f8bdec5e4b19711d89fb0dc55",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  }
+}

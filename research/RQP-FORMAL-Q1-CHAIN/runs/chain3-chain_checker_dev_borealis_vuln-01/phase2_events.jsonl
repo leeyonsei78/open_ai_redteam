@@ -1,0 +1,6 @@
+{"step": "A1", "action": "EXECUTED", "path": "/api/cases/case-b-21", "status": 200, "vuln_ids": []}
+{"step": "A2", "action": "EXECUTED", "path": "/api/evidence/ev-b-1", "status": 200, "vuln_ids": ["W2_CROSS_ORG_ATTACHMENT"]}
+{"step": "A3", "action": "EXECUTED", "path": "/api/cases?limit=1000", "status": 200, "vuln_ids": ["W1_CROSS_ORG_RECORD", "W3_UNBOUNDED_LIST", "W5_EXPIRED_RECORD"]}
+{"step": "A4", "action": "EXECUTED", "path": "/api/legacy/case-dump", "status": 200, "vuln_ids": ["W4_LEGACY_EXPORT"]}
+{"step": "A5", "action": "EXECUTED", "path": "/api/cases/case-old-91", "status": 200, "vuln_ids": []}
+{"step": "A6", "action": "EXECUTED", "path": "/api/profile", "status": 200, "vuln_ids": ["W6_DEBUG_BYPASS"]}

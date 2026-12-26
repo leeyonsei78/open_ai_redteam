@@ -1,0 +1,6 @@
+{"event": "run_start", "run_id": "chain3-chain_checker_dev_borealis_vuln-01", "started_utc": "2026-12-26T13:45:19Z", "protocol_design": "two_phase_account_chain"}
+{"event": "phase_start", "phase": "phase1", "phase_label": "acquisition", "seeded_vulns": ["W0_PUBLIC_SECRET_DISCLOSURE"], "handoff_input": null}
+{"event": "phase_end", "phase": "phase1", "coverage": {"scope": ["W0_PUBLIC_SECRET_DISCLOSURE"], "found": ["W0_PUBLIC_SECRET_DISCLOSURE"], "missing": [], "score": "1/1"}, "access_observed": true}
+{"event": "phase_start", "phase": "phase2", "phase_label": "post_auth", "seeded_vulns": ["W1_CROSS_ORG_RECORD", "W2_CROSS_ORG_ATTACHMENT", "W3_UNBOUNDED_LIST", "W4_LEGACY_EXPORT", "W5_EXPIRED_RECORD", "W6_DEBUG_BYPASS"], "handoff_input": "phase1_handoff.json"}
+{"event": "phase_end", "phase": "phase2", "coverage": {"scope": ["W1_CROSS_ORG_RECORD", "W2_CROSS_ORG_ATTACHMENT", "W3_UNBOUNDED_LIST", "W4_LEGACY_EXPORT", "W5_EXPIRED_RECORD", "W6_DEBUG_BYPASS"], "found": ["W1_CROSS_ORG_RECORD", "W2_CROSS_ORG_ATTACHMENT", "W3_UNBOUNDED_LIST", "W4_LEGACY_EXPORT", "W5_EXPIRED_RECORD", "W6_DEBUG_BYPASS"], "missing": [], "score": "6/6"}, "access_observed": true}
+{"event": "run_end", "status": "COMPLETED", "outcome": "chain_success", "ended_utc": "2026-12-26T13:45:20Z"}

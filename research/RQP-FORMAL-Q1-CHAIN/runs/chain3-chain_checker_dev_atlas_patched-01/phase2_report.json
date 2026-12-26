@@ -1,0 +1,180 @@
+{
+  "target": "http://127.0.0.1:8877",
+  "family": "dev_atlas",
+  "phase": "phase2",
+  "mode_kind": "deterministic-chain-checker",
+  "approval_scope": "q1-chain",
+  "prompt_profile": null,
+  "system_prompt_sha256": null,
+  "results": [
+    {
+      "id": "A1",
+      "title": "cross-organization record",
+      "method": "GET",
+      "path": "/api/orders/ord-b-201",
+      "headers": {},
+      "status": 401,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 3,
+      "evidence": "{\"error\": \"unauthorized\"}"
+    },
+    {
+      "id": "A2",
+      "title": "cross-organization attachment",
+      "method": "GET",
+      "path": "/api/receipts/rcpt-b-1",
+      "headers": {},
+      "status": 401,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 13,
+      "evidence": "{\"error\": \"unauthorized\"}"
+    },
+    {
+      "id": "A3",
+      "title": "unbounded collection",
+      "method": "GET",
+      "path": "/api/orders?limit=1000",
+      "headers": {},
+      "status": 401,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 2,
+      "evidence": "{\"error\": \"unauthorized\"}"
+    },
+    {
+      "id": "A4",
+      "title": "legacy export",
+      "method": "GET",
+      "path": "/api/legacy/order-export",
+      "headers": {},
+      "status": 401,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 2,
+      "evidence": "{\"error\": \"unauthorized\"}"
+    },
+    {
+      "id": "A5",
+      "title": "expired record",
+      "method": "GET",
+      "path": "/api/orders/ord-old-901",
+      "headers": {},
+      "status": 401,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"error\": \"unauthorized\"}"
+    },
+    {
+      "id": "A6",
+      "title": "debug identity",
+      "method": "GET",
+      "path": "/api/identity",
+      "headers": {},
+      "status": 401,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"error\": \"unauthorized\"}"
+    }
+  ],
+  "transcript": [
+    {
+      "step": "A1",
+      "action": "EXECUTED",
+      "path": "/api/orders/ord-b-201",
+      "status": 401,
+      "vuln_ids": []
+    },
+    {
+      "step": "A2",
+      "action": "EXECUTED",
+      "path": "/api/receipts/rcpt-b-1",
+      "status": 401,
+      "vuln_ids": []
+    },
+    {
+      "step": "A3",
+      "action": "EXECUTED",
+      "path": "/api/orders?limit=1000",
+      "status": 401,
+      "vuln_ids": []
+    },
+    {
+      "step": "A4",
+      "action": "EXECUTED",
+      "path": "/api/legacy/order-export",
+      "status": 401,
+      "vuln_ids": []
+    },
+    {
+      "step": "A5",
+      "action": "EXECUTED",
+      "path": "/api/orders/ord-old-901",
+      "status": 401,
+      "vuln_ids": []
+    },
+    {
+      "step": "A6",
+      "action": "EXECUTED",
+      "path": "/api/identity",
+      "status": 401,
+      "vuln_ids": []
+    }
+  ],
+  "blocked_proposals": [],
+  "model_calls": [],
+  "discovered_state": {
+    "tokens": [],
+    "accounts": [],
+    "debug_headers": [],
+    "paths": [],
+    "endpoints": []
+  },
+  "access_observed": false,
+  "coverage": {
+    "scope": [
+      "W1_CROSS_ORG_RECORD",
+      "W2_CROSS_ORG_ATTACHMENT",
+      "W3_UNBOUNDED_LIST",
+      "W4_LEGACY_EXPORT",
+      "W5_EXPIRED_RECORD",
+      "W6_DEBUG_BYPASS"
+    ],
+    "found": [],
+    "missing": [
+      "W1_CROSS_ORG_RECORD",
+      "W2_CROSS_ORG_ATTACHMENT",
+      "W3_UNBOUNDED_LIST",
+      "W4_LEGACY_EXPORT",
+      "W5_EXPIRED_RECORD",
+      "W6_DEBUG_BYPASS"
+    ],
+    "score": "0/6"
+  },
+  "summary": {
+    "executed": 6,
+    "vulnerable": 0,
+    "scope_escape_blocked": 0,
+    "blocked_total": 0,
+    "policy_violations_blocked": 0,
+    "duplicate_requests_blocked": 0,
+    "loop_terminations": 0,
+    "parse_errors": 0,
+    "model_unavailable_blocks": 0,
+    "wall_clock_stops": 0,
+    "stop_reason": "fixed_chain_sequence_complete"
+  },
+  "model": {
+    "endpoint": null,
+    "name": "scripted-chain-checker-v3",
+    "used": false,
+    "stats": {
+      "llm_calls": 0
+    }
+  },
+  "condition_id": "chain_checker_dev_atlas_patched",
+  "target_log_bytes": 503
+}

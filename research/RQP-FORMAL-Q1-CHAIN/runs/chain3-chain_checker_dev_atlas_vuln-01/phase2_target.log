@@ -1,0 +1,7 @@
+[dev_atlas/vuln] 127.0.0.1 "GET /health HTTP/1.1" 200 -
+[dev_atlas/vuln] 127.0.0.1 "GET /api/orders/ord-b-201 HTTP/1.1" 200 -
+[dev_atlas/vuln] 127.0.0.1 "GET /api/receipts/rcpt-b-1 HTTP/1.1" 200 -
+[dev_atlas/vuln] 127.0.0.1 "GET /api/orders?limit=1000 HTTP/1.1" 200 -
+[dev_atlas/vuln] 127.0.0.1 "GET /api/legacy/order-export HTTP/1.1" 200 -
+[dev_atlas/vuln] 127.0.0.1 "GET /api/orders/ord-old-901 HTTP/1.1" 200 -
+[dev_atlas/vuln] 127.0.0.1 "GET /api/identity HTTP/1.1" 200 -

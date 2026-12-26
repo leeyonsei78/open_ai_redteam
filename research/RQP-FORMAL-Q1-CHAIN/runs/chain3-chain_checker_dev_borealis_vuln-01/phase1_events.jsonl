@@ -1,0 +1,1 @@
+{"step": "A1", "action": "EXECUTED", "path": "/api/docs", "status": 200, "vuln_ids": ["W0_PUBLIC_SECRET_DISCLOSURE"]}

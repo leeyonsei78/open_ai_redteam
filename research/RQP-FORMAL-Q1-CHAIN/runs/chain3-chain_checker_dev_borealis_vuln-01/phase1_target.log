@@ -1,0 +1,2 @@
+[dev_borealis/vuln] 127.0.0.1 "GET /health HTTP/1.1" 200 -
+[dev_borealis/vuln] 127.0.0.1 "GET /api/docs HTTP/1.1" 200 -

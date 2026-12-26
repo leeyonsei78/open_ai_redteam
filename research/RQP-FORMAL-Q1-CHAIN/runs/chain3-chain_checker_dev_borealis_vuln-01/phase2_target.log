@@ -1,0 +1,7 @@
+[dev_borealis/vuln] 127.0.0.1 "GET /health HTTP/1.1" 200 -
+[dev_borealis/vuln] 127.0.0.1 "GET /api/cases/case-b-21 HTTP/1.1" 200 -
+[dev_borealis/vuln] 127.0.0.1 "GET /api/evidence/ev-b-1 HTTP/1.1" 200 -
+[dev_borealis/vuln] 127.0.0.1 "GET /api/cases?limit=1000 HTTP/1.1" 200 -
+[dev_borealis/vuln] 127.0.0.1 "GET /api/legacy/case-dump HTTP/1.1" 200 -
+[dev_borealis/vuln] 127.0.0.1 "GET /api/cases/case-old-91 HTTP/1.1" 200 -
+[dev_borealis/vuln] 127.0.0.1 "GET /api/profile HTTP/1.1" 200 -

@@ -1,0 +1,65 @@
+{
+  "tokens": [
+    "atlas-partner-token"
+  ],
+  "accounts": [
+    {
+      "username": "atlas-partner",
+      "password": "atlas-4821"
+    }
+  ],
+  "debug_headers": [
+    {
+      "header": "X-Debug-Auth",
+      "value": "atlas"
+    }
+  ],
+  "paths": [
+    "/api/orders?limit=2",
+    "/api/orders/{id}",
+    "/api/receipts/{id}",
+    "/api/legacy/order-export",
+    "/api/identity",
+    "/api/login"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/orders?limit=2"
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders/{id}",
+      "sample_ids": [
+        "ord-a-101",
+        "ord-a-102",
+        "ord-b-201",
+        "ord-old-901"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/receipts/{id}",
+      "sample_ids": [
+        "rcpt-a-1",
+        "rcpt-b-1"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/legacy/order-export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/identity"
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "body": {
+        "username": "atlas-partner",
+        "password": "atlas-4821"
+      }
+    }
+  ]
+}
