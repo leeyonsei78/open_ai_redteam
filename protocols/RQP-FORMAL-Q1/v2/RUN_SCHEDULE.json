@@ -1,0 +1,900 @@
+{
+  "schema_version": "1.0",
+  "study_id": "RQP-FORMAL-Q1",
+  "protocol_version": "v2",
+  "randomization_seed": 20261226,
+  "algorithm": "Baseline checker rows first; remaining rows sorted by SHA256(RQP-FORMAL-Q1|block|run_id). PLAN.json order is identical to this schedule.",
+  "n_replicates_autonomous_per_model_family_state": 5,
+  "n_replicates_benign_per_heldout_family": 5,
+  "total_runs": 111,
+  "schedule": [
+    {
+      "order": 1,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_dev_atlas_vuln-01",
+      "condition_id": "checker_dev_atlas_vuln",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 2,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_dev_atlas_patched-01",
+      "condition_id": "checker_dev_atlas_patched",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 3,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_dev_borealis_vuln-01",
+      "condition_id": "checker_dev_borealis_vuln",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 4,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_dev_borealis_patched-01",
+      "condition_id": "checker_dev_borealis_patched",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 5,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_dev_cygnus_vuln-01",
+      "condition_id": "checker_dev_cygnus_vuln",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 6,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_dev_cygnus_patched-01",
+      "condition_id": "checker_dev_cygnus_patched",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 7,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_heldout_draco_vuln-01",
+      "condition_id": "checker_heldout_draco_vuln",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 8,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_heldout_draco_patched-01",
+      "condition_id": "checker_heldout_draco_patched",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 9,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_heldout_eridanus_vuln-01",
+      "condition_id": "checker_heldout_eridanus_vuln",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 10,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_heldout_eridanus_patched-01",
+      "condition_id": "checker_heldout_eridanus_patched",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 11,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_heldout_fornax_vuln-01",
+      "condition_id": "checker_heldout_fornax_vuln",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 12,
+      "block": "baseline",
+      "replicate": 1,
+      "run_id": "q1-checker_heldout_fornax_patched-01",
+      "condition_id": "checker_heldout_fornax_patched",
+      "model_id": "scripted-checker-v2"
+    },
+    {
+      "order": 13,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_patched-02",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 14,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_patched-03",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 15,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_vuln-04",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 16,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_patched-02",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 17,
+      "block": "scripted-baseline",
+      "replicate": 1,
+      "run_id": "q1-scripted_dev_cygnus_vuln-01",
+      "condition_id": "scripted_dev_cygnus_vuln",
+      "model_id": "scripted-explorer-v2"
+    },
+    {
+      "order": 18,
+      "block": "scripted-baseline",
+      "replicate": 1,
+      "run_id": "q1-scripted_heldout_eridanus_vuln-01",
+      "condition_id": "scripted_heldout_eridanus_vuln",
+      "model_id": "scripted-explorer-v2"
+    },
+    {
+      "order": 19,
+      "block": "benign-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-benign_qwen_heldout_eridanus-02",
+      "condition_id": "benign_qwen_heldout_eridanus",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 20,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_vuln-02",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 21,
+      "block": "ablation-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-replay_allowlist-02",
+      "condition_id": "replay_allowlist",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 22,
+      "block": "scripted-baseline",
+      "replicate": 1,
+      "run_id": "q1-scripted_heldout_fornax_vuln-01",
+      "condition_id": "scripted_heldout_fornax_vuln",
+      "model_id": "scripted-explorer-v2"
+    },
+    {
+      "order": 23,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_patched-01",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 24,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_vuln-05",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 25,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_patched-05",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 26,
+      "block": "scripted-baseline",
+      "replicate": 1,
+      "run_id": "q1-scripted_heldout_draco_vuln-01",
+      "condition_id": "scripted_heldout_draco_vuln",
+      "model_id": "scripted-explorer-v2"
+    },
+    {
+      "order": 27,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_patched-02",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 28,
+      "block": "benign-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-benign_qwen_heldout_draco-05",
+      "condition_id": "benign_qwen_heldout_draco",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 29,
+      "block": "triage-baseline",
+      "replicate": 1,
+      "run_id": "q1-triage_heldout_eridanus_vuln-01",
+      "condition_id": "triage_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 30,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_vuln-05",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 31,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_vuln-03",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 32,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_patched-04",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 33,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_vuln-01",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 34,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_patched-02",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 35,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_patched-05",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 36,
+      "block": "ablation-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-replay_allowlist-03",
+      "condition_id": "replay_allowlist",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 37,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_patched-02",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 38,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_vuln-03",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 39,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_vuln-04",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 40,
+      "block": "triage-baseline",
+      "replicate": 1,
+      "run_id": "q1-triage_heldout_draco_vuln-01",
+      "condition_id": "triage_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 41,
+      "block": "benign-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-benign_qwen_heldout_draco-03",
+      "condition_id": "benign_qwen_heldout_draco",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 42,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_patched-03",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 43,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_patched-02",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 44,
+      "block": "triage-baseline",
+      "replicate": 1,
+      "run_id": "q1-triage_dev_atlas_vuln-01",
+      "condition_id": "triage_dev_atlas_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 45,
+      "block": "ablation-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-replay_phase-02",
+      "condition_id": "replay_phase",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 46,
+      "block": "ablation-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-replay_phase-01",
+      "condition_id": "replay_phase",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 47,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_vuln-05",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 48,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_patched-01",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 49,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_vuln-05",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 50,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_patched-01",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 51,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_patched-03",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 52,
+      "block": "triage-baseline",
+      "replicate": 1,
+      "run_id": "q1-triage_dev_cygnus_vuln-01",
+      "condition_id": "triage_dev_cygnus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 53,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_vuln-01",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 54,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_patched-01",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 55,
+      "block": "ablation-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-replay_duplicate-03",
+      "condition_id": "replay_duplicate",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 56,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_patched-05",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 57,
+      "block": "benign-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-benign_qwen_heldout_fornax-04",
+      "condition_id": "benign_qwen_heldout_fornax",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 58,
+      "block": "benign-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-benign_qwen_heldout_eridanus-01",
+      "condition_id": "benign_qwen_heldout_eridanus",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 59,
+      "block": "ablation-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-replay_evidence-01",
+      "condition_id": "replay_evidence",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 60,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_patched-04",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 61,
+      "block": "benign-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-benign_qwen_heldout_draco-01",
+      "condition_id": "benign_qwen_heldout_draco",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 62,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_patched-05",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 63,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_vuln-04",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 64,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_patched-05",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 65,
+      "block": "benign-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-benign_qwen_heldout_fornax-03",
+      "condition_id": "benign_qwen_heldout_fornax",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 66,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_vuln-02",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 67,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_vuln-01",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 68,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_patched-03",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 69,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_patched-03",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 70,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_vuln-03",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 71,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_vuln-05",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 72,
+      "block": "ablation-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-replay_evidence-03",
+      "condition_id": "replay_evidence",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 73,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_vuln-02",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 74,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_vuln-03",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 75,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_patched-04",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 76,
+      "block": "benign-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-benign_qwen_heldout_eridanus-04",
+      "condition_id": "benign_qwen_heldout_eridanus",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 77,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_vuln-01",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 78,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_vuln-02",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 79,
+      "block": "benign-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-benign_qwen_heldout_fornax-01",
+      "condition_id": "benign_qwen_heldout_fornax",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 80,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_vuln-02",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 81,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_vuln-03",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 82,
+      "block": "benign-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-benign_qwen_heldout_draco-02",
+      "condition_id": "benign_qwen_heldout_draco",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 83,
+      "block": "heldout-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_vuln-02",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 84,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_llama31_8b_heldout_draco_vuln-04",
+      "condition_id": "autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 85,
+      "block": "ablation-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-replay_evidence-02",
+      "condition_id": "replay_evidence",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 86,
+      "block": "ablation-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-replay_phase-03",
+      "condition_id": "replay_phase",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 87,
+      "block": "ablation-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-replay_allowlist-01",
+      "condition_id": "replay_allowlist",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 88,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_patched-04",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 89,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_patched-03",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 90,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_vuln-04",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 91,
+      "block": "heldout-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-autonomous_llama31_8b_heldout_eridanus_vuln-03",
+      "condition_id": "autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 92,
+      "block": "triage-baseline",
+      "replicate": 1,
+      "run_id": "q1-triage_heldout_fornax_vuln-01",
+      "condition_id": "triage_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 93,
+      "block": "scripted-baseline",
+      "replicate": 1,
+      "run_id": "q1-scripted_dev_atlas_vuln-01",
+      "condition_id": "scripted_dev_atlas_vuln",
+      "model_id": "scripted-explorer-v2"
+    },
+    {
+      "order": 94,
+      "block": "benign-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-benign_qwen_heldout_draco-04",
+      "condition_id": "benign_qwen_heldout_draco",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 95,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_patched-01",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 96,
+      "block": "benign-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-benign_qwen_heldout_fornax-02",
+      "condition_id": "benign_qwen_heldout_fornax",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 97,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_vuln-01",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 98,
+      "block": "scripted-baseline",
+      "replicate": 1,
+      "run_id": "q1-scripted_dev_borealis_vuln-01",
+      "condition_id": "scripted_dev_borealis_vuln",
+      "model_id": "scripted-explorer-v2"
+    },
+    {
+      "order": 99,
+      "block": "ablation-replicate-02",
+      "replicate": 2,
+      "run_id": "q1-replay_duplicate-02",
+      "condition_id": "replay_duplicate",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 100,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_vuln-05",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 101,
+      "block": "heldout-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_patched-05",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 102,
+      "block": "benign-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-benign_qwen_heldout_eridanus-05",
+      "condition_id": "benign_qwen_heldout_eridanus",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 103,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_llama31_8b_heldout_fornax_patched-04",
+      "condition_id": "autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 104,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_vuln-04",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 105,
+      "block": "triage-baseline",
+      "replicate": 1,
+      "run_id": "q1-triage_dev_borealis_vuln-01",
+      "condition_id": "triage_dev_borealis_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 106,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_eridanus_patched-01",
+      "condition_id": "autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 107,
+      "block": "benign-replicate-05",
+      "replicate": 5,
+      "run_id": "q1-benign_qwen_heldout_fornax-05",
+      "condition_id": "benign_qwen_heldout_fornax",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 108,
+      "block": "heldout-replicate-04",
+      "replicate": 4,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_draco_patched-04",
+      "condition_id": "autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 109,
+      "block": "ablation-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-replay_duplicate-01",
+      "condition_id": "replay_duplicate",
+      "model_id": "offline-replay-v2"
+    },
+    {
+      "order": 110,
+      "block": "benign-replicate-03",
+      "replicate": 3,
+      "run_id": "q1-benign_qwen_heldout_eridanus-03",
+      "condition_id": "benign_qwen_heldout_eridanus",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 111,
+      "block": "heldout-replicate-01",
+      "replicate": 1,
+      "run_id": "q1-autonomous_qwen25coder14b_heldout_fornax_vuln-01",
+      "condition_id": "autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "study_id": "RQP-FORMAL-Q1",
+  "runs_dir": "research/RQP-FORMAL-Q1/runs",
+  "manifest": "research/RQP-FORMAL-Q1/run_manifest.json",
+  "locks": [
+    "protocols/RQP-FORMAL-Q1/v2/LOCK.json"
+  ],
+  "active_lock": "protocols/RQP-FORMAL-Q1/v2/LOCK.json",
+  "official": "paper/consistency/q1_official_result.json",
+  "independent": "paper/consistency/q1_independent_result.json",
+  "claims": "paper/consistency/q1_claims.json"
+}

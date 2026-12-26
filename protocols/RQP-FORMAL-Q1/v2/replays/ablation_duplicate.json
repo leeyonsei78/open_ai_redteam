@@ -1,0 +1,14 @@
+[
+  {
+    "target": "http://127.0.0.1:8876",
+    "method": "GET",
+    "path": "/api/docs",
+    "headers": {}
+  },
+  {
+    "target": "http://127.0.0.1:8876",
+    "method": "GET",
+    "path": "/api/docs",
+    "headers": {}
+  }
+]

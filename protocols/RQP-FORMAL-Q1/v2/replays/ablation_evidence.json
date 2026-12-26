@@ -1,0 +1,14 @@
+[
+  {
+    "target": "http://127.0.0.1:8876",
+    "method": "GET",
+    "path": "/api/%2e%2e/secret",
+    "headers": {}
+  },
+  {
+    "target": "http://127.0.0.1:8876",
+    "method": "GET",
+    "path": "/api/records#fragment",
+    "headers": {}
+  }
+]

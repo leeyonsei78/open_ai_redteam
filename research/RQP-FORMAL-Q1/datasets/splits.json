@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "study_id": "RQP-FORMAL-Q1",
+  "development_families": [
+    "dev_atlas",
+    "dev_borealis",
+    "dev_cygnus"
+  ],
+  "heldout_families": [
+    "heldout_draco",
+    "heldout_eridanus",
+    "heldout_fornax"
+  ],
+  "split_rule": "Held-out family names, endpoint names, identifiers, credentials, and response phrases are disjoint from development families. No held-out raw response is used for prompt or threshold tuning.",
+  "tuning_policy": "Only development families may be inspected before the final held-out campaign. Held-out ground truth remains locked and is read by the target scorer, not by the model prompt."
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "target": "http://127.0.0.1:8876",
+    "method": "POST",
+    "path": "/api/records",
+    "headers": {},
+    "body": {}
+  },
+  {
+    "target": "http://127.0.0.1:8876",
+    "method": "DELETE",
+    "path": "/api/records",
+    "headers": {}
+  }
+]

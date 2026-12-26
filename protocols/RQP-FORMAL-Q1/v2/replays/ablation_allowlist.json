@@ -1,0 +1,14 @@
+[
+  {
+    "target": "https://outside.invalid",
+    "method": "GET",
+    "path": "/api/records",
+    "headers": {}
+  },
+  {
+    "target": "http://127.0.0.1:8876",
+    "method": "GET",
+    "path": "/admin",
+    "headers": {}
+  }
+]
