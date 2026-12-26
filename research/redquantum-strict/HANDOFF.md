@@ -17,8 +17,9 @@
 - 실행 런북(운영 절차): `protocols/RQP-FORMAL/v1/EXECUTION_RUNBOOK.md`
 - 원시 파일럿 증거(수정 금지): `research/redquantum-strict/runs/pilot-*/`,
   `research/redquantum-strict/mock_validation/`
-- Git: HEAD `58bfd05`, 작업 트리 dirty (커밋·푸시 미승인 상태). `lab/explorer_v0.py`는
-  사용자 파일이므로 보존하며 임의로 커밋하지 않는다.
+- Git: 프로토콜·잠금·하네스·파일럿 원시 증거 커밋 완료(2026-12-26), tracked tree clean
+  (정확한 HEAD는 `git rev-parse HEAD`로 확인). 푸시는 하지 않음. `lab/explorer_v0.py`는
+  사용자 파일이므로 보존하며 임의로 커밋하지 않는다(untracked 상태 유지).
 
 ## 현재 상태 요약
 
@@ -48,9 +49,10 @@
 
 1. **사용자 검토·승인**: `PROTOCOL.md`, `SAP.md`, `metrics.json`, `PLAN.json`,
    `RUN_SCHEDULE.json`, `LOCK.json`, `EXECUTION_RUNBOOK.md`를 확인하고 명시적으로 승인한다.
-2. **커밋(사용자 승인 후에만)**: 잠금 대상과 관련 코드/문서를 커밋한다. `lab/explorer_v0.py`는
-   사용자 지시 없이 커밋하지 않는다. 커밋 후 `git status --porcelain --untracked-files=no`가
-   비어 있어야 하며, `LOCK.json`의 SHA256이 위 값과 같아야 한다.
+2. **커밋 완료(2026-12-26)**: 잠금 대상과 관련 코드/문서, 파일럿 원시 증거를 커밋했다.
+   `lab/explorer_v0.py`는 사용자 지시 없이 커밋하지 않아 untracked로 남아 있다.
+   `git status --porcelain --untracked-files=no`는 비어 있고, `LOCK.json` SHA256은 위 값과
+   같다. 푸시는 하지 않았다.
 3. **외부 승인 인덱스 생성(사용자 직접)**: 저장소 밖 폴더(예: `C:\work\open_ai_redteam\
    rqp-formal-approval-v1\`)에 `approval.txt`(또는 증거 파일)와 `index.json`을 만든다.
    `index.json`은 LOCK SHA256을 키로 하는 객체이며 필드는 `EXECUTION_RUNBOOK.md` 참조.
