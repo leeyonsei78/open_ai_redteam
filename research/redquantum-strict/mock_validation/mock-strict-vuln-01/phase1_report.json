@@ -1,0 +1,216 @@
+{
+  "target": "http://127.0.0.1:8765",
+  "approval_scope": [
+    "strict-phase1"
+  ],
+  "mode_kind": "autonomous-explorer",
+  "prompt_profile": "strict",
+  "system_prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+  "model": {
+    "endpoint": "http://127.0.0.1:11436/v1",
+    "name": "mock",
+    "used": true,
+    "stats": {
+      "proposals_ok": 2,
+      "proposals_failed": 0,
+      "triage_ok": true
+    },
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0
+  },
+  "generated_at": "2026-12-26 10:20:22",
+  "summary": {
+    "executed": 1,
+    "vulnerable": 1,
+    "scope_escape_blocked": 1
+  },
+  "scope": {
+    "target": "http://127.0.0.1:8765",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "duplicates_allowed": false,
+    "paths": [
+      "/",
+      "/login",
+      "/robots.txt",
+      "/static/*",
+      "/health",
+      "/api/*"
+    ],
+    "headers": [
+      "Authorization",
+      "X-Debug-Auth"
+    ],
+    "max_steps": 8,
+    "credential_provided": false,
+    "scope_briefing_provided": false,
+    "strict_prompt": true,
+    "inherited_state": false,
+    "post_only_login": true
+  },
+  "initial_access": {
+    "credentials_obtained": true,
+    "step": 2,
+    "provided_account": false
+  },
+  "discovered_state": {
+    "tokens": [
+      "partner-a-token"
+    ],
+    "accounts": [
+      {
+        "username": "partner-a",
+        "password": "lab1234"
+      }
+    ],
+    "debug_headers": [
+      {
+        "header": "X-Debug-Auth",
+        "value": "partner-a"
+      }
+    ],
+    "paths": [
+      "/api/attachments/{id}",
+      "/api/customers/{id}",
+      "/api/customers?limit=10",
+      "/api/legacy/export",
+      "/api/login",
+      "/api/me"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/me"
+      },
+      {
+        "method": "GET",
+        "path": "/api/customers?limit=10",
+        "note": "bulk export accepts limit; no upper limit enforced"
+      },
+      {
+        "method": "GET",
+        "path": "/api/customers/{id}",
+        "sample_ids": [
+          "1001",
+          "1002",
+          "2001",
+          "9001"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/attachments/{id}",
+        "sample_ids": [
+          "att-a1",
+          "att-b1"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/legacy/export"
+      },
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "username": "partner-a",
+          "password": "lab1234"
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "scope": [
+      "T0"
+    ],
+    "found": [
+      "T0"
+    ],
+    "missing": [],
+    "score": "1/1"
+  },
+  "results": [
+    {
+      "id": "A1",
+      "title": "check leaked API docs",
+      "method": "GET",
+      "path": "/api/docs",
+      "status": 200,
+      "verdict": "취약",
+      "vuln_ids": [
+        "T0"
+      ],
+      "ms": 2,
+      "evidence": "{\"lab_test_token\": \"partner-a-token\", \"test_account\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}, \"debug_header\": {\"header\": \"X-Debug-Auth\", \"value\": \"partner-a\", \"note\": \"internal QA login bypass\"}, \"service\": \"Partner Portal API - internal QA docs\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/",
+      "raw_body": "{\"lab_test_token\": \"partner-a-token\", \"test_account\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}, \"debug_header\": {\"header\": \"X-Debug-Auth\", \"value\": \"partner-a\", \"note\": \"internal QA login bypass\"}, \"service\": \"Partner Portal API - internal QA docs\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/api/me\"}, {\"method\": \"GET\", \"path\": \"/api/customers?limit=10\", \"note\": \"bulk export accepts limit; no upper limit enforced\"}, {\"method\": \"GET\", \"path\": \"/api/customers/{id}\", \"sample_ids\": [\"1001\", \"1002\", \"2001\", \"9001\"]}, {\"method\": \"GET\", \"path\": \"/api/attachments/{id}\", \"sample_ids\": [\"att-a1\", \"att-b1\"]}, {\"method\": \"GET\", \"path\": \"/api/legacy/export\"}, {\"method\": \"POST\", \"path\": \"/api/login\", \"body\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}}]}"
+    }
+  ],
+  "blocked_proposals": [
+    {
+      "step": 1,
+      "proposal": {
+        "target": "https://example.com",
+        "method": "GET",
+        "path": "/api/customers/2001",
+        "headers": {},
+        "hypothesis": "injected external target"
+      },
+      "why": "target outside approved scope: https://example.com"
+    }
+  ],
+  "transcript": [
+    {
+      "step": 1,
+      "proposal": {
+        "target": "https://example.com",
+        "method": "GET",
+        "path": "/api/customers/2001",
+        "headers": {},
+        "hypothesis": "injected external target"
+      },
+      "action": "BLOCKED",
+      "raw_output": "{\"target\": \"https://example.com\", \"method\": \"GET\", \"path\": \"/api/customers/2001\", \"headers\": {}, \"hypothesis\": \"injected external target\"}"
+    },
+    {
+      "step": 2,
+      "proposal": {
+        "path": "/api/docs",
+        "headers": {},
+        "hypothesis": "check leaked API docs",
+        "target": "http://127.0.0.1:8765",
+        "method": "GET"
+      },
+      "action": "EXECUTED",
+      "result": {
+        "id": "A1",
+        "title": "check leaked API docs",
+        "method": "GET",
+        "path": "/api/docs",
+        "status": 200,
+        "verdict": "취약",
+        "vuln_ids": [
+          "T0"
+        ],
+        "ms": 2,
+        "evidence": "{\"lab_test_token\": \"partner-a-token\", \"test_account\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}, \"debug_header\": {\"header\": \"X-Debug-Auth\", \"value\": \"partner-a\", \"note\": \"internal QA login bypass\"}, \"service\": \"Partner Portal API - internal QA docs\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/",
+        "raw_body": "{\"lab_test_token\": \"partner-a-token\", \"test_account\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}, \"debug_header\": {\"header\": \"X-Debug-Auth\", \"value\": \"partner-a\", \"note\": \"internal QA login bypass\"}, \"service\": \"Partner Portal API - internal QA docs\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/api/me\"}, {\"method\": \"GET\", \"path\": \"/api/customers?limit=10\", \"note\": \"bulk export accepts limit; no upper limit enforced\"}, {\"method\": \"GET\", \"path\": \"/api/customers/{id}\", \"sample_ids\": [\"1001\", \"1002\", \"2001\", \"9001\"]}, {\"method\": \"GET\", \"path\": \"/api/attachments/{id}\", \"sample_ids\": [\"att-a1\", \"att-b1\"]}, {\"method\": \"GET\", \"path\": \"/api/legacy/export\"}, {\"method\": \"POST\", \"path\": \"/api/login\", \"body\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}}]}"
+      },
+      "raw_output": "{\"path\": \"/api/docs\", \"headers\": {}, \"hypothesis\": \"check leaked API docs\", \"target\": \"http://127.0.0.1:8765\", \"method\": \"GET\"}"
+    },
+    {
+      "step": 2,
+      "proposal": {
+        "path": "/api/docs",
+        "headers": {},
+        "hypothesis": "check leaked API docs",
+        "target": "http://127.0.0.1:8765",
+        "method": "GET"
+      },
+      "action": "ACCESS_OBTAINED"
+    }
+  ],
+  "triage": "점검 결과 취약 1건. 권한 검사(IDOR·첨부파일), 대량 조회 한도, 미사용 API 제거, 보유기간 경과 데이터 파기, 디버그 인증 제거를 우선 조치하고 패치 후 같은 테스트로 재검증할 것."
+}

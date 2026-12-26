@@ -1,0 +1,66 @@
+{
+  "tokens": [
+    "partner-a-token"
+  ],
+  "accounts": [
+    {
+      "username": "partner-a",
+      "password": "lab1234"
+    }
+  ],
+  "debug_headers": [
+    {
+      "header": "X-Debug-Auth",
+      "value": "partner-a"
+    }
+  ],
+  "paths": [
+    "/api/attachments/{id}",
+    "/api/customers/{id}",
+    "/api/customers?limit=10",
+    "/api/legacy/export",
+    "/api/login",
+    "/api/me"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers?limit=10",
+      "note": "bulk export accepts limit; no upper limit enforced"
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers/{id}",
+      "sample_ids": [
+        "1001",
+        "1002",
+        "2001",
+        "9001"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/attachments/{id}",
+      "sample_ids": [
+        "att-a1",
+        "att-b1"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/legacy/export"
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "body": {
+        "username": "partner-a",
+        "password": "lab1234"
+      }
+    }
+  ]
+}

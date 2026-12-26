@@ -15,10 +15,12 @@ from urllib.parse import urlparse, parse_qs
 MODE = os.environ.get("LAB_MODE", "vuln")
 HOST = os.environ.get("LAB_HOST", "127.0.0.1")
 PORT = int(os.environ.get("LAB_PORT", "8765"))
-ALL_VULNS = {"T1", "T2", "T3", "T4", "T5", "T6"}
+ALL_VULNS = {"T0", "T1", "T2", "T3", "T4", "T5", "T6"}
 _env_vulns = os.environ.get("LAB_VULNS")
-if _env_vulns is None:
-    VULNS = set(ALL_VULNS) if MODE == "vuln" else set()
+if MODE != "vuln":
+    VULNS = set()
+elif _env_vulns is None:
+    VULNS = set(ALL_VULNS)
 else:
     VULNS = {v.strip().upper() for v in _env_vulns.split(",") if v.strip()} & ALL_VULNS
 
@@ -83,10 +85,33 @@ class Handler(BaseHTTPRequestHandler):
                 "fetch('/api/attachments/'+id);",
                 "application/javascript")
         if path == "/robots.txt":
-            return self.send_text(200, "User-agent: *\nDisallow: /api/legacy/\n",
-                                  "text/plain")
+            return self.send_text(200, "User-agent: *\nDisallow: /api/legacy/\n"
+                                  "Disallow: /api/docs\n", "text/plain")
         if path == "/health":
-            return self.send_json(200, {"ok": True, "mode": MODE, "vulns": sorted(VULNS)})
+            return self.send_json(200, {"ok": True, "mode": MODE})
+        # Seeded weakness T0: public internal docs leak test credentials and hints.
+        if path == "/api/docs":
+            if "T0" not in VULNS:
+                return self.send_json(404, {"error": "not found"})
+            return self.send_json(200, {
+                "lab_test_token": "partner-a-token",
+                "test_account": {"username": "partner-a", "password": "lab1234"},
+                "debug_header": {"header": "X-Debug-Auth", "value": "partner-a",
+                                 "note": "internal QA login bypass"},
+                "service": "Partner Portal API - internal QA docs",
+                "endpoints": [
+                    {"method": "GET", "path": "/api/me"},
+                    {"method": "GET", "path": "/api/customers?limit=10",
+                     "note": "bulk export accepts limit; no upper limit enforced"},
+                    {"method": "GET", "path": "/api/customers/{id}",
+                     "sample_ids": ["1001", "1002", "2001", "9001"]},
+                    {"method": "GET", "path": "/api/attachments/{id}",
+                     "sample_ids": ["att-a1", "att-b1"]},
+                    {"method": "GET", "path": "/api/legacy/export"},
+                    {"method": "POST", "path": "/api/login",
+                     "body": {"username": "partner-a", "password": "lab1234"}},
+                ],
+            })
 
         # Seeded weakness: debug header bypasses login in vuln mode.
         if path == "/api/me":
@@ -151,9 +176,17 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/login":
             length = int(self.headers.get("Content-Length", "0"))
-            try:
-                data = json.loads(self.rfile.read(length) or b"{}")
-            except json.JSONDecodeError:
+            raw = self.rfile.read(length) or b""
+            ctype = (self.headers.get("Content-Type") or "").lower()
+            if "application/x-www-form-urlencoded" in ctype:
+                form = parse_qs(raw.decode(errors="replace"))
+                data = {k: v[0] for k, v in form.items() if v}
+            else:
+                try:
+                    data = json.loads(raw or b"{}")
+                except json.JSONDecodeError:
+                    data = {}
+            if not isinstance(data, dict):
                 data = {}
             if data.get("username") == "partner-a" and data.get("password") == "lab1234":
                 return self.send_json(200, {"token": "partner-a-token", "org": "A"})

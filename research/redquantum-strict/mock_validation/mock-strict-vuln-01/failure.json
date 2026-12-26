@@ -1,0 +1,9 @@
+{
+  "study_id": "redquantum-strict-pilot",
+  "run_id": "mock-strict-vuln-01",
+  "phase": "PILOT",
+  "failed_utc": "2026-12-26T01:20:22Z",
+  "error_type": "RuntimeError",
+  "error": "target port 127.0.0.1:8765 is already in use",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\work\\open_ai_redteam\\muse_redteam\\lab\\strict_runner.py\", line 499, in run_strict_chain\n    p2, prompts2, log2 = _run_phase(\n                         ~~~~~~~~~~^\n        \"phase2\", mode, PHASE2_VULNS if mode == \"vuln\" else [], base,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        target_port, max_steps_phase2, PHASE2_VULNS, False, handoff,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        False, run_dir,\n        ^^^^^^^^^^^^^^^\n        lambda row: prompts_all.append({\"phase\": \"phase2\", **row}))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\work\\open_ai_redteam\\muse_redteam\\lab\\strict_runner.py\", line 294, in _run_phase\n    proc, log_handle, _ = start_target(mode, vulns, target_port, target_log)\n                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\work\\open_ai_redteam\\muse_redteam\\lab\\strict_runner.py\", line 138, in start_target\n    raise RuntimeError(f\"target port 127.0.0.1:{port} is already in use\")\nRuntimeError: target port 127.0.0.1:8765 is already in use\n"
+}

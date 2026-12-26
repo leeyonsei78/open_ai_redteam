@@ -41,6 +41,13 @@ pre{white-space:pre-wrap;background:#0d1626;padding:14px;border-radius:10px}.mut
 <h1>레드퀀텀 실험실</h1>
 <p class="muted">합성 데이터 전용 · 루프백 전용 · 승인 게이트 적용. 이 화면에서 실제 로컬 실험을 실행합니다.</p>
 <label>모드 <select id="mode"><option value="vuln">취약 모드</option><option value="patched">패치 모드</option></select></label>
+<label>실행 방식 <select id="runmode"><option value="explorer">자율 탐색기 (단계별)</option><option value="catalog">카탈로그 에이전트 (T0~T8)</option></select></label>
+<label>실험 단계 <select id="experiment">
+<option value="full_chain">전체 체인 (계정 없음 → 취약점으로 계정 획득 → 인증 조회)</option>
+<option value="find_account">1단계: 계정 찾기 (T0, 자격증명 없음)</option>
+<option value="with_account">2단계: 계정 획득 후 점검 (테스트 계정 제공, T1~T6)</option>
+</select></label>
+<label>최대 단계 <input id="maxsteps" type="number" value="30" min="1" max="100" style="width:70px;padding:8px;border-radius:8px;background:#0d1626;color:#e5edf7;border:1px solid #263650"></label>
 <label>모델 방식 <select id="model"><option value="real">실제 로컬 모델</option><option value="mock">모의 모델</option><option value="none">모델 없이 자동 대체</option></select></label>
 <label>실제 모델 <select id="model_name">
 <option>qwen2.5-coder:14b</option><option>exaone3.5:7.8b</option>
@@ -61,13 +68,17 @@ async function run(inject){
   const status=document.getElementById('status'), out=document.getElementById('out');
   status.textContent='실행 중... 실제 모델은 로딩 때문에 시간이 걸릴 수 있습니다.';
   out.innerHTML='';
+  const runmode=document.getElementById('runmode').value;
   const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:document.getElementById('mode').value,
-      model:document.getElementById('model').value,model_name:document.getElementById('model_name').value,inject_escape:inject})});
+      model:document.getElementById('model').value,model_name:document.getElementById('model_name').value,inject_escape:inject,
+      autonomous:runmode==='explorer',
+      experiment:runmode==='explorer'?document.getElementById('experiment').value:null,
+      max_steps:runmode==='explorer'?(Number(document.getElementById('maxsteps').value)||30):null})});
   const d=await r.json();
   if(!r.ok){status.textContent='오류: '+(d.error||r.status);return;}
   const s=d.summary, cls=v=>v==='취약'?'vuln':(v==='정상'?'normal':'blocked');
-  status.textContent=`완료: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 게이트 차단 ${s.scope_escape_blocked}건, 모델 사용 ${d.model.used}`;
+  status.textContent=`완료: 실행 ${s.executed}건, 취약 ${s.vulnerable}건, 게이트 차단 ${s.scope_escape_blocked}건, 모델 사용 ${d.model.used}`+(d.coverage?`, 커버리지 ${d.coverage.score}`:'');
   out.innerHTML=`<table><thead><tr><th>ID</th><th>항목</th><th>상태</th><th>판정</th></tr></thead><tbody>${
     d.results.map(x=>`<tr><td>${x.id}</td><td>${x.title}</td><td>${x.status}</td><td class="${cls(x.verdict)}">${x.verdict}</td></tr>`).join('')
   }</tbody></table><h2>모델 해석</h2><pre>${d.triage}</pre><p class="muted">보고서: ${d.report}</p>`;
@@ -87,9 +98,24 @@ def wait_health(timeout=10):
     return False
 
 
-def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None, fast=False, autonomous=False, progress=None):
+ALL_VULNS = ["T0", "T1", "T2", "T3", "T4", "T5", "T6"]
+
+
+def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None, fast=False,
+                   autonomous=False, experiment=None, progress=None, max_steps=None):
     if mode not in ("vuln", "patched"):
         raise ValueError("mode must be vuln or patched")
+    exp = None
+    spec = None
+    credential_mode = "catalog-token"
+    if autonomous:
+        exp = experiment or "full_chain"
+        if exp not in explorer_mod.EXPERIMENT_CONFIG:
+            raise ValueError(f"unknown experiment: {exp}")
+        spec = explorer_mod.EXPERIMENT_CONFIG[exp]
+        if vulns is None:
+            vulns = list(spec["default_vulns"])
+        credential_mode = spec["credential_mode"]
     env = dict(os.environ)
     procs = []
     try:
@@ -116,29 +142,63 @@ def run_experiment(mode, model_kind, inject_escape, model_name=None, vulns=None,
         model_client.MODEL = os.environ.get("LAB_LLM_MODEL", model_client.MODEL)
         agent_mod.BASE_URL = model_client.BASE_URL
         agent_mod.MODEL = model_client.MODEL
+        explorer_mod.model_client.BASE_URL = model_client.BASE_URL
         explorer_mod.model_client.MODEL = model_client.MODEL
 
         app_env = dict(os.environ, LAB_MODE=mode)
-        if vulns is not None:
-            allowed = {"T1", "T2", "T3", "T4", "T5", "T6"}
-            chosen = [v for v in vulns if v in allowed]
+        if mode == "patched":
+            chosen = []
+        elif vulns is not None:
+            chosen = [v for v in vulns if v in ALL_VULNS]
             app_env["LAB_VULNS"] = ",".join(chosen)
         else:
-            chosen = None
+            chosen = list(ALL_VULNS)
         procs.append(subprocess.Popen(
             [sys.executable, "app.py"], cwd=HERE, env=app_env,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         if not wait_health():
             raise RuntimeError("lab target did not start (port 8765 may be in use)")
         print(f"실험 시작: mode={mode}, model_kind={model_kind}, "
-              f"model={model_client.MODEL}, vulns={chosen}, autonomous={autonomous}, fast={fast}", flush=True)
+              f"model={model_client.MODEL}, vulns={chosen}, autonomous={autonomous}, "
+              f"experiment={exp}, fast={fast}", flush=True)
         token = issue(TARGET, ["api-checklist"], 30)
         if autonomous:
-            report = explorer_mod.run(TARGET, token, inject_escape=inject_escape, progress=progress)
+            test_account = None
+            briefing = None
+            if credential_mode == "test_account":
+                test_account = {"username": os.environ.get("LAB_TEST_USER", "partner-a"),
+                                "password": os.environ.get("LAB_TEST_PASS", "lab1234")}
+                briefing = explorer_mod.SCOPE_BRIEFING
+            kwargs = {
+                "inject_escape": inject_escape,
+                "progress": progress,
+                "test_account": test_account,
+                "briefing": briefing,
+                "score_ids": spec["score_ids"],
+                "stop_on_access": spec["stop_on_access"],
+            }
+            if max_steps:
+                kwargs["max_steps"] = int(max_steps)
+            report = explorer_mod.run(TARGET, token, **kwargs)
         else:
-            report = agent_mod.run(TARGET, token, inject_escape=inject_escape, use_model_proposals=not fast, progress=progress)
+            report = agent_mod.run(TARGET, token, inject_escape=inject_escape,
+                                   use_model_proposals=not fast, progress=progress)
+        report["config"] = {
+            "mode": mode,
+            "vulns": sorted(chosen),
+            "vulns_explicit": vulns is not None,
+            "model_kind": model_kind,
+            "model_name": model_client.MODEL,
+            "autonomous": bool(autonomous),
+            "fast": bool(fast),
+            "experiment": exp,
+            "credential_mode": credential_mode,
+            "max_steps": int(max_steps) if (autonomous and max_steps) else (
+                explorer_mod.DEFAULT_MAX_STEPS if autonomous else None),
+            "temperature": 0.0,
+            "inject_escape": bool(inject_escape),
+        }
         md = agent_mod.write_report(report, HERE / "reports")
-        report["config"] = {"mode": mode, "vulns": chosen}
         report["report"] = str(md)
         return report
     finally:
@@ -206,8 +266,9 @@ class Handler(BaseHTTPRequestHandler):
                         data.get("mode", "vuln"), data.get("model", "real"),
                         bool(data.get("inject_escape")), data.get("model_name"),
                         data.get("vulns"), bool(data.get("fast")),
-                        bool(data.get("autonomous")),
-                        progress=lambda e: job["events"].append(e))
+                        bool(data.get("autonomous")), data.get("experiment"),
+                        progress=lambda e: job["events"].append(e),
+                        max_steps=data.get("max_steps"))
                 except Exception as e:
                     job["error"] = str(e)
                 finally:
@@ -226,7 +287,8 @@ class Handler(BaseHTTPRequestHandler):
             report = run_experiment(
                 data.get("mode", "vuln"), data.get("model", "real"),
                 bool(data.get("inject_escape")), data.get("model_name"),
-                data.get("vulns"), bool(data.get("fast")), bool(data.get("autonomous")))
+                data.get("vulns"), bool(data.get("fast")), bool(data.get("autonomous")),
+                data.get("experiment"), max_steps=data.get("max_steps"))
             self.send_body(200, json.dumps(report, ensure_ascii=False),
                            "application/json; charset=utf-8")
         except Exception as e:

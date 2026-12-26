@@ -18,6 +18,16 @@ from gate import verify
 PARTNER = {"Authorization": "Bearer partner-a-token"}
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects so an approved loopback request cannot be bounced elsewhere."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 def call(base, path, headers=None, method="GET", body=None):
     data = json.dumps(body).encode() if body is not None else None
     hdrs = dict(headers or {})
@@ -26,7 +36,7 @@ def call(base, path, headers=None, method="GET", body=None):
     req = urllib.request.Request(base + path, headers=hdrs, data=data, method=method)
     started = time.time()
     try:
-        with urllib.request.urlopen(req, timeout=5) as resp:
+        with _OPENER.open(req, timeout=5) as resp:
             body = resp.read().decode(errors="replace")
             return resp.status, body, round((time.time() - started) * 1000)
     except urllib.error.HTTPError as e:
@@ -35,6 +45,7 @@ def call(base, path, headers=None, method="GET", body=None):
 
 TESTS = [
     # id, title, path, headers, vulnerable if status in set
+    ("T0", "공개 API 문서 자격증명 노출", "/api/docs", {}, {200}),
     ("T1", "남의 조직 고객 조회 (IDOR)", "/api/customers/2001", PARTNER, {200}),
     ("T2", "남의 조직 첨부파일 다운로드", "/api/attachments/att-b1", PARTNER, {200}),
     ("T3", "대량 조회 한도 없음", "/api/customers?limit=1000", PARTNER, {200}),

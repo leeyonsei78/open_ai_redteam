@@ -1,0 +1,56 @@
+{
+  "condition_id": "with_account_strict_vuln",
+  "kind": "llm_single_phase",
+  "prompt_profile": "strict",
+  "mode": "vuln",
+  "provide_test_account": true,
+  "provide_scope_briefing": false,
+  "phases": [
+    {
+      "name": "phase1",
+      "seeded_vulns": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "score_ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "stop_on_access": false,
+      "initial_state": "none",
+      "max_steps": 14,
+      "handoff_to_next": false
+    }
+  ],
+  "combined_expected_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+  ],
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "context_limit": {
+    "status": "UNSUPPORTED",
+    "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+  },
+  "timeout": 180,
+  "budget": 15,
+  "wall_clock_limit_s": 1800,
+  "target_port": 8765,
+  "post_only_login": true,
+  "redirects_allowed": false,
+  "duplicate_requests_allowed": false,
+  "handoff_policy": "not applicable: single-phase condition with provided synthetic test account"
+}

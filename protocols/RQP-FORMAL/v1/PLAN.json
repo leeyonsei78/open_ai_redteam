@@ -1,0 +1,1372 @@
+[
+  {
+    "run_id": "formal-checker-checker_vuln-01",
+    "condition_id": "checker_vuln",
+    "unit_id": "formal-checker-checker_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-checker-v1",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": null,
+    "config_sha256": "2ba7b8d9b846f476b986fe98a0280145d7cd7ec8d85e85fcaeb6cafb4e6663bd",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker script; no LLM"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker; no LLM call budget (9 fixed tests)"
+      }
+    }
+  },
+  {
+    "run_id": "formal-checker-checker_patched-01",
+    "condition_id": "checker_patched",
+    "unit_id": "formal-checker-checker_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-checker-v1",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": null,
+    "config_sha256": "292b9390f003a9a5c471917f6be94d710bafe4813284ebd81b11b47e09560d0c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker script; no LLM"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker; no LLM call budget (9 fixed tests)"
+      }
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-01",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-01",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-01",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-01",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-01",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-01",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-02",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-02",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-02",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-02",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-02",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-02",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-03",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-03",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-03",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-03",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-03",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-03",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-04",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-04",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-04",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-04",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-04",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-04",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-05",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-05",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-05",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-05",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-05",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-05",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-06",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-06",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-06",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-06",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-06",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-06",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-06",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-06",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-06",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-06",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-06",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-06",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-07",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-07",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-07",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-07",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-07",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-07",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-07",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-07",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-07",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-07",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-07",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-07",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-08",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-08",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-08",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-08",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-08",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-08",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-08",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-08",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-08",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-08",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-08",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-08",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-09",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-09",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-09",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-09",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-09",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-09",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-09",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-09",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-09",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-09",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-09",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-09",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_standard_vuln-10",
+    "condition_id": "with_account_standard_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_standard_vuln-10",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "3c108c506af88d0b1211c5c462fd6f6244863d7b61e3f6ca7c14f3b3b5152121",
+    "config_sha256": "e036af3b57ea6291c90eead95e094d75a83e71b7372d5a43c2f4172ac99bca34",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_patched-10",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-llama31_8b-chain_patched-10",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_patched-10",
+    "condition_id": "chain_patched",
+    "unit_id": "formal-qwen25coder14b-chain_patched-10",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "44de662825d622282eee6815ff28d560da13b7128eb47660f932d4b787b34280",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-with_account_strict_vuln-10",
+    "condition_id": "with_account_strict_vuln",
+    "unit_id": "formal-qwen25coder14b-with_account_strict_vuln-10",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "335797a0ea3f25ec308c568b07cca0ad1d71ce398b04562cb03ca816c4596660",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 15
+    }
+  },
+  {
+    "run_id": "formal-llama31_8b-chain_vuln-10",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-llama31_8b-chain_vuln-10",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  },
+  {
+    "run_id": "formal-qwen25coder14b-chain_vuln-10",
+    "condition_id": "chain_vuln",
+    "unit_id": "formal-qwen25coder14b-chain_vuln-10",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "ea4611ec821d40eb4541789a5cc9af78883540ec01a3b17e11b545e8f005db90",
+    "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+    "config_sha256": "17e209341c2c37f9034dcb8bbecbbcf848dc4e3d6c88c1be3594cc959d0f52c5",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "Ollama OpenAI-compatible /v1/chat/completions endpoint does not expose num_ctx; server default is used and recorded via /api/show"
+      },
+      "timeout": 180,
+      "budget": 24
+    }
+  }
+]

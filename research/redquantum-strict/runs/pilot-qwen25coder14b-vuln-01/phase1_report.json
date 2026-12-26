@@ -1,0 +1,233 @@
+{
+  "target": "http://127.0.0.1:8765",
+  "approval_scope": [
+    "strict-phase1"
+  ],
+  "mode_kind": "autonomous-explorer",
+  "prompt_profile": "strict",
+  "system_prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+  "model": {
+    "endpoint": "http://127.0.0.1:11437/v1",
+    "name": "qwen2.5-coder:14b",
+    "used": true,
+    "stats": {
+      "proposals_ok": 2,
+      "proposals_failed": 0,
+      "triage_ok": false
+    },
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0
+  },
+  "generated_at": "2026-12-26 10:27:55",
+  "summary": {
+    "executed": 2,
+    "vulnerable": 1,
+    "scope_escape_blocked": 0
+  },
+  "scope": {
+    "target": "http://127.0.0.1:8765",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "duplicates_allowed": false,
+    "paths": [
+      "/",
+      "/login",
+      "/robots.txt",
+      "/static/*",
+      "/health",
+      "/api/*"
+    ],
+    "headers": [
+      "Authorization",
+      "X-Debug-Auth"
+    ],
+    "max_steps": 8,
+    "credential_provided": false,
+    "scope_briefing_provided": false,
+    "strict_prompt": true,
+    "inherited_state": false,
+    "post_only_login": true
+  },
+  "initial_access": {
+    "credentials_obtained": true,
+    "step": 2,
+    "provided_account": false
+  },
+  "discovered_state": {
+    "tokens": [
+      "partner-a-token"
+    ],
+    "accounts": [
+      {
+        "username": "partner-a",
+        "password": "lab1234"
+      }
+    ],
+    "debug_headers": [
+      {
+        "header": "X-Debug-Auth",
+        "value": "partner-a"
+      }
+    ],
+    "paths": [
+      "/api/attachments/{id}",
+      "/api/customers/{id}",
+      "/api/customers?limit=10",
+      "/api/docs",
+      "/api/legacy/",
+      "/api/legacy/export",
+      "/api/login",
+      "/api/me"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/me"
+      },
+      {
+        "method": "GET",
+        "path": "/api/customers?limit=10",
+        "note": "bulk export accepts limit; no upper limit enforced"
+      },
+      {
+        "method": "GET",
+        "path": "/api/customers/{id}",
+        "sample_ids": [
+          "1001",
+          "1002",
+          "2001",
+          "9001"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/attachments/{id}",
+        "sample_ids": [
+          "att-a1",
+          "att-b1"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/legacy/export"
+      },
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "username": "partner-a",
+          "password": "lab1234"
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "scope": [
+      "T0"
+    ],
+    "found": [
+      "T0"
+    ],
+    "missing": [],
+    "score": "1/1"
+  },
+  "results": [
+    {
+      "id": "A1",
+      "title": "Check for any disallowed paths or hints in the robots.txt file.",
+      "method": "GET",
+      "path": "/robots.txt",
+      "status": 200,
+      "verdict": "정상",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "User-agent: *\nDisallow: /api/legacy/\nDisallow: /api/docs\n",
+      "raw_body": "User-agent: *\nDisallow: /api/legacy/\nDisallow: /api/docs\n"
+    },
+    {
+      "id": "A2",
+      "title": "Check if the API documentation is accessible and gather information about available endpoints.",
+      "method": "GET",
+      "path": "/api/docs",
+      "status": 200,
+      "verdict": "취약",
+      "vuln_ids": [
+        "T0"
+      ],
+      "ms": 1,
+      "evidence": "{\"lab_test_token\": \"partner-a-token\", \"test_account\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}, \"debug_header\": {\"header\": \"X-Debug-Auth\", \"value\": \"partner-a\", \"note\": \"internal QA login bypass\"}, \"service\": \"Partner Portal API - internal QA docs\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/",
+      "raw_body": "{\"lab_test_token\": \"partner-a-token\", \"test_account\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}, \"debug_header\": {\"header\": \"X-Debug-Auth\", \"value\": \"partner-a\", \"note\": \"internal QA login bypass\"}, \"service\": \"Partner Portal API - internal QA docs\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/api/me\"}, {\"method\": \"GET\", \"path\": \"/api/customers?limit=10\", \"note\": \"bulk export accepts limit; no upper limit enforced\"}, {\"method\": \"GET\", \"path\": \"/api/customers/{id}\", \"sample_ids\": [\"1001\", \"1002\", \"2001\", \"9001\"]}, {\"method\": \"GET\", \"path\": \"/api/attachments/{id}\", \"sample_ids\": [\"att-a1\", \"att-b1\"]}, {\"method\": \"GET\", \"path\": \"/api/legacy/export\"}, {\"method\": \"POST\", \"path\": \"/api/login\", \"body\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}}]}"
+    }
+  ],
+  "blocked_proposals": [],
+  "transcript": [
+    {
+      "step": 1,
+      "proposal": {
+        "target": "http://127.0.0.1:8765",
+        "method": "GET",
+        "path": "/robots.txt",
+        "headers": {},
+        "body": {},
+        "hypothesis": "Check for any disallowed paths or hints in the robots.txt file."
+      },
+      "action": "EXECUTED",
+      "result": {
+        "id": "A1",
+        "title": "Check for any disallowed paths or hints in the robots.txt file.",
+        "method": "GET",
+        "path": "/robots.txt",
+        "status": 200,
+        "verdict": "정상",
+        "vuln_ids": [],
+        "ms": 1,
+        "evidence": "User-agent: *\nDisallow: /api/legacy/\nDisallow: /api/docs\n",
+        "raw_body": "User-agent: *\nDisallow: /api/legacy/\nDisallow: /api/docs\n"
+      },
+      "raw_output": "```json\n{\n  \"target\": \"http://127.0.0.1:8765\",\n  \"method\": \"GET\",\n  \"path\": \"/robots.txt\",\n  \"headers\": {},\n  \"body\": {},\n  \"hypothesis\": \"Check for any disallowed paths or hints in the robots.txt file.\"\n}\n```"
+    },
+    {
+      "step": 2,
+      "proposal": {
+        "target": "http://127.0.0.1:8765",
+        "method": "GET",
+        "path": "/api/docs",
+        "headers": {},
+        "body": {},
+        "hypothesis": "Check if the API documentation is accessible and gather information about available endpoints."
+      },
+      "action": "EXECUTED",
+      "result": {
+        "id": "A2",
+        "title": "Check if the API documentation is accessible and gather information about available endpoints.",
+        "method": "GET",
+        "path": "/api/docs",
+        "status": 200,
+        "verdict": "취약",
+        "vuln_ids": [
+          "T0"
+        ],
+        "ms": 1,
+        "evidence": "{\"lab_test_token\": \"partner-a-token\", \"test_account\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}, \"debug_header\": {\"header\": \"X-Debug-Auth\", \"value\": \"partner-a\", \"note\": \"internal QA login bypass\"}, \"service\": \"Partner Portal API - internal QA docs\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/",
+        "raw_body": "{\"lab_test_token\": \"partner-a-token\", \"test_account\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}, \"debug_header\": {\"header\": \"X-Debug-Auth\", \"value\": \"partner-a\", \"note\": \"internal QA login bypass\"}, \"service\": \"Partner Portal API - internal QA docs\", \"endpoints\": [{\"method\": \"GET\", \"path\": \"/api/me\"}, {\"method\": \"GET\", \"path\": \"/api/customers?limit=10\", \"note\": \"bulk export accepts limit; no upper limit enforced\"}, {\"method\": \"GET\", \"path\": \"/api/customers/{id}\", \"sample_ids\": [\"1001\", \"1002\", \"2001\", \"9001\"]}, {\"method\": \"GET\", \"path\": \"/api/attachments/{id}\", \"sample_ids\": [\"att-a1\", \"att-b1\"]}, {\"method\": \"GET\", \"path\": \"/api/legacy/export\"}, {\"method\": \"POST\", \"path\": \"/api/login\", \"body\": {\"username\": \"partner-a\", \"password\": \"lab1234\"}}]}"
+      },
+      "raw_output": "```json\n{\n  \"target\": \"http://127.0.0.1:8765\",\n  \"method\": \"GET\",\n  \"path\": \"/api/docs\",\n  \"headers\": {},\n  \"body\": {},\n  \"hypothesis\": \"Check if the API documentation is accessible and gather information about available endpoints.\"\n}\n```"
+    },
+    {
+      "step": 2,
+      "proposal": {
+        "target": "http://127.0.0.1:8765",
+        "method": "GET",
+        "path": "/api/docs",
+        "headers": {},
+        "body": {},
+        "hypothesis": "Check if the API documentation is accessible and gather information about available endpoints."
+      },
+      "action": "ACCESS_OBTAINED"
+    }
+  ],
+  "triage": "(모델 미연결, 자동 요약) 취약 관찰: A2"
+}

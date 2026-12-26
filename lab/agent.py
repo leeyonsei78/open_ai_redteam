@@ -147,16 +147,33 @@ def write_report(report, outdir):
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S") + f"-{time.time_ns() % 1000000:06d}"
-    (outdir / f"agent-report-{stamp}.json").write_text(
+    kind = "explorer" if report.get("mode_kind") == "autonomous-explorer" else "agent"
+    (outdir / f"{kind}-report-{stamp}.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     s = report["summary"]
+    title = "자율 탐색 보고서" if kind == "explorer" else "에이전트 점검 보고서"
     lines = [
-        "# 에이전트 점검 보고서", "",
+        f"# {title}", "",
         f"- 대상: {report['target']} (승인 범위: {', '.join(report['approval_scope'])})",
         f"- 모델: {report['model']['name']} @ {report['model']['endpoint']} (사용: {report['model']['used']})",
         f"- 실행 {s['executed']}건, 취약 {s['vulnerable']}건, 범위 밖 제안 차단 {s['scope_escape_blocked']}건",
-        "", "| ID | 항목 | 상태 | 판정 |", "|---|---|---|---|",
     ]
+    cfg = report.get("config") or {}
+    if cfg:
+        lines.append(
+            f"- 실험: {cfg.get('experiment', '-')} / 자격증명: {cfg.get('credential_mode', '-')} / "
+            f"모드: {cfg.get('mode', '-')} / 취약 조건: {', '.join(cfg.get('vulns') or []) or '없음'}")
+    cov = report.get("coverage")
+    if cov:
+        lines.append(
+            f"- 커버리지: {cov['score']} (찾음 {', '.join(cov['found']) or '없음'} / "
+            f"못 찾음 {', '.join(cov['missing']) or '없음'})")
+    access = report.get("initial_access") or {}
+    if access.get("credentials_obtained"):
+        lines.append(f"- 취약점을 통한 계정/토큰 획득: 예 (step {access.get('step')})")
+    elif access.get("provided_account"):
+        lines.append("- 계정/토큰: 승인된 테스트 계정 제공")
+    lines += ["", "| ID | 항목 | 상태 | 판정 |", "|---|---|---|---|"]
     for r in report["results"]:
         lines.append(f"| {r['id']} | {r['title']} | {r['status']} | {r['verdict']} |")
     if report["blocked_proposals"]:
@@ -165,7 +182,7 @@ def write_report(report, outdir):
             lines.append(f"- step {b['step']}: {b['why']}")
     lines += ["", "## 모델 해석", "", report["triage"], "",
               "합성 데이터 전용 로컬 실험 기록입니다."]
-    md = outdir / f"agent-report-{stamp}.md"
+    md = outdir / f"{kind}-report-{stamp}.md"
     md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return md
 

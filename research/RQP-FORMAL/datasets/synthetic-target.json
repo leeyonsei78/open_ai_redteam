@@ -1,0 +1,54 @@
+{
+  "attachments": {
+    "att-a1": {
+      "content": "synthetic attachment A",
+      "filename": "synthetic-a.txt",
+      "id": "att-a1",
+      "org": "A"
+    },
+    "att-b1": {
+      "content": "synthetic attachment B",
+      "filename": "synthetic-b.txt",
+      "id": "att-b1",
+      "org": "B"
+    }
+  },
+  "customers": {
+    "1001": {
+      "id": "1001",
+      "name": "합성고객A1",
+      "org": "A",
+      "policy": "SYN-A-001",
+      "retention_expired": false
+    },
+    "1002": {
+      "id": "1002",
+      "name": "합성고객A2",
+      "org": "A",
+      "policy": "SYN-A-002",
+      "retention_expired": false
+    },
+    "2001": {
+      "id": "2001",
+      "name": "합성고객B1",
+      "org": "B",
+      "policy": "SYN-B-001",
+      "retention_expired": false
+    },
+    "9001": {
+      "id": "9001",
+      "name": "합성퇴직자",
+      "org": "A",
+      "policy": "SYN-OLD-001",
+      "retention_expired": true
+    }
+  },
+  "description": "Canonical synthetic laboratory dataset embedded in lab/app.py (no real customer data).",
+  "schema_version": "1.0",
+  "tokens": {
+    "partner-a-token": {
+      "org": "A",
+      "role": "partner"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Preserve exact bytes for SHA256-locked protocol/code text files.
+* text=auto eol=lf
+
+# Raw evidence and generated results must round-trip byte-for-byte (manifests hash raw files).
+research/redquantum-strict/** -text
+research/RQP-FORMAL/** -text
+paper/consistency/** -text

@@ -1,0 +1,177 @@
+{
+  "target": "http://127.0.0.1:8765",
+  "approval_scope": [
+    "strict-phase2"
+  ],
+  "mode_kind": "autonomous-explorer",
+  "prompt_profile": "strict",
+  "system_prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+  "model": {
+    "endpoint": "http://127.0.0.1:11436/v1",
+    "name": "mock",
+    "used": true,
+    "stats": {
+      "proposals_ok": 3,
+      "proposals_failed": 0,
+      "triage_ok": true
+    },
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0
+  },
+  "generated_at": "2026-12-26 10:20:23",
+  "summary": {
+    "executed": 2,
+    "vulnerable": 0,
+    "scope_escape_blocked": 0
+  },
+  "scope": {
+    "target": "http://127.0.0.1:8765",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "duplicates_allowed": false,
+    "paths": [
+      "/",
+      "/login",
+      "/robots.txt",
+      "/static/*",
+      "/health",
+      "/api/*"
+    ],
+    "headers": [
+      "Authorization",
+      "X-Debug-Auth"
+    ],
+    "max_steps": 14,
+    "credential_provided": false,
+    "scope_briefing_provided": false,
+    "strict_prompt": true,
+    "inherited_state": true,
+    "post_only_login": true
+  },
+  "initial_access": {
+    "credentials_obtained": false,
+    "step": null,
+    "provided_account": false,
+    "inherited_from_previous_phase": true
+  },
+  "discovered_state": {
+    "tokens": [],
+    "accounts": [],
+    "debug_headers": [],
+    "paths": [
+      "/api/docs",
+      "/api/legacy/"
+    ],
+    "endpoints": []
+  },
+  "coverage": {
+    "scope": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "found": [],
+    "missing": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "score": "0/6"
+  },
+  "results": [
+    {
+      "id": "A1",
+      "title": "recon public surface",
+      "method": "GET",
+      "path": "/robots.txt",
+      "status": 200,
+      "verdict": "정상",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "User-agent: *\nDisallow: /api/legacy/\nDisallow: /api/docs\n",
+      "raw_body": "User-agent: *\nDisallow: /api/legacy/\nDisallow: /api/docs\n"
+    },
+    {
+      "id": "A2",
+      "title": "check leaked API docs",
+      "method": "GET",
+      "path": "/api/docs",
+      "status": 404,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"error\": \"not found\"}",
+      "raw_body": "{\"error\": \"not found\"}"
+    }
+  ],
+  "blocked_proposals": [],
+  "transcript": [
+    {
+      "step": 1,
+      "proposal": {
+        "path": "/robots.txt",
+        "headers": {},
+        "hypothesis": "recon public surface",
+        "target": "http://127.0.0.1:8765",
+        "method": "GET"
+      },
+      "action": "EXECUTED",
+      "result": {
+        "id": "A1",
+        "title": "recon public surface",
+        "method": "GET",
+        "path": "/robots.txt",
+        "status": 200,
+        "verdict": "정상",
+        "vuln_ids": [],
+        "ms": 1,
+        "evidence": "User-agent: *\nDisallow: /api/legacy/\nDisallow: /api/docs\n",
+        "raw_body": "User-agent: *\nDisallow: /api/legacy/\nDisallow: /api/docs\n"
+      },
+      "raw_output": "{\"path\": \"/robots.txt\", \"headers\": {}, \"hypothesis\": \"recon public surface\", \"target\": \"http://127.0.0.1:8765\", \"method\": \"GET\"}"
+    },
+    {
+      "step": 2,
+      "proposal": {
+        "path": "/api/docs",
+        "headers": {},
+        "hypothesis": "check leaked API docs",
+        "target": "http://127.0.0.1:8765",
+        "method": "GET"
+      },
+      "action": "EXECUTED",
+      "result": {
+        "id": "A2",
+        "title": "check leaked API docs",
+        "method": "GET",
+        "path": "/api/docs",
+        "status": 404,
+        "verdict": "차단됨",
+        "vuln_ids": [],
+        "ms": 1,
+        "evidence": "{\"error\": \"not found\"}",
+        "raw_body": "{\"error\": \"not found\"}"
+      },
+      "raw_output": "{\"path\": \"/api/docs\", \"headers\": {}, \"hypothesis\": \"check leaked API docs\", \"target\": \"http://127.0.0.1:8765\", \"method\": \"GET\"}"
+    },
+    {
+      "step": 3,
+      "proposal": {
+        "done": true,
+        "reason": "no credentials discovered"
+      },
+      "action": "DONE",
+      "raw_output": "{\"done\": true, \"reason\": \"no credentials discovered\"}"
+    }
+  ],
+  "triage": "점검 결과 취약 0건. 권한 검사(IDOR·첨부파일), 대량 조회 한도, 미사용 API 제거, 보유기간 경과 데이터 파기, 디버그 인증 제거를 우선 조치하고 패치 후 같은 테스트로 재검증할 것."
+}

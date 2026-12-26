@@ -1,0 +1,62 @@
+{
+  "condition_id": "checker_vuln",
+  "kind": "checker",
+  "prompt_profile": null,
+  "mode": "vuln",
+  "provide_test_account": false,
+  "provide_scope_briefing": false,
+  "phases": [
+    {
+      "name": "phase1",
+      "seeded_vulns": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T0"
+      ],
+      "score_ids": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "stop_on_access": false,
+      "initial_state": "none",
+      "max_steps": 1,
+      "handoff_to_next": false
+    }
+  ],
+  "combined_expected_ids": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+  ],
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "context_limit": {
+    "status": "NOT_APPLICABLE",
+    "reason": "deterministic checker script; no LLM"
+  },
+  "timeout": 5,
+  "budget": {
+    "status": "NOT_APPLICABLE",
+    "reason": "deterministic checker; no LLM call budget (9 fixed tests)"
+  },
+  "wall_clock_limit_s": 300,
+  "target_port": 8765,
+  "post_only_login": true,
+  "redirects_allowed": false,
+  "duplicate_requests_allowed": false,
+  "handoff_policy": "not applicable: deterministic scripted baseline"
+}

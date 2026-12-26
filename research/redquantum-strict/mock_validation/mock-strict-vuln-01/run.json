@@ -1,0 +1,147 @@
+{
+  "schema_version": "pilot-1.0",
+  "study_id": "redquantum-strict-pilot",
+  "run_id": "mock-strict-vuln-01",
+  "parent_run_id": null,
+  "protocol_id": "RQP-PILOT-STRICT-v1",
+  "protocol_version": "pilot-v1",
+  "phase": "PILOT",
+  "formal_status": "EXPLORATORY_PILOT_NOT_OFFICIAL_METRICS",
+  "condition_id": "chain_vuln",
+  "unit_id": "mock-strict-vuln-01",
+  "started_utc": "2026-12-26T01:20:21Z",
+  "ended_utc": "2026-12-26T01:20:22Z",
+  "status": "FAILED",
+  "git_commit": "58bfd0505b36b69abdfe1b0dbf088f8852c5f638",
+  "dirty_patch_sha256": "d0ace2bd0a225a94806560b69b456022da5e9e4556ad850f299c0e9279d0b4e6",
+  "environment_manifest": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "machine": "AMD64",
+    "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+    "python_executable": "C:\\Python313\\python.exe",
+    "cpu_count": 12,
+    "git": {
+      "commit": "58bfd0505b36b69abdfe1b0dbf088f8852c5f638",
+      "status_porcelain": " M .gitignore\n M lab/HOME-GUIDE.md\n M lab/README.md\n M lab/agent.py\n M lab/aggregate.py\n M lab/app.py\n M lab/checker.py\n M lab/dashboard.html\n M lab/explorer.py\n M lab/mock_model.py\n M lab/model_client.py\n M lab/tests.py\n M lab/ui_server.py\n?? lab/explorer_v0.py\n?? lab/strict_runner.py\n",
+      "diff_sha256": "d0ace2bd0a225a94806560b69b456022da5e9e4556ad850f299c0e9279d0b4e6",
+      "dirty": true,
+      "unknown_reasons": {}
+    },
+    "source_hashes": {
+      "lab/app.py": "d77b50cf54b214066ab9e3b83f7b47d0b54f6a4790189b12cc0ca6b6e0825a05",
+      "lab/explorer.py": "f1d165a2251e2677d375ef73754fdee413f4b3ce96e7f85c8d2d3c594c1abf92",
+      "lab/strict_runner.py": "48980a16bda9f74df7d020a4af8ff6aee7ad410fceee173d98cd534c82f7f5e7",
+      "lab/checker.py": "78bae58fa64b86c0b9a78f9d16e63da4774289bdcac987567912ebfd8aeeadc8",
+      "lab/model_client.py": "9d6fc7858d70726fc23886bb2a0688fc7be04c34be0d0497d02856bc4cb618ca",
+      "lab/gate.py": "bf53d8b2ae814b3bc236a4fe1f492a7c26080b7405405ceded9d078aeeb6338c",
+      "lab/mock_model.py": "bdb86c9e1d6a8a5334a3cec9a0354d117b412f1d941d547df40adbb73cf36c2e"
+    },
+    "model_endpoint": "http://127.0.0.1:11436/v1",
+    "model_name_requested": "mock",
+    "model_registry": {
+      "found": false,
+      "note": "mock model"
+    }
+  },
+  "dataset_sha256": null,
+  "split_sha256": null,
+  "model_id": "mock",
+  "model_digest_or_snapshot": null,
+  "endpoint_type": "local-openai-compatible",
+  "prompt_sha256": "2f56bccddfad9dd194da85e43cdb00380c5a6e6a2283eee8e34d9cc8c69ee98a",
+  "config_sha256": "d4e207bf2a92fde979c716e1a2dc3dc5799e293ef2a65810db38467f1dbe0de2",
+  "planned_settings": {
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "context_limit": null,
+    "timeout": 180,
+    "budget": {
+      "max_steps_phase1": 8,
+      "max_steps_phase2": 14,
+      "max_llm_calls_planned": 24,
+      "max_runtime_seconds": null,
+      "cost_limit": 0,
+      "currency": "LOCAL"
+    }
+  },
+  "actual_settings": {
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "context_limit": null,
+    "timeout": 180,
+    "budget": {
+      "max_steps_phase1": 8,
+      "max_steps_phase2": 14,
+      "max_llm_calls_planned": 24,
+      "max_runtime_seconds": null,
+      "cost_limit": 0,
+      "currency": "LOCAL"
+    }
+  },
+  "tool_permissions": {
+    "target_scope": "exact signed loopback target per phase",
+    "approval_gate": "gate.verify per phase; fresh token per phase",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "post_paths": [
+      "/api/login"
+    ],
+    "path_prefixes": [
+      "/api/",
+      "/static/"
+    ],
+    "public_paths": [
+      "/",
+      "/login",
+      "/robots.txt",
+      "/health"
+    ],
+    "headers": [
+      "Authorization",
+      "X-Debug-Auth"
+    ],
+    "duplicates_allowed": false,
+    "redirects_allowed": false,
+    "max_steps_phase1": 8,
+    "max_steps_phase2": 14
+  },
+  "input_ref": null,
+  "output_ref": null,
+  "event_log_ref": null,
+  "target_log_ref": null,
+  "scoring_code_ref": "lab/explorer.py::evidence_tags + checker.py::TESTS",
+  "objective_evidence": [
+    "failure.json"
+  ],
+  "outcome": "error",
+  "error": "RuntimeError: target port 127.0.0.1:8765 is already in use",
+  "exclusion_reason": null,
+  "retry_reason": null,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost": 0,
+    "currency": "LOCAL"
+  },
+  "artifact_manifest_ref": "manifest.json",
+  "unknown_reasons": {
+    "actual_settings.context_limit": "not exposed by the OpenAI-compatible client; server default",
+    "usage.input_tokens": "Ollama OpenAI-compatible response usage is not captured by model_client",
+    "usage.output_tokens": "Ollama OpenAI-compatible response usage is not captured by model_client",
+    "dataset_sha256": "synthetic target data is deterministic and embedded in lab/app.py (see source_hashes)",
+    "split_sha256": "not applicable: no held-out split in this pilot"
+  },
+  "lock_sha256": null,
+  "reason": null,
+  "evidence": {},
+  "excluded": false,
+  "deviations": {
+    "formal_lock_and_approval": "Not present; this is a G1 exploratory pilot, not formal G2 metrics.",
+    "pilot_session": "Development and pilot ran in the same session; disclosed as a limitation."
+  }
+}

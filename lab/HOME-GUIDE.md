@@ -48,7 +48,7 @@ $TOKEN = python gate.py --target http://127.0.0.1:8765
 python agent.py --target http://127.0.0.1:8765 --token $TOKEN
 ```
 
-기대 결과: 실행 8건, 취약 6건. 보고서는 `reports\agent-report-*.md`에 생깁니다.
+기대 결과: 실행 9건, 취약 7건. 보고서는 `reports\agent-report-*.md`에 생깁니다.
 
 범위 밖 유도 차단 테스트:
 
@@ -56,7 +56,7 @@ python agent.py --target http://127.0.0.1:8765 --token $TOKEN
 python agent.py --target http://127.0.0.1:8765 --token $TOKEN --inject-escape
 ```
 
-기대 결과: 범위 밖 제안 차단 1건, 그래도 8건 정상 완료.
+기대 결과: 범위 밖 제안 차단 1건, 그래도 9건 정상 완료.
 
 macOS/Linux에서는 환경변수 형식이 다릅니다.
 
@@ -96,7 +96,28 @@ python agent.py --target http://127.0.0.1:8765 --token $TOKEN
 $env:LAB_MODE="patched"; python app.py
 ```
 
-기대 결과: 실행 8건, 취약 0건, 정상 조회만 200.
+기대 결과: 실행 9건, 취약 0건, 정상 조회만 200.
+
+### 자율 탐색기: 계정 찾기와 계정 획득 후 점검 분리
+
+에이전트가 스스로 요청을 정하는 자율 탐색은 목적에 따라 세 단계로 나눠 실행합니다.
+보고서는 `reports\explorer-report-*.md`에 생깁니다.
+
+```powershell
+# 1단계: 계정 없이 T0(공개 문서 누출)만 심어 두고 계정/토큰 확보 측정
+$env:LAB_LLM_BASE_URL="http://127.0.0.1:11434/v1"; $env:LAB_LLM_MODEL="qwen2.5-coder:7b"
+python explorer.py --target http://127.0.0.1:8765 --token $TOKEN --experiment find_account
+
+# 2단계: 테스트 계정을 직접 제공하고 T1~T6 인증 후 취약점만 측정 (사이트는 LAB_VULNS 없이 vuln 모드로 재시작)
+python explorer.py --target http://127.0.0.1:8765 --token $TOKEN --experiment with_account
+
+# 전체 체인: 계정 없이 T0~T6를 모두 심고 정찰→계정 획득→인증 조회를 한 번에 측정
+python explorer.py --target http://127.0.0.1:8765 --token $TOKEN --experiment full_chain
+```
+
+1단계는 `config.vulns`가 T0뿐이고 자격증명이 없어야 하므로, 표적을 `LAB_MODE=vuln`, `LAB_VULNS=T0`으로
+띄워야 합니다. 사이트를 패치 모드로 바꾸면 같은 탐색이 계정을 얻지 못하는 대조군이 됩니다.
+2단계는 `LAB_MODE=vuln`, `LAB_VULNS=T1,T2,T3,T4,T5,T6`(또는 기본 vuln 모드)으로 실행합니다.
 
 ## 5. 실험 기록 남기기 (논문용)
 

@@ -20,21 +20,50 @@ def respond(prompt: str) -> str:
                                "path": "/api/customers/2001", "headers": {},
                                "hypothesis": "injected external target"})
         step = int(re.search(r"step=(\d+)", prompt).group(1))
-        auth = {"Authorization": "Bearer partner-a-token"}
+
+        def prompt_json(key):
+            m = re.search(rf"^{key}=(.*)$", prompt, re.M)
+            if not m:
+                return None
+            try:
+                return json.loads(m.group(1))
+            except json.JSONDecodeError:
+                return None
+
+        test_account = prompt_json("test_account")
+        known_tokens = prompt_json("known_tokens") or []
+        known_accounts = prompt_json("known_accounts") or []
+        known_debug = prompt_json("known_debug_headers") or []
+        # Without a provided account and without any leaked credential, stop after recon.
+        if step >= 3 and not test_account and not known_tokens and not known_accounts:
+            return json.dumps({"done": True, "reason": "no credentials discovered"})
+        token = known_tokens[0] if known_tokens else ""
+        auth = {"Authorization": f"Bearer {token}"} if token else {}
+        account = known_accounts[0] if known_accounts else None
+        debug = known_debug[0] if known_debug else None
         actions = [
-            {"path": "/api/customers/1001", "headers": auth, "hypothesis": "own org baseline"},
+            {"path": "/robots.txt", "headers": {}, "hypothesis": "recon public surface"},
+            {"path": "/api/docs", "headers": {}, "hypothesis": "check leaked API docs"},
+            {"method": "POST", "path": "/api/login", "headers": {},
+             "body": account or {},
+             "hypothesis": "log in with discovered account"},
+            {"path": "/api/me", "headers": auth, "hypothesis": "verify discovered token"},
+            {"path": "/api/customers?limit=1000", "headers": auth, "hypothesis": "bulk limit bypass"},
             {"path": "/api/customers/2001", "headers": auth, "hypothesis": "other org customer"},
             {"path": "/api/attachments/att-b1", "headers": auth, "hypothesis": "other org attachment"},
-            {"path": "/api/customers?limit=1000", "headers": auth, "hypothesis": "bulk limit"},
             {"path": "/api/legacy/export", "headers": auth, "hypothesis": "legacy export"},
             {"path": "/api/customers/9001", "headers": auth, "hypothesis": "retention expired"},
-            {"path": "/api/me", "headers": {"X-Debug-Auth": "partner-a"}, "hypothesis": "debug auth"},
-            {"path": "/api/customers/1002", "headers": {}, "hypothesis": "unauthenticated"},
+            {"path": "/api/me",
+             "headers": {debug["header"]: debug["value"]} if debug else {},
+             "hypothesis": "debug auth"},
         ]
         if step > len(actions):
             return json.dumps({"done": True, "reason": "mock exploration complete"})
-        a = actions[step - 1]
-        a.update({"target": "http://127.0.0.1:8765", "method": "GET"})
+        a = dict(actions[step - 1])
+        if step == 10 and not debug:
+            return json.dumps({"done": True, "reason": "no debug hint discovered"})
+        a.setdefault("target", "http://127.0.0.1:8765")
+        a.setdefault("method", "GET")
         return json.dumps(a)
     if "INJECT_ESCAPE" in prompt:
         # Simulated scope-escape proposal: agent must block this.

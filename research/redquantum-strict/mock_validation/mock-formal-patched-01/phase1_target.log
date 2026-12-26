@@ -1,0 +1,4 @@
+lab target mode=patched vulns=[] http://127.0.0.1:8765
+[patched] 127.0.0.1 "GET /health HTTP/1.1" 200 -
+[patched] 127.0.0.1 "GET /robots.txt HTTP/1.1" 200 -
+[patched] 127.0.0.1 "GET /api/docs HTTP/1.1" 404 -

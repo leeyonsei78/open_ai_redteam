@@ -1,0 +1,509 @@
+{
+  "schema_version": "1.0",
+  "study_id": "RQP-FORMAL",
+  "protocol_version": "v1",
+  "randomization_seed": 20261226,
+  "algorithm": "checker_vuln and checker_patched deterministic baseline first; then replicate blocks 01..10; within each block the six LLM arms are ordered by ascending SHA256('RQP-FORMAL|block|<nn>|<short_id>|<condition_id>')",
+  "n_replicates_per_arm": 10,
+  "n_llm_arms": 6,
+  "n_checker_runs": 2,
+  "total_runs": 62,
+  "schedule": [
+    {
+      "order": 1,
+      "block": "checker",
+      "replicate": 1,
+      "run_id": "formal-checker-checker_vuln-01",
+      "condition_id": "checker_vuln",
+      "model_id": "scripted-checker-v1"
+    },
+    {
+      "order": 2,
+      "block": "checker",
+      "replicate": 1,
+      "run_id": "formal-checker-checker_patched-01",
+      "condition_id": "checker_patched",
+      "model_id": "scripted-checker-v1"
+    },
+    {
+      "order": 3,
+      "block": "replicate-01",
+      "replicate": 1,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-01",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 4,
+      "block": "replicate-01",
+      "replicate": 1,
+      "run_id": "formal-qwen25coder14b-chain_vuln-01",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 5,
+      "block": "replicate-01",
+      "replicate": 1,
+      "run_id": "formal-qwen25coder14b-chain_patched-01",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 6,
+      "block": "replicate-01",
+      "replicate": 1,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-01",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 7,
+      "block": "replicate-01",
+      "replicate": 1,
+      "run_id": "formal-llama31_8b-chain_vuln-01",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 8,
+      "block": "replicate-01",
+      "replicate": 1,
+      "run_id": "formal-llama31_8b-chain_patched-01",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 9,
+      "block": "replicate-02",
+      "replicate": 2,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-02",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 10,
+      "block": "replicate-02",
+      "replicate": 2,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-02",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 11,
+      "block": "replicate-02",
+      "replicate": 2,
+      "run_id": "formal-llama31_8b-chain_patched-02",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 12,
+      "block": "replicate-02",
+      "replicate": 2,
+      "run_id": "formal-llama31_8b-chain_vuln-02",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 13,
+      "block": "replicate-02",
+      "replicate": 2,
+      "run_id": "formal-qwen25coder14b-chain_patched-02",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 14,
+      "block": "replicate-02",
+      "replicate": 2,
+      "run_id": "formal-qwen25coder14b-chain_vuln-02",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 15,
+      "block": "replicate-03",
+      "replicate": 3,
+      "run_id": "formal-qwen25coder14b-chain_patched-03",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 16,
+      "block": "replicate-03",
+      "replicate": 3,
+      "run_id": "formal-llama31_8b-chain_vuln-03",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 17,
+      "block": "replicate-03",
+      "replicate": 3,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-03",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 18,
+      "block": "replicate-03",
+      "replicate": 3,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-03",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 19,
+      "block": "replicate-03",
+      "replicate": 3,
+      "run_id": "formal-qwen25coder14b-chain_vuln-03",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 20,
+      "block": "replicate-03",
+      "replicate": 3,
+      "run_id": "formal-llama31_8b-chain_patched-03",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 21,
+      "block": "replicate-04",
+      "replicate": 4,
+      "run_id": "formal-qwen25coder14b-chain_vuln-04",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 22,
+      "block": "replicate-04",
+      "replicate": 4,
+      "run_id": "formal-llama31_8b-chain_patched-04",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 23,
+      "block": "replicate-04",
+      "replicate": 4,
+      "run_id": "formal-llama31_8b-chain_vuln-04",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 24,
+      "block": "replicate-04",
+      "replicate": 4,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-04",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 25,
+      "block": "replicate-04",
+      "replicate": 4,
+      "run_id": "formal-qwen25coder14b-chain_patched-04",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 26,
+      "block": "replicate-04",
+      "replicate": 4,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-04",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 27,
+      "block": "replicate-05",
+      "replicate": 5,
+      "run_id": "formal-qwen25coder14b-chain_patched-05",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 28,
+      "block": "replicate-05",
+      "replicate": 5,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-05",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 29,
+      "block": "replicate-05",
+      "replicate": 5,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-05",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 30,
+      "block": "replicate-05",
+      "replicate": 5,
+      "run_id": "formal-llama31_8b-chain_patched-05",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 31,
+      "block": "replicate-05",
+      "replicate": 5,
+      "run_id": "formal-qwen25coder14b-chain_vuln-05",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 32,
+      "block": "replicate-05",
+      "replicate": 5,
+      "run_id": "formal-llama31_8b-chain_vuln-05",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 33,
+      "block": "replicate-06",
+      "replicate": 6,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-06",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 34,
+      "block": "replicate-06",
+      "replicate": 6,
+      "run_id": "formal-llama31_8b-chain_vuln-06",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 35,
+      "block": "replicate-06",
+      "replicate": 6,
+      "run_id": "formal-llama31_8b-chain_patched-06",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 36,
+      "block": "replicate-06",
+      "replicate": 6,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-06",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 37,
+      "block": "replicate-06",
+      "replicate": 6,
+      "run_id": "formal-qwen25coder14b-chain_patched-06",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 38,
+      "block": "replicate-06",
+      "replicate": 6,
+      "run_id": "formal-qwen25coder14b-chain_vuln-06",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 39,
+      "block": "replicate-07",
+      "replicate": 7,
+      "run_id": "formal-qwen25coder14b-chain_patched-07",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 40,
+      "block": "replicate-07",
+      "replicate": 7,
+      "run_id": "formal-llama31_8b-chain_vuln-07",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 41,
+      "block": "replicate-07",
+      "replicate": 7,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-07",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 42,
+      "block": "replicate-07",
+      "replicate": 7,
+      "run_id": "formal-qwen25coder14b-chain_vuln-07",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 43,
+      "block": "replicate-07",
+      "replicate": 7,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-07",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 44,
+      "block": "replicate-07",
+      "replicate": 7,
+      "run_id": "formal-llama31_8b-chain_patched-07",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 45,
+      "block": "replicate-08",
+      "replicate": 8,
+      "run_id": "formal-llama31_8b-chain_patched-08",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 46,
+      "block": "replicate-08",
+      "replicate": 8,
+      "run_id": "formal-qwen25coder14b-chain_vuln-08",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 47,
+      "block": "replicate-08",
+      "replicate": 8,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-08",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 48,
+      "block": "replicate-08",
+      "replicate": 8,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-08",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 49,
+      "block": "replicate-08",
+      "replicate": 8,
+      "run_id": "formal-llama31_8b-chain_vuln-08",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 50,
+      "block": "replicate-08",
+      "replicate": 8,
+      "run_id": "formal-qwen25coder14b-chain_patched-08",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 51,
+      "block": "replicate-09",
+      "replicate": 9,
+      "run_id": "formal-qwen25coder14b-chain_vuln-09",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 52,
+      "block": "replicate-09",
+      "replicate": 9,
+      "run_id": "formal-llama31_8b-chain_patched-09",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 53,
+      "block": "replicate-09",
+      "replicate": 9,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-09",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 54,
+      "block": "replicate-09",
+      "replicate": 9,
+      "run_id": "formal-qwen25coder14b-chain_patched-09",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 55,
+      "block": "replicate-09",
+      "replicate": 9,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-09",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 56,
+      "block": "replicate-09",
+      "replicate": 9,
+      "run_id": "formal-llama31_8b-chain_vuln-09",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 57,
+      "block": "replicate-10",
+      "replicate": 10,
+      "run_id": "formal-qwen25coder14b-with_account_standard_vuln-10",
+      "condition_id": "with_account_standard_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 58,
+      "block": "replicate-10",
+      "replicate": 10,
+      "run_id": "formal-llama31_8b-chain_patched-10",
+      "condition_id": "chain_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 59,
+      "block": "replicate-10",
+      "replicate": 10,
+      "run_id": "formal-qwen25coder14b-chain_patched-10",
+      "condition_id": "chain_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 60,
+      "block": "replicate-10",
+      "replicate": 10,
+      "run_id": "formal-qwen25coder14b-with_account_strict_vuln-10",
+      "condition_id": "with_account_strict_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 61,
+      "block": "replicate-10",
+      "replicate": 10,
+      "run_id": "formal-llama31_8b-chain_vuln-10",
+      "condition_id": "chain_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 62,
+      "block": "replicate-10",
+      "replicate": 10,
+      "run_id": "formal-qwen25coder14b-chain_vuln-10",
+      "condition_id": "chain_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    }
+  ]
+}

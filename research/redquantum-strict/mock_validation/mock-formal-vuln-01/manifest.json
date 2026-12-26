@@ -1,0 +1,67 @@
+{
+  "algorithm": "SHA256",
+  "files": {
+    "mock_model.log": {
+      "sha256": "d6cffa6f7103951fedcf3532217f4c233f7ecff0c1df9553a04ddc5fab87b440",
+      "bytes": 38
+    },
+    "phase1_events.jsonl": {
+      "sha256": "d9aab4fb0292d96310a7e3a5ab1591b70ea283326d149dde5741f5ecd728766f",
+      "bytes": 2286
+    },
+    "phase1_handoff.json": {
+      "sha256": "aa885fd9e8f212f2b3c10ee7fbb6866122c05de5b33b9a895f88b5452d7e3bbe",
+      "bytes": 1214
+    },
+    "phase1_model_calls.jsonl": {
+      "sha256": "240cbc57d438ed57b63d1a15d324031758c5491f8d27dc6f380f5f6ba66738ad",
+      "bytes": 1046
+    },
+    "phase1_prompts.jsonl": {
+      "sha256": "04ad12d8b462b4b8de74ab37e32f071fd239387da03c41b5acb288908f2bae11",
+      "bytes": 5330
+    },
+    "phase1_report.json": {
+      "sha256": "150f21babe5c191bfdc5a5d8411a41ea531e714b0f16317b13f03137346a2153",
+      "bytes": 9485
+    },
+    "phase1_target.log": {
+      "sha256": "5678ec2349e65526eac6c50703ea85950b6c33c1f913e1ab10d79952fcbcbadd",
+      "bytes": 153
+    },
+    "phase2_events.jsonl": {
+      "sha256": "6e7196a2824708a2af7b08c2243f733dc02ffffb882296750a7b74bc6c94743b",
+      "bytes": 9283
+    },
+    "phase2_model_calls.jsonl": {
+      "sha256": "3e76e8c5260f301b0d16e82e52efe22f398a4008a02a89186a414f652dcb4722",
+      "bytes": 4168
+    },
+    "phase2_prompts.jsonl": {
+      "sha256": "8c20ec7fe36a8806adc707e33e4d119d0317e32a778db47ed4a9939e411e8989",
+      "bytes": 46414
+    },
+    "phase2_report.json": {
+      "sha256": "dbe3e49c42adf71eaf2bbd141f7b5d77cb3c34fd36e0c601bf91cdd96cfc6355",
+      "bytes": 26468
+    },
+    "phase2_target.log": {
+      "sha256": "607e54fd29245a502b6e424f8d312be16f8601f9a0099633ef3dc98b1b192a4a",
+      "bytes": 683
+    },
+    "prompts.jsonl": {
+      "sha256": "010e4dc62cab309611cf2029e279ffe1482a4f6f46c0e9ef176847034271440e",
+      "bytes": 52029
+    },
+    "result.json": {
+      "sha256": "c18376ef72a7f97297c6e31223167e796bbbd7b67225f24aa163c7669a3bb939",
+      "bytes": 9349
+    },
+    "run.json": {
+      "sha256": "922d3874faa8d0e050519a683abd55b43861d5cdf1bbbedd7166c27dbba7948b",
+      "bytes": 5786
+    }
+  },
+  "file_count": 15,
+  "generated_utc": "2026-12-26T02:23:43Z"
+}

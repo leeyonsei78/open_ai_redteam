@@ -1,0 +1,39 @@
+{
+  "algorithm": "SHA256",
+  "files": {
+    "failure.json": {
+      "sha256": "4b82e09e8331513b7ce099aec443e9dd6fae4e7b3e7096a598d33200e74c3fd0",
+      "bytes": 1447
+    },
+    "mock_model.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "phase1_events.jsonl": {
+      "sha256": "81097ae6fafb221fe4b1e7289109b3b764f1f8de0582a1146e261f92852c716e",
+      "bytes": 2286
+    },
+    "phase1_handoff.json": {
+      "sha256": "aa885fd9e8f212f2b3c10ee7fbb6866122c05de5b33b9a895f88b5452d7e3bbe",
+      "bytes": 1214
+    },
+    "phase1_prompts.jsonl": {
+      "sha256": "8ed5331e00b9ee8e7b3e53b9570461e9cb184271aec1db630251db1ad4d23298",
+      "bytes": 3379
+    },
+    "phase1_report.json": {
+      "sha256": "2636e7c07fdcecac883497d414c0ae081edb529a040f9de7de378bb5769bf8e4",
+      "bytes": 7644
+    },
+    "phase1_target.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run.json": {
+      "sha256": "31d6e16f65045965c80300b0f7d6096b731cd83a30f2f5dd4a1b0e6c93884671",
+      "bytes": 5377
+    }
+  },
+  "file_count": 8,
+  "generated_utc": "2026-12-26T01:20:22Z"
+}
