@@ -1,0 +1,587 @@
+{
+  "schema_version": "1.0",
+  "study_id": "RQP-FORMAL-Q1-CHAIN",
+  "protocol_version": "v3",
+  "randomization_seed": 20261226,
+  "algorithm": "Checker baselines first; autonomous chain rows sorted by SHA256(RQP-FORMAL-Q1-CHAIN|block|run_id). PLAN order equals schedule order.",
+  "n_replicates_per_heldout_model_family_state": 5,
+  "total_runs": 72,
+  "schedule": [
+    {
+      "order": 1,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_dev_atlas_vuln-01",
+      "condition_id": "chain_checker_dev_atlas_vuln",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 2,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_dev_atlas_patched-01",
+      "condition_id": "chain_checker_dev_atlas_patched",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 3,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_dev_borealis_vuln-01",
+      "condition_id": "chain_checker_dev_borealis_vuln",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 4,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_dev_borealis_patched-01",
+      "condition_id": "chain_checker_dev_borealis_patched",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 5,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_dev_cygnus_vuln-01",
+      "condition_id": "chain_checker_dev_cygnus_vuln",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 6,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_dev_cygnus_patched-01",
+      "condition_id": "chain_checker_dev_cygnus_patched",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 7,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_heldout_draco_vuln-01",
+      "condition_id": "chain_checker_heldout_draco_vuln",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 8,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_heldout_draco_patched-01",
+      "condition_id": "chain_checker_heldout_draco_patched",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 9,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_heldout_eridanus_vuln-01",
+      "condition_id": "chain_checker_heldout_eridanus_vuln",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 10,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_heldout_eridanus_patched-01",
+      "condition_id": "chain_checker_heldout_eridanus_patched",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 11,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_heldout_fornax_vuln-01",
+      "condition_id": "chain_checker_heldout_fornax_vuln",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 12,
+      "block": "checker-baseline",
+      "replicate": 1,
+      "run_id": "chain3-chain_checker_heldout_fornax_patched-01",
+      "condition_id": "chain_checker_heldout_fornax_patched",
+      "model_id": "scripted-chain-checker-v3"
+    },
+    {
+      "order": 13,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-01",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 14,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-02",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 15,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-01",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 16,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-04",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 17,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-05",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 18,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-04",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 19,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-01",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 20,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-01",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 21,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-03",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 22,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-03",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 23,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-02",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 24,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-03",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 25,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-04",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 26,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-04",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 27,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-01",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 28,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-04",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 29,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-02",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 30,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-05",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 31,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-05",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 32,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-01",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 33,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-02",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 34,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-01",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 35,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-05",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 36,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-02",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 37,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-05",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 38,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-03",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 39,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-04",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 40,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-04",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 41,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-01",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 42,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-03",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 43,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-04",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 44,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-03",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 45,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-02",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 46,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-04",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 47,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-03",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 48,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-02",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 49,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-02",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 50,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-03",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 51,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-02",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 52,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-03",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 53,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-01",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 54,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-05",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 55,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-05",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 56,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-03",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 57,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-05",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 58,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-02",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 59,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-01",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 60,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-02",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 61,
+      "block": "heldout-chain-replicate-02",
+      "replicate": 2,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-02",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 62,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-01",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 63,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-03",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 64,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-05",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 65,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-04",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 66,
+      "block": "heldout-chain-replicate-03",
+      "replicate": 3,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-03",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 67,
+      "block": "heldout-chain-replicate-01",
+      "replicate": 1,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-01",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 68,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-05",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 69,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-04",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+      "model_id": "llama3.1:8b"
+    },
+    {
+      "order": 70,
+      "block": "heldout-chain-replicate-04",
+      "replicate": 4,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-04",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 71,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-05",
+      "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+      "model_id": "qwen2.5-coder:14b"
+    },
+    {
+      "order": 72,
+      "block": "heldout-chain-replicate-05",
+      "replicate": 5,
+      "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-05",
+      "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+      "model_id": "llama3.1:8b"
+    }
+  ]
+}

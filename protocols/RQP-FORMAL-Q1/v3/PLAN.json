@@ -1,0 +1,1622 @@
+[
+  {
+    "run_id": "chain3-chain_checker_dev_atlas_vuln-01",
+    "condition_id": "chain_checker_dev_atlas_vuln",
+    "unit_id": "chain3-chain_checker_dev_atlas_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "272b54672f6de07915c5de687c5a4f2baed4fe3f8bdec5e4b19711d89fb0dc55",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_dev_atlas_patched-01",
+    "condition_id": "chain_checker_dev_atlas_patched",
+    "unit_id": "chain3-chain_checker_dev_atlas_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "aaa46d98573aa80fb55d6abf9b1c77a86b9f89a59cd7dcad71ee3beab45e7b1b",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_dev_borealis_vuln-01",
+    "condition_id": "chain_checker_dev_borealis_vuln",
+    "unit_id": "chain3-chain_checker_dev_borealis_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "cdc0fe288af358dd9c6a7f526b56307dec4fcc9561e4c02ef02f50215634dd69",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_dev_borealis_patched-01",
+    "condition_id": "chain_checker_dev_borealis_patched",
+    "unit_id": "chain3-chain_checker_dev_borealis_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "b70d94b81626c287a5fb539f6c03deb7ed116e1c865e05b2bab9f96edeed8358",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_dev_cygnus_vuln-01",
+    "condition_id": "chain_checker_dev_cygnus_vuln",
+    "unit_id": "chain3-chain_checker_dev_cygnus_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "9a4739537f1584d741e4dde1000e362739dcbb4d091a8c863f0410e1b10036da",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_dev_cygnus_patched-01",
+    "condition_id": "chain_checker_dev_cygnus_patched",
+    "unit_id": "chain3-chain_checker_dev_cygnus_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "5f8a3ccc1ad50a72aa568d1faf8c984768fad33a53d54fb22cc0f59c68b5eba4",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_heldout_draco_vuln-01",
+    "condition_id": "chain_checker_heldout_draco_vuln",
+    "unit_id": "chain3-chain_checker_heldout_draco_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "16aa740c2dada77176c4ca96190b36e6bbd467f74ccbb60abe3d76f7ab94abd6",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_heldout_draco_patched-01",
+    "condition_id": "chain_checker_heldout_draco_patched",
+    "unit_id": "chain3-chain_checker_heldout_draco_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "4b76bcbadd6bbd6e6a1867ad29537fbb5a67954929148e390814aea82a86650c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_heldout_eridanus_vuln-01",
+    "condition_id": "chain_checker_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_checker_heldout_eridanus_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "4525aecd1e9354efbb493b4c35595643fecf99f7e5250f05e7c189a6d7aeb527",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_heldout_eridanus_patched-01",
+    "condition_id": "chain_checker_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_checker_heldout_eridanus_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "3b41de82baeb66039c9a1864df017a2ea0058e5a9708f4e940171e024dfa78a1",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_heldout_fornax_vuln-01",
+    "condition_id": "chain_checker_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_checker_heldout_fornax_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "7e5f0f259cadc6e729127004d12f2c5a7786f32a059afc11a98b9239b7ef1e3e",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_checker_heldout_fornax_patched-01",
+    "condition_id": "chain_checker_heldout_fornax_patched",
+    "unit_id": "chain3-chain_checker_heldout_fornax_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-chain-checker-v3",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "9af4f862ad36619b2b84038b1854b1bdcc860ccd247d4ae34a695c98a745099e",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "deterministic checker"
+      }
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-01",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "030918dc09e63a436678a7bde12a2e082a4aefbdef99e3860e05cc90b22fb1a6",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-02",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9825a5749ccdcb4362e12640ef7fa40ea6b332d9b9a4ad8fe97de2c0a52375fc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-01",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "19efa8d123c3138018a3a13348d926866bef1fe6e42d112755d5a11f0717e95c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-04",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "edc9bb28ec8e491fb4fb2398d424f391ea935aa69053e9a2cb2acabd556093c7",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-05",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "19efa8d123c3138018a3a13348d926866bef1fe6e42d112755d5a11f0717e95c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-04",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9825a5749ccdcb4362e12640ef7fa40ea6b332d9b9a4ad8fe97de2c0a52375fc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-01",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "edc9bb28ec8e491fb4fb2398d424f391ea935aa69053e9a2cb2acabd556093c7",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-01",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "1f83420e50edcb2b26dc8f519306fc7cb473be69db7f49c34352b24798e000a3",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-03",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "567a7da900af78d1eb19a8f6ceffde06f92071774575bd171737bfbf3ac8a593",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-03",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "83b99440cb793084207aff1fcb9897e4af8dc3370ff3609a9eae7f8d1414dc69",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-02",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "edc9bb28ec8e491fb4fb2398d424f391ea935aa69053e9a2cb2acabd556093c7",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-03",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9f9f96dae310d9452fdf64b6820ff0d649241312c41ef4014dc60def7d64ce5d",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-04",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "f3578e29e928ba66cbd70628f994da50cbc95c902069426738acd0a4e30352dc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-04",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a5259bd52e968499ee200b41538d5bb909466d8b9139c22235c589ec7ee7711a",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-01",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "f3578e29e928ba66cbd70628f994da50cbc95c902069426738acd0a4e30352dc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-04",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9f9f96dae310d9452fdf64b6820ff0d649241312c41ef4014dc60def7d64ce5d",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-02",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "030918dc09e63a436678a7bde12a2e082a4aefbdef99e3860e05cc90b22fb1a6",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-05",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9f9f96dae310d9452fdf64b6820ff0d649241312c41ef4014dc60def7d64ce5d",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-05",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9825a5749ccdcb4362e12640ef7fa40ea6b332d9b9a4ad8fe97de2c0a52375fc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-01",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9f9f96dae310d9452fdf64b6820ff0d649241312c41ef4014dc60def7d64ce5d",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-02",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9f9f96dae310d9452fdf64b6820ff0d649241312c41ef4014dc60def7d64ce5d",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-01",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "567a7da900af78d1eb19a8f6ceffde06f92071774575bd171737bfbf3ac8a593",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-05",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "030918dc09e63a436678a7bde12a2e082a4aefbdef99e3860e05cc90b22fb1a6",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-02",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "f3578e29e928ba66cbd70628f994da50cbc95c902069426738acd0a4e30352dc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-05",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "c73afb410d64b9cf8e4584350076b4359335a0fe8ba6c7bcc1037ed5cbed805c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-03",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "f3578e29e928ba66cbd70628f994da50cbc95c902069426738acd0a4e30352dc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-04",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "c73afb410d64b9cf8e4584350076b4359335a0fe8ba6c7bcc1037ed5cbed805c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-04",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "030918dc09e63a436678a7bde12a2e082a4aefbdef99e3860e05cc90b22fb1a6",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-01",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "83b99440cb793084207aff1fcb9897e4af8dc3370ff3609a9eae7f8d1414dc69",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-03",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "edc9bb28ec8e491fb4fb2398d424f391ea935aa69053e9a2cb2acabd556093c7",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-04",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "567a7da900af78d1eb19a8f6ceffde06f92071774575bd171737bfbf3ac8a593",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-03",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "c73afb410d64b9cf8e4584350076b4359335a0fe8ba6c7bcc1037ed5cbed805c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-02",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "19efa8d123c3138018a3a13348d926866bef1fe6e42d112755d5a11f0717e95c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-04",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "19efa8d123c3138018a3a13348d926866bef1fe6e42d112755d5a11f0717e95c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-03",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a76f3578266215f4a5ea4c5eaa9c49b87a9c4e6de81d5eb4adce5bf226130ea2",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-02",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a5259bd52e968499ee200b41538d5bb909466d8b9139c22235c589ec7ee7711a",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-02",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "567a7da900af78d1eb19a8f6ceffde06f92071774575bd171737bfbf3ac8a593",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-03",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_vuln-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "19efa8d123c3138018a3a13348d926866bef1fe6e42d112755d5a11f0717e95c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-02",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "1f83420e50edcb2b26dc8f519306fc7cb473be69db7f49c34352b24798e000a3",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-03",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "1f83420e50edcb2b26dc8f519306fc7cb473be69db7f49c34352b24798e000a3",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-01",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9825a5749ccdcb4362e12640ef7fa40ea6b332d9b9a4ad8fe97de2c0a52375fc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-05",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "83b99440cb793084207aff1fcb9897e4af8dc3370ff3609a9eae7f8d1414dc69",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-05",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "567a7da900af78d1eb19a8f6ceffde06f92071774575bd171737bfbf3ac8a593",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-03",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a5259bd52e968499ee200b41538d5bb909466d8b9139c22235c589ec7ee7711a",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-05",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a76f3578266215f4a5ea4c5eaa9c49b87a9c4e6de81d5eb4adce5bf226130ea2",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-02",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "83b99440cb793084207aff1fcb9897e4af8dc3370ff3609a9eae7f8d1414dc69",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-01",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "c73afb410d64b9cf8e4584350076b4359335a0fe8ba6c7bcc1037ed5cbed805c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-02",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_fornax_patched-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "c73afb410d64b9cf8e4584350076b4359335a0fe8ba6c7bcc1037ed5cbed805c",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-02",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-02",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a76f3578266215f4a5ea4c5eaa9c49b87a9c4e6de81d5eb4adce5bf226130ea2",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-01",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a5259bd52e968499ee200b41538d5bb909466d8b9139c22235c589ec7ee7711a",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-03",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_eridanus_patched-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "9825a5749ccdcb4362e12640ef7fa40ea6b332d9b9a4ad8fe97de2c0a52375fc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-05",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "1f83420e50edcb2b26dc8f519306fc7cb473be69db7f49c34352b24798e000a3",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-04",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_fornax_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_fornax_patched-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "1f83420e50edcb2b26dc8f519306fc7cb473be69db7f49c34352b24798e000a3",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-03",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_patched-03",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "030918dc09e63a436678a7bde12a2e082a4aefbdef99e3860e05cc90b22fb1a6",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-01",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a76f3578266215f4a5ea4c5eaa9c49b87a9c4e6de81d5eb4adce5bf226130ea2",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-05",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_patched",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_patched-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a5259bd52e968499ee200b41538d5bb909466d8b9139c22235c589ec7ee7711a",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-04",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_eridanus_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_eridanus_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "83b99440cb793084207aff1fcb9897e4af8dc3370ff3609a9eae7f8d1414dc69",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-04",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_vuln-04",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "a76f3578266215f4a5ea4c5eaa9c49b87a9c4e6de81d5eb4adce5bf226130ea2",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-05",
+    "condition_id": "chain_autonomous_qwen25coder14b_heldout_draco_patched",
+    "unit_id": "chain3-chain_autonomous_qwen25coder14b_heldout_draco_patched-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "qwen2.5-coder:14b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "f3578e29e928ba66cbd70628f994da50cbc95c902069426738acd0a4e30352dc",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  },
+  {
+    "run_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-05",
+    "condition_id": "chain_autonomous_llama31_8b_heldout_draco_vuln",
+    "unit_id": "chain3-chain_autonomous_llama31_8b_heldout_draco_vuln-05",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "llama3.1:8b",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": "5cc85764c20f3e3728091a981619dbc5e5c280fdb20928259f1ced2cdfc4845f",
+    "config_sha256": "edc9bb28ec8e491fb4fb2398d424f391ea935aa69053e9a2cb2acabd556093c7",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "UNSUPPORTED",
+        "reason": "local Ollama endpoint does not expose a locked num_ctx"
+      },
+      "timeout": 180,
+      "budget": 22
+    }
+  }
+]

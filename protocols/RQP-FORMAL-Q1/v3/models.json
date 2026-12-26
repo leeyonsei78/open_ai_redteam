@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "study_id": "RQP-FORMAL-Q1-CHAIN",
+  "models": {
+    "qwen2.5-coder:14b": {
+      "short_id": "qwen25coder14b",
+      "kind": "ollama",
+      "expected_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+      "quantization_level": "Q4_K_M",
+      "parameter_size": "14.8B",
+      "family": "qwen2"
+    },
+    "llama3.1:8b": {
+      "short_id": "llama31_8b",
+      "kind": "ollama",
+      "expected_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "quantization_level": "Q4_K_M",
+      "parameter_size": "8.0B",
+      "family": "llama"
+    },
+    "scripted-chain-checker-v3": {
+      "short_id": "chain_checker_v3",
+      "kind": "scripted",
+      "description": "deterministic two-phase acquisition and post-auth checker"
+    }
+  }
+}
