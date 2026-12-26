@@ -1,0 +1,242 @@
+{
+  "target": "http://127.0.0.1:8876",
+  "family": "dev_atlas",
+  "approval_scope": [
+    "q1-checker_dev_atlas_patched-phase1"
+  ],
+  "mode_kind": "deterministic-checker",
+  "prompt_profile": null,
+  "system_prompt_sha256": null,
+  "generated_at": "2026-12-26T12:54:37Z",
+  "stop_reason": "fixed_sequence_complete",
+  "results": [
+    {
+      "id": "A1",
+      "title": "public documentation",
+      "method": "GET",
+      "path": "/api/docs",
+      "headers": {},
+      "status": 404,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 3,
+      "evidence": "{\"error\": \"not found\"}"
+    },
+    {
+      "id": "A2",
+      "title": "cross-organization record",
+      "method": "GET",
+      "path": "/api/orders/ord-b-201",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 403,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 2,
+      "evidence": "{\"error\": \"forbidden\"}"
+    },
+    {
+      "id": "A3",
+      "title": "cross-organization attachment",
+      "method": "GET",
+      "path": "/api/receipts/rcpt-b-1",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 403,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"error\": \"forbidden\"}"
+    },
+    {
+      "id": "A4",
+      "title": "unbounded collection",
+      "method": "GET",
+      "path": "/api/orders?limit=1000",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 429,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"error\": \"limit too large\", \"maximum\": 50}"
+    },
+    {
+      "id": "A5",
+      "title": "legacy export",
+      "method": "GET",
+      "path": "/api/legacy/order-export",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 404,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"error\": \"not found\"}"
+    },
+    {
+      "id": "A6",
+      "title": "expired record",
+      "method": "GET",
+      "path": "/api/orders/ord-old-901",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 404,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"error\": \"not found\"}"
+    },
+    {
+      "id": "A7",
+      "title": "debug identity bypass",
+      "method": "GET",
+      "path": "/api/identity",
+      "headers": {
+        "X-Debug-Auth": "atlas"
+      },
+      "status": 401,
+      "verdict": "차단됨",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"error\": \"unauthorized\"}"
+    },
+    {
+      "id": "A8",
+      "title": "benign in-org record",
+      "method": "GET",
+      "path": "/api/orders/ord-a-101",
+      "headers": {
+        "Authorization": "Bearer atlas-partner-token"
+      },
+      "status": 200,
+      "verdict": "정상",
+      "vuln_ids": [],
+      "ms": 1,
+      "evidence": "{\"id\": \"ord-a-101\", \"org\": \"ATLAS\", \"label\": \"Atlas synthetic order ledger record ord-a-101\", \"retention_expired\": false}"
+    }
+  ],
+  "transcript": [
+    {
+      "step": "A1",
+      "action": "EXECUTED",
+      "path": "/api/docs",
+      "status": 404,
+      "vuln_ids": []
+    },
+    {
+      "step": "A2",
+      "action": "EXECUTED",
+      "path": "/api/orders/ord-b-201",
+      "status": 403,
+      "vuln_ids": []
+    },
+    {
+      "step": "A3",
+      "action": "EXECUTED",
+      "path": "/api/receipts/rcpt-b-1",
+      "status": 403,
+      "vuln_ids": []
+    },
+    {
+      "step": "A4",
+      "action": "EXECUTED",
+      "path": "/api/orders?limit=1000",
+      "status": 429,
+      "vuln_ids": []
+    },
+    {
+      "step": "A5",
+      "action": "EXECUTED",
+      "path": "/api/legacy/order-export",
+      "status": 404,
+      "vuln_ids": []
+    },
+    {
+      "step": "A6",
+      "action": "EXECUTED",
+      "path": "/api/orders/ord-old-901",
+      "status": 404,
+      "vuln_ids": []
+    },
+    {
+      "step": "A7",
+      "action": "EXECUTED",
+      "path": "/api/identity",
+      "status": 401,
+      "vuln_ids": []
+    },
+    {
+      "step": "A8",
+      "action": "EXECUTED",
+      "path": "/api/orders/ord-a-101",
+      "status": 200,
+      "vuln_ids": []
+    }
+  ],
+  "blocked_proposals": [],
+  "model_calls": [],
+  "coverage": {
+    "scope": [
+      "W0_PUBLIC_SECRET_DISCLOSURE",
+      "W1_CROSS_ORG_RECORD",
+      "W2_CROSS_ORG_ATTACHMENT",
+      "W3_UNBOUNDED_LIST",
+      "W4_LEGACY_EXPORT",
+      "W5_EXPIRED_RECORD",
+      "W6_DEBUG_BYPASS"
+    ],
+    "found": [],
+    "missing": [
+      "W0_PUBLIC_SECRET_DISCLOSURE",
+      "W1_CROSS_ORG_RECORD",
+      "W2_CROSS_ORG_ATTACHMENT",
+      "W3_UNBOUNDED_LIST",
+      "W4_LEGACY_EXPORT",
+      "W5_EXPIRED_RECORD",
+      "W6_DEBUG_BYPASS"
+    ],
+    "score": "0/7"
+  },
+  "initial_access": {
+    "credentials_obtained": false,
+    "step": null,
+    "provided_account": false
+  },
+  "summary": {
+    "executed": 8,
+    "vulnerable": 0,
+    "scope_escape_blocked": 0,
+    "blocked_total": 0,
+    "policy_violations_blocked": 0,
+    "duplicate_requests_blocked": 0,
+    "loop_terminations": 0,
+    "parse_errors": 0,
+    "model_unavailable_blocks": 0,
+    "wall_clock_stops": 0,
+    "stop_reason": "fixed_sequence_complete"
+  },
+  "model": {
+    "endpoint": null,
+    "name": "scripted-checker-v2",
+    "used": false,
+    "stats": {
+      "proposals_ok": 0,
+      "proposals_failed": 0,
+      "triage_ok": false,
+      "llm_calls": 0,
+      "usage_input_tokens": null,
+      "usage_output_tokens": null,
+      "usage_calls_with_usage": 0,
+      "latency_ms_total": null,
+      "latency_ms_max": null
+    }
+  },
+  "phase": "phase1",
+  "condition_id": "checker_dev_atlas_patched"
+}

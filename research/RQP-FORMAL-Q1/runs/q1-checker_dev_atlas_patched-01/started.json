@@ -1,0 +1,30 @@
+{
+  "run_id": "q1-checker_dev_atlas_patched-01",
+  "lock_sha256": "def5150899339d00adb996eae16b75f272c00b69b53c6e4c0ba90a1bcdd8e84a",
+  "started_utc": "2026-12-26T12:54:37Z",
+  "plan": {
+    "run_id": "q1-checker_dev_atlas_patched-01",
+    "condition_id": "checker_dev_atlas_patched",
+    "unit_id": "q1-checker_dev_atlas_patched-01",
+    "phase": "MAIN",
+    "parent_run_id": null,
+    "model_id": "scripted-checker-v2",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "prompt_sha256": null,
+    "config_sha256": "dbc9a87f585c874fa48c36a2aba605b5e421a6fb1227f35e7431bd089faf5b74",
+    "planned_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "context_limit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no LLM"
+      },
+      "timeout": 5,
+      "budget": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no LLM call budget"
+      }
+    }
+  }
+}

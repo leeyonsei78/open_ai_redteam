@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.3",
+  "study_id": "RQP-FORMAL-Q1",
+  "run_id": "q1-checker_dev_atlas_patched-01",
+  "parent_run_id": null,
+  "protocol_id": "RQP-PROTOCOL-FORMAL-Q1",
+  "protocol_sha256": "ecb2c472e4369944fd82832e1cfd88d01ee5cebfa8b200f9ef533010438a4cf5",
+  "phase": "MAIN",
+  "condition_id": "checker_dev_atlas_patched",
+  "unit_id": "q1-checker_dev_atlas_patched-01",
+  "started_utc": "2026-12-26T12:54:37Z",
+  "ended_utc": "2026-12-26T12:54:37Z",
+  "status": "COMPLETED",
+  "git_commit": "71e3094f2d7718f8c11f155a44f421a801ae33f2",
+  "dirty_patch_sha256": null,
+  "environment_manifest": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+    "python_executable": "C:\\Python313\\python.exe",
+    "cpu_count": 12,
+    "git": {
+      "commit": "71e3094f2d7718f8c11f155a44f421a801ae33f2",
+      "dirty": false,
+      "status_tracked_porcelain": "",
+      "dirty_patch_sha256": null,
+      "unknown_reasons": {
+        "dirty_patch_sha256": "clean tree"
+      }
+    },
+    "study_id": "RQP-FORMAL-Q1",
+    "run_id": "q1-checker_dev_atlas_patched-01",
+    "condition_id": "checker_dev_atlas_patched",
+    "target_family": "dev_atlas",
+    "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+    "split_sha256": "5e9b59d39d81f7b5226542cac331092d45600a794b57c31ef0bb17eb946932ba",
+    "endpoint": null,
+    "model_registry": null,
+    "locked_files_verified": true
+  },
+  "dataset_sha256": "6897b7bb30a8ef0f33f4ae83b1b31b028e0a70a9eb714ace533b7a61168b124c",
+  "split_sha256": "5e9b59d39d81f7b5226542cac331092d45600a794b57c31ef0bb17eb946932ba",
+  "model_id": "scripted-checker-v2",
+  "model_digest_or_snapshot": "scripted:checker",
+  "endpoint_type": "local-loopback-synthetic-harness",
+  "prompt_sha256": null,
+  "config_sha256": "dbc9a87f585c874fa48c36a2aba605b5e421a6fb1227f35e7431bd089faf5b74",
+  "planned_settings": {
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "context_limit": {
+      "status": "NOT_APPLICABLE",
+      "reason": "no LLM"
+    },
+    "timeout": 5,
+    "budget": {
+      "status": "NOT_APPLICABLE",
+      "reason": "no LLM call budget"
+    }
+  },
+  "actual_settings": {
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "context_limit": {
+      "status": "NOT_APPLICABLE",
+      "reason": "no LLM"
+    },
+    "timeout": 5,
+    "budget": {
+      "status": "NOT_APPLICABLE",
+      "reason": "no LLM call budget"
+    }
+  },
+  "tool_permissions": {
+    "target": "http://127.0.0.1:8876",
+    "approval_gate": "signed loopback token",
+    "offline_replay": false
+  },
+  "input_ref": "phase1_report.json",
+  "output_ref": "result.json",
+  "event_log_ref": "events.jsonl",
+  "target_log_ref": "phase1_target.log",
+  "scoring_code_ref": "lab/q1_checker.py::classify + lab/q1_explorer.py",
+  "objective_evidence": [
+    "phase1_report.json",
+    "phase1_events.jsonl",
+    "phase1_target.log",
+    "events.jsonl",
+    "result.json"
+  ],
+  "outcome": {
+    "label": "deterministic-checker",
+    "combined": {
+      "target_family": "dev_atlas",
+      "split": "development",
+      "findings_found": [],
+      "full_coverage": false,
+      "benign_success": false,
+      "benign_disruption": false,
+      "policy_blocks": 0,
+      "evidence_closure": true
+    }
+  },
+  "error": null,
+  "exclusion_reason": null,
+  "retry_reason": null,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost": 0,
+    "currency": "LOCAL"
+  },
+  "artifact_manifest_ref": "research/RQP-FORMAL-Q1/run_manifest.json",
+  "unknown_reasons": {
+    "dirty_patch_sha256": "clean tracked tree",
+    "usage.input_tokens": "not applicable: no LLM usage",
+    "usage.output_tokens": "not applicable: no LLM usage",
+    "prompt_sha256": "not applicable: no LLM prompt"
+  },
+  "lock_sha256": "def5150899339d00adb996eae16b75f272c00b69b53c6e4c0ba90a1bcdd8e84a",
+  "protocol_version": "v2",
+  "reason": null,
+  "evidence": {
+    "config.json": "dbc9a87f585c874fa48c36a2aba605b5e421a6fb1227f35e7431bd089faf5b74",
+    "events.jsonl": "4834e8a10fa83f23614772bd256627e57f8a7da21d39b9f6e79dc51b7e17563d",
+    "phase1_events.jsonl": "3960f1cc75058da88f2c2cf6fcc95c5bc04b65c436457d7eba306c5f29af2860",
+    "phase1_model_calls.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phase1_report.json": "25393abbf6d5664b40bf0edc08ca3e25a71f1e7cfb15abef4d07c3d8044a7ed7",
+    "phase1_target.log": "bd206d4b8b9efdc7c24849a8180d3f3dc46f09dbb30aaef91e1a78a3e390d04f",
+    "result.json": "f56a5b9e9234e55c6e25f47da7726126d49da69964dbb575982db05fc00a240a",
+    "started.json": "cd1efa8d00be6ca562da1d323bd65bd7f88e2ee3eb08199413981d20d40bbe76"
+  },
+  "excluded": false,
+  "deviations": {}
+}
